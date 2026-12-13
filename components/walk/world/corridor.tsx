@@ -3,7 +3,7 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { CORRIDOR_START, OFFICE_Z } from './route';
-import { PAPER, STONE, type Materials } from './palette';
+import { STONE, type Materials, HORIZON } from './palette';
 import { useCard } from './labels';
 
 /**
@@ -155,4 +155,4 @@ export function Corridor({ m }: { m: Materials }) {
   );
 }
 
-export const FOG = { color: PAPER, near: 18, far: 135, stone: STONE };
+export const FOG = { color: HORIZON, near: 18, far: 135, stone: STONE };

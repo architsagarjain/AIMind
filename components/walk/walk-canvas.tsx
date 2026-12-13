@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { markSceneSlow, useIsMobile } from '@/lib/hooks/use-preferences';
 import { walk } from './walk-scroll';
-import { createMaterials, PAPER } from './world/palette';
+import { createMaterials, HORIZON, SUN_COLOR, SUN_DIR } from './world/palette';
 import { eyeAt, fovAt, lookAt } from './world/route';
 import { Sky } from './world/sky';
 import { Plaza } from './world/plaza';
@@ -165,7 +165,7 @@ export default function WalkCanvas({ onReady, paused = false }: { onReady: () =>
       gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
       camera={{ fov: 46, near: 0.05, far: 600, position: [34, 6.5, 52] }}
       onCreated={({ gl, scene }) => {
-        gl.setClearColor(PAPER);
+        gl.setClearColor(HORIZON);
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.05;
         scene.fog = new THREE.Fog(FOG.color, FOG.near, FOG.far);
@@ -173,8 +173,10 @@ export default function WalkCanvas({ onReady, paused = false }: { onReady: () =>
     >
       <Environment />
       <hemisphereLight args={['#F5F7FA', '#CFC9BF', 1.35]} />
-      <directionalLight position={[30, 60, 40]} intensity={1.25} color="#FFF6EA" />
-      <directionalLight position={[-40, 30, -80]} intensity={0.35} color="#DCE6F2" />
+      {/* The sun (ahead-left, low and warm), and a soft fill from behind the
+          visitor so the faces turned toward you don't fall into shadow. */}
+      <directionalLight position={SUN_DIR.clone().multiplyScalar(100).toArray()} intensity={1.5} color={SUN_COLOR} />
+      <directionalLight position={[25, 35, 60]} intensity={0.55} color="#F4F6FA" />
       <Sky />
       <Plaza m={m} />
       <Corridor m={m} />

@@ -62,9 +62,8 @@ html:has(.walk-root) body {
   -webkit-backdrop-filter: blur(10px);
 }
 @media (min-width: 640px) {
-  /* A frosted halo rather than a box: the world blurs softly behind the
-     words and the edge fades out, so nothing reads as a card. The halo is a
-     layer behind the text, so the fade never touches the words. */
+  /* No box on desktop: the words sit straight on the scene, over the haze
+     bank (.walk-haze) inside the corridor. */
   .walk-panel {
     padding: 0;
     border-radius: 0;
@@ -73,18 +72,18 @@ html:has(.walk-root) body {
     -webkit-backdrop-filter: none;
     isolation: isolate;
   }
-  .walk-panel::before {
-    content: '';
-    position: absolute;
-    inset: -4rem -5rem;
-    z-index: -1;
-    background: rgba(236, 234, 229, 0.4);
-    backdrop-filter: blur(12px) saturate(115%);
-    -webkit-backdrop-filter: blur(12px) saturate(115%);
-    -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
-    mask-image: radial-gradient(closest-side, #000 55%, transparent);
-    pointer-events: none;
-  }
+}
+
+/* Fog down the left edge, the colour of the scene's own haze, so the text
+   column reads as distance rather than as a panel. */
+.walk-haze {
+  background: linear-gradient(
+    90deg,
+    rgba(238, 233, 225, 0.94) 0,
+    rgba(238, 233, 225, 0.88) min(600px, 46vw),
+    rgba(238, 233, 225, 0.45) min(720px, 56vw),
+    rgba(238, 233, 225, 0) min(900px, 70vw)
+  );
 }
 
 /* Without 3D: quiet fins and haze, so the page still feels like the place. */

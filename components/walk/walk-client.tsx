@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ROUTE_LENGTH } from '@/content/walk';
+import { DIVE_START, ROUTE_LENGTH, STOPS } from '@/content/walk';
 import { useWindows } from '@/lib/store/windows';
 import { useTelemetry } from '@/lib/hooks/use-telemetry';
 import { useCanRender3D } from '@/lib/hooks/use-preferences';
 import { SmoothScroll } from '@/components/motion/smooth-scroll';
-import { subscribeWalk, useWalkScroll } from './walk-scroll';
+import { subscribeWalk, useWalkDistance, useWalkScroll } from './walk-scroll';
 import { WalkHud } from './walk-hud';
 
 /**
@@ -112,6 +112,7 @@ export function WalkClient() {
         ) : (
           <div className="walk-still absolute inset-0" />
         )}
+        <HazeBank />
       </div>
       {checked && can3D && <Loader done={ready} />}
       <WalkHud />
@@ -134,5 +135,26 @@ export function WalkClient() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+/**
+ * A bank of haze down the left edge while you're inside the corridor, so the
+ * words sit on fog rather than on the dark fins. Desktop only: phones put the
+ * text in a frosted card. Fades in after the plaza and out at the office.
+ */
+function HazeBank() {
+  const d = useWalkDistance();
+  const corridorFrom = STOPS[1]!.from;
+  // The office is light and the desk sits behind the text, so clear it there.
+  const officeFrom = STOPS.find((s) => s.id === 'office')?.from ?? DIVE_START;
+  const opacity =
+    Math.min(1, Math.max(0, (d - (corridorFrom - 8)) / 8)) *
+    Math.min(1, Math.max(0, (officeFrom + 2 - d) / 6));
+  return (
+    <div
+      className="walk-haze pointer-events-none absolute inset-0 hidden transition-opacity duration-300 sm:block"
+      style={{ opacity }}
+    />
   );
 }
