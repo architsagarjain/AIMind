@@ -3,18 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, type TargetAndTransition } from 'framer-motion';
 import { AnimatedGrid } from '@/components/ui/animated-grid';
-import {
-  BOOT_LINES,
-  COUNTS,
-  IDENTITY,
-  INITIALS,
-  OS_NAME,
-  OS_VERSION,
-  ROLE,
-  formatClock,
-  formatDate,
-  greeting,
-} from '@/lib/boot-content';
+import { BOOT_LINES, COUNTS, IDENTITY, INITIALS, OS_NAME, OS_VERSION, ROLE, formatClock, formatDate, greeting } from '@/lib/boot-content';
 import { profile } from '@/content/profile';
 import { EASE_OUT_EXPO } from '@/lib/utils';
 
@@ -56,7 +45,33 @@ function ticks(r: number, count: number, len: number) {
   return { r, strokeDasharray: `${len} ${c / count - len}` };
 }
 
-export function BootSequence({ onComplete }: { onComplete: () => void }) {
+/**
+ * Two looks: the dark HUD of the original site, and a light one for the walk
+ * (/walk), on the walk's paper and ink with its blue, so the dive into the
+ * laptop doesn't drop you into a night scene.
+ */
+const TONES = {
+  dark: { line: '#6ef2ff', core: ['#e9feff', '#6ef2ff', '#1d9bf0'], grid: '#6ef2ff1f', last: '#d7f9ff', older: '#9fb3c8', vars: {} },
+  light: {
+    line: '#2f5bff',
+    core: ['#ffffff', '#8fa8ff', '#2f5bff'],
+    grid: '#2f5bff14',
+    last: '#12161c',
+    older: '#59616c',
+    vars: {
+      '--color-void': '#eceae5',
+      '--color-ink': '#12161c',
+      '--color-muted': '#59616c',
+      '--color-faint': '#8a919b',
+      '--color-accent': '#2f5bff',
+      '--color-hairline-strong': 'rgba(18,22,28,0.16)',
+      '--shadow-glow-sm': '0 0 18px -8px #2f5bff66',
+    },
+  },
+} as const;
+
+export function BootSequence({ onComplete, tone = 'dark' }: { onComplete: () => void; tone?: 'dark' | 'light' }) {
+  const t = TONES[tone];
   const [lines, setLines] = useState(0);
   const [online, setOnline] = useState(false);
   const [now, setNow] = useState(() => new Date());
@@ -101,14 +116,15 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
       style={{
         maskImage: 'radial-gradient(circle at 50% 42%, transparent var(--iris), #000 calc(var(--iris) + 1.5px))',
         WebkitMaskImage: 'radial-gradient(circle at 50% 42%, transparent var(--iris), #000 calc(var(--iris) + 1.5px))',
+        ...(t.vars as Record<string, string>),
       }}
       className="fixed inset-0 z-1000 overflow-hidden bg-void text-ink"
       role="status"
       aria-live="polite"
       aria-label={`Starting ${OS_NAME}`}
     >
-      <AnimatedGrid size={44} opacity={0.55} color="#6ef2ff1f" accent="#6ef2ff" />
-      <div className="bloom top-[42%] left-1/2 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 opacity-80" />
+      <AnimatedGrid size={44} opacity={0.55} color={t.grid} accent={t.line} />
+      {tone === 'dark' && <div className="bloom top-[42%] left-1/2 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 opacity-80" />}
 
       {/* ------------------------------------------------------ HUD corners */}
       <div className="pointer-events-none absolute inset-x-5 top-5 flex justify-between font-mono text-[10px] tracking-[0.2em] text-muted uppercase md:inset-x-8 md:top-7">
@@ -157,9 +173,9 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
           <svg viewBox="0 0 260 260" className="absolute inset-0 overflow-visible" aria-hidden="true">
             <defs>
               <radialGradient id="core" cx="50%" cy="45%" r="60%">
-                <stop offset="0%" stopColor="#e9feff" />
-                <stop offset="45%" stopColor="#6ef2ff" />
-                <stop offset="100%" stopColor="#1d9bf0" />
+                <stop offset="0%" stopColor={t.core[0]} />
+                <stop offset="45%" stopColor={t.core[1]} />
+                <stop offset="100%" stopColor={t.core[2]} />
               </radialGradient>
               <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="3.2" result="b" />
@@ -169,7 +185,7 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
                 </feMerge>
               </filter>
             </defs>
-            <g transform="translate(130 130)" fill="none" stroke="#6ef2ff">
+            <g transform="translate(130 130)" fill="none" stroke={t.line}>
               {/* Outer tick ring, slow */}
               <motion.g animate={{ rotate: 360 }} transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}>
                 <circle {...ticks(124, 90, 2)} strokeOpacity="0.45" strokeWidth="5" />
@@ -205,7 +221,7 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
               </motion.g>
               {/* Radar sweep */}
               <motion.g animate={{ rotate: 360 }} transition={{ duration: 2.4, repeat: Infinity, ease: 'linear' }}>
-                <path d="M 0 0 L 60 0 A 60 60 0 0 0 42.4 -42.4 Z" fill="#6ef2ff" fillOpacity="0.16" stroke="none" />
+                <path d="M 0 0 L 60 0 A 60 60 0 0 0 42.4 -42.4 Z" fill={t.line} fillOpacity="0.16" stroke="none" />
                 <line x1="0" y1="0" x2="60" y2="0" strokeOpacity="0.7" strokeWidth="1.2" />
               </motion.g>
               {/* Core */}
@@ -219,7 +235,10 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
               />
             </g>
           </svg>
-          <span className="absolute inset-0 flex items-center justify-center font-display text-[clamp(1.5rem,4.2vh,2.1rem)] font-extrabold tracking-tight text-void">
+          <span
+            className="absolute inset-0 flex items-center justify-center font-display text-[clamp(1.5rem,4.2vh,2.1rem)] font-extrabold tracking-tight text-void"
+            style={tone === 'light' ? { color: '#ffffff' } : undefined}
+          >
             {INITIALS}
           </span>
         </motion.div>
@@ -247,13 +266,12 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
                   // people actually watch. Older lines step back, not away.
                   animate={{ opacity: last ? 1 : 0.62, x: 0 }}
                   transition={{ duration: 0.25 }}
-                  className={last ? 'truncate text-[#d7f9ff]' : 'truncate text-[#9fb3c8]'}
+                  className="truncate"
+                  style={{ color: last ? t.last : t.older }}
                 >
                   <span className="mr-2 text-accent">›</span>
                   {line}
-                  {last && (
-                    <span className="ml-1 inline-block h-3 w-1.5 translate-y-0.5 animate-[caret_1.1s_steps(1)_infinite] bg-accent" />
-                  )}
+                  {last && <span className="ml-1 inline-block h-3 w-1.5 translate-y-0.5 animate-[caret_1.1s_steps(1)_infinite] bg-accent" />}
                 </motion.p>
               );
             })
@@ -292,10 +310,7 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
           />
         </div>
 
-        <button
-          onClick={finish}
-          className="mt-7 text-[10px] font-semibold tracking-[0.24em] text-faint uppercase transition-colors hover:text-accent"
-        >
+        <button onClick={finish} className="mt-7 text-[10px] font-semibold tracking-[0.24em] text-faint uppercase transition-colors hover:text-accent">
           Skip →
         </button>
       </div>

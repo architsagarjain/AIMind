@@ -23,17 +23,17 @@ export const OFFICE_END = -206;
 
 /** Desk and laptop at the end of the route. */
 export const DESK = v(1.25, 0, -201.3);
-export const LAPTOP = v(1.25, 0.77, -201.45);
+/**
+ * The laptop: the original site's MacBook (public/models/macbook.glb, in
+ * centimetres), at a scale that reads on this desk. Its base sits on the desk
+ * top (the model's lowest point is 1.07 cm below its origin).
+ */
+export const LAPTOP_SCALE = 0.0118;
+export const LAPTOP = v(1.25, 0.77 + 1.07 * LAPTOP_SCALE, -201.22);
 
-/** The laptop lid: hinge offset from the laptop's origin, its tilt, and the screen's centre on it. */
-export const LID_OFFSET = v(0, 0.016, -0.04);
-export const LID_TILT = -0.28;
-export const SCREEN_LOCAL = v(0, 0.112, 0.001);
-
-/** The screen's centre and facing direction in the world, for the dive. */
-const lidRotation = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), LID_TILT);
-export const SCREEN_CENTER = SCREEN_LOCAL.clone().applyQuaternion(lidRotation).add(LID_OFFSET).add(LAPTOP);
-export const SCREEN_NORMAL = new THREE.Vector3(0, 0, 1).applyQuaternion(lidRotation);
+/** The screen's centre and facing direction in the world, for the dive (measured off the model, as in components/three/laptop.tsx). */
+export const SCREEN_CENTER = v(0, 11.749, -16.957).multiplyScalar(LAPTOP_SCALE).add(LAPTOP);
+export const SCREEN_NORMAL = v(0, 0.3421, 0.9394).normalize();
 const offScreen = (m: number) => SCREEN_CENTER.clone().addScaledVector(SCREEN_NORMAL, m);
 
 /** The middle of the word ARCHIT, measured from the H gate (see plaza.tsx). */
@@ -51,15 +51,15 @@ const KEYS: { d: number; eye: THREE.Vector3; look: THREE.Vector3; fov: number }[
   { d: 26, eye: v(0, 1.8, -4), look: v(0, 3.2, -34), fov: 45 },
   { d: 34, eye: v(0, 1.62, -25), look: v(0, 2.2, -48), fov: 44 },
   { d: 40, eye: v(0, 1.6, -40), look: v(0.4, 1.7, -62), fov: 42 },
-  // Proof hall: monoliths on the right.
-  { d: 54, eye: v(-0.6, 1.6, -53), look: v(1.6, 1.8, -74), fov: 42 },
-  { d: 68, eye: v(-0.4, 1.6, -68), look: v(0.8, 1.7, -90), fov: 42 },
+  // Proof hall: monoliths on the left (the stops zigzag; the text is on the right).
+  { d: 54, eye: v(0.6, 1.6, -53), look: v(-1.6, 1.8, -74), fov: 42 },
+  { d: 68, eye: v(0, 1.6, -68), look: v(0.4, 1.7, -90), fov: 42 },
   // Career corridor: signboards on the right.
   { d: 88, eye: v(-0.6, 1.6, -88), look: v(1.6, 1.7, -108), fov: 42 },
-  { d: 108, eye: v(-0.4, 1.6, -108), look: v(0.8, 1.7, -130), fov: 42 },
-  // Gallery: case studies on the right.
-  { d: 126, eye: v(-0.6, 1.6, -126), look: v(1.6, 1.7, -146), fov: 42 },
-  { d: 144, eye: v(-0.4, 1.6, -144), look: v(0.8, 1.7, -166), fov: 42 },
+  { d: 108, eye: v(0, 1.6, -108), look: v(-0.4, 1.7, -130), fov: 42 },
+  // Gallery: case studies on the left.
+  { d: 126, eye: v(0.6, 1.6, -126), look: v(-1.6, 1.7, -146), fov: 42 },
+  { d: 144, eye: v(0, 1.6, -144), look: v(0.4, 1.7, -166), fov: 42 },
   // Library: articles on the right.
   { d: 156, eye: v(-0.6, 1.6, -156), look: v(1.4, 1.6, -176), fov: 42 },
   // The cross wall: the doors on the right, the way through on the left.
@@ -75,8 +75,16 @@ const KEYS: { d: number; eye: THREE.Vector3; look: THREE.Vector3; fov: number }[
   { d: ROUTE_LENGTH, eye: offScreen(0.09), look: SCREEN_CENTER.clone(), fov: 30 },
 ];
 
-const eyeCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => k.eye), false, 'centripetal');
-const lookCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => k.look), false, 'centripetal');
+const eyeCurve = new THREE.CatmullRomCurve3(
+  KEYS.map((k) => k.eye),
+  false,
+  'centripetal',
+);
+const lookCurve = new THREE.CatmullRomCurve3(
+  KEYS.map((k) => k.look),
+  false,
+  'centripetal',
+);
 
 function locate(d: number) {
   const c = THREE.MathUtils.clamp(d, 0, ROUTE_LENGTH);

@@ -1,13 +1,17 @@
 'use client';
 
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { walk } from '../walk-scroll';
 import { Suspense } from 'react';
 import * as THREE from 'three';
 import { AvatarModel } from '@/components/three/avatar-model';
-import { paintWallpaper } from '@/components/desktop/wallpaper';
-import { DESK, LAPTOP, LID_OFFSET, LID_TILT, OFFICE_END, OFFICE_Z, SCREEN_LOCAL } from './route';
+import { useGLTF } from '@react-three/drei';
+import { MODEL_URLS } from '@/lib/model-manifest';
+import { createStandbyTexture } from '@/components/three/standby-texture';
+import { DESK, LAPTOP, LAPTOP_SCALE, OFFICE_END, OFFICE_Z } from './route';
 import type { Materials } from './palette';
-import { OfficeModel, WithModel } from './models';
+import { OfficeBackdrop, OfficeModel, WithModel } from './models';
 
 /**
  * The end of the corridor: a glass partition, then the office, in daylight.
@@ -16,30 +20,58 @@ import { OfficeModel, WithModel } from './models';
  * night scene, relit for day.
  */
 
-function screenTexture() {
-  const c = document.createElement('canvas');
-  c.width = 640;
-  c.height = 400;
-  const ctx = c.getContext('2d')!;
-  paintWallpaper(ctx, c.width, c.height);
-  // Menu bar and dock, as hints of the OS.
-  ctx.fillStyle = 'rgba(255,255,255,0.7)';
-  ctx.fillRect(0, 0, c.width, 18);
-  ctx.fillStyle = 'rgba(255,255,255,0.55)';
-  ctx.beginPath();
-  ctx.roundRect(c.width / 2 - 130, c.height - 52, 260, 40, 12);
-  ctx.fill();
-  const family = getComputedStyle(document.documentElement).getPropertyValue('--font-inter-tight').trim() || 'sans-serif';
-  ctx.fillStyle = '#1A2029';
-  ctx.font = `700 38px ${family}`;
-  ctx.textAlign = 'center';
-  ctx.fillText('ARCHIT.OS', c.width / 2, c.height / 2 - 6);
-  ctx.font = `500 16px ${family}`;
-  ctx.fillStyle = '#5B6470';
-  ctx.fillText('Scroll to open', c.width / 2, c.height / 2 + 22);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
+/**
+ * The original site's MacBook, with ARCHIT.OS on standby in the walk's light
+ * look. The camera dives into this screen and the boot takes over.
+ */
+function WalkLaptop() {
+  const { scene } = useGLTF(MODEL_URLS.macbook);
+  const model = useMemo(() => scene.clone(true), [scene]);
+  useEffect(() => {
+    const standby = createStandbyTexture('light');
+    model.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.castShadow = true;
+      const mat = mesh.material as THREE.MeshStandardMaterial;
+      if (mat && mat.emissiveIntensity > 0 && mat.emissiveMap) {
+        // The screen: shown as it is drawn, not lit.
+        mesh.material = new THREE.MeshBasicMaterial({ map: standby.texture, toneMapped: false });
+      } else if (mat) {
+        mat.envMapIntensity = 0.9;
+      }
+    });
+    return () => standby.dispose();
+  }, [model]);
+  return (
+    <group position={LAPTOP}>
+      <group scale={LAPTOP_SCALE}>
+        <primitive object={model} />
+      </group>
+    </group>
+  );
+}
+
+/**
+ * The city and trees through the office window. Loaded once you're halfway
+ * down the corridor, and shown only from the cross wall on, so it never
+ * stands up behind the letters or over the corridor.
+ */
+function WindowView() {
+  const group = useRef<THREE.Group>(null);
+  const [near, setNear] = useState(false);
+  useFrame(() => {
+    if (!near && walk.d > 130) setNear(true);
+    if (group.current) group.current.visible = walk.d > 176;
+  });
+  if (!near) return null;
+  return (
+    <group ref={group} visible={false}>
+      <WithModel fallback={null}>
+        <OfficeBackdrop />
+      </WithModel>
+    </group>
+  );
 }
 
 /** The greybox room, desk and chair: shown until the Blender office has loaded. */
@@ -110,7 +142,6 @@ function OfficeGreybox({ m }: { m: Materials }) {
 
 export function OfficeEnd({ m }: { m: Materials }) {
   const pointer = useRef({ x: 0, y: 0 });
-  const screen = useMemo(() => screenTexture(), []);
 
   return (
     <group>
@@ -118,23 +149,11 @@ export function OfficeEnd({ m }: { m: Materials }) {
         <OfficeModel m={m} />
       </WithModel>
 
-      {/* Laptop: base, and the lid tilted back with the OS on screen. */}
-      <group position={[LAPTOP.x, LAPTOP.y, LAPTOP.z]}>
-        <mesh position={[0, 0.008, 0.08]}>
-          <boxGeometry args={[0.34, 0.016, 0.24]} />
-          <meshStandardMaterial color="#C9CCD1" metalness={0.6} roughness={0.35} />
-        </mesh>
-        <group position={LID_OFFSET.toArray()} rotation={[LID_TILT, 0, 0]}>
-          <mesh position={[0, 0.11, -0.004]}>
-            <boxGeometry args={[0.34, 0.22, 0.008]} />
-            <meshStandardMaterial color="#C9CCD1" metalness={0.6} roughness={0.35} />
-          </mesh>
-          <mesh position={SCREEN_LOCAL.toArray()}>
-            <planeGeometry args={[0.31, 0.194]} />
-            <meshBasicMaterial map={screen} toneMapped={false} />
-          </mesh>
-        </group>
-      </group>
+      <Suspense fallback={null}>
+        <WalkLaptop />
+      </Suspense>
+
+      <WindowView />
 
       <Suspense fallback={null}>
         <AvatarModel pointer={pointer} position={[DESK.x - 0.55, 0, DESK.z - 0.8]} rotationY={0.1} />

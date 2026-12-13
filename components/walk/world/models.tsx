@@ -184,6 +184,9 @@ export function Stand({ m, name, rotY = 0, position = [0, 0, 0] }: { m: Material
  * rendered. The glass stays see-through and the light lines match the rest
  * of the walk.
  */
+// Unlit like the rest of the office (its normals are stripped to save bytes).
+const officeGlass = new THREE.MeshBasicMaterial({ color: '#F4F6F8', transparent: true, opacity: 0.16, depthWrite: false });
+
 export function OfficeModel({ m }: { m: Materials }) {
   const { scene } = useGLTF(url('office'));
   const room = useMemo(() => {
@@ -197,8 +200,7 @@ export function OfficeModel({ m }: { m: Materials }) {
         // Sharper at a glancing angle, so the floor's tile joints stay solid lines.
         mat.map.anisotropy = 8;
         mesh.material = new THREE.MeshBasicMaterial({ map: mat.map, toneMapped: false });
-      }
-      else if (mat.transparent) mesh.material = m.glass;
+      } else if (mat.transparent) mesh.material = officeGlass;
       mesh.userData.noShadow = true;
       mesh.castShadow = false;
       mesh.receiveShadow = false;
@@ -208,6 +210,31 @@ export function OfficeModel({ m }: { m: Materials }) {
     return root;
   }, [scene, m]);
   return <primitive object={room} />;
+}
+
+/**
+ * The city and trees outside the office window, as baked. Loaded and shown
+ * only once you're near the office: from the plaza they would stand up behind
+ * the letters.
+ */
+export function OfficeBackdrop() {
+  const { scene } = useGLTF(url('office-backdrop'));
+  const root = useMemo(() => {
+    const r = scene.clone(true);
+    r.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const mat = mesh.material as THREE.MeshStandardMaterial;
+      // The trees take the walk's haze, which softens them into the distance;
+      // the city is far beyond the fog, so it keeps its own baked haze.
+      const city = nodeName(mesh, r) === 'bd_city';
+      mesh.material = new THREE.MeshBasicMaterial({ map: mat.map, toneMapped: false, fog: !city });
+      mesh.userData.noShadow = true;
+    });
+    r.position.set(0, 0.01, OFFICE_Z);
+    return r;
+  }, [scene]);
+  return <primitive object={root} />;
 }
 
 // ---------------------------------------------------------------- mascot
@@ -247,4 +274,5 @@ export function MascotModel({ motion }: { motion: { current: MascotMotion } }) {
   return <primitive object={scene} />;
 }
 
+// The backdrop is left out: it loads when you near the office.
 ['letters-archit', 'bollard', 'corridor-slice', 'door-wall', 'monolith', 'board-stand', 'gallery-frame', 'shelf', 'office', 'mascot'].forEach((n) => useGLTF.preload(url(n)));

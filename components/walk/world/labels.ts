@@ -212,13 +212,19 @@ export interface PosterSpec {
   watermark?: string;
   /** A small call to action at the foot, for boards that open a page. */
   cta?: string;
+  /** A graphite board with light type, instead of a pale one. */
+  dark?: boolean;
 }
 
-const P_INK = '#141D2B';
-const P_MUTED = '#5B6370';
-const P_FAINT = 'rgba(20,29,43,0.09)';
 const P_BLUE = '#2F5BFF';
 const P_WARM = '#EDB062';
+
+/** Light boards (pale concrete) and dark ones (graphite), alternated along the walk for contrast. */
+const POSTER_TONES = {
+  light: { ink: '#141D2B', rgb: '20,29,43', muted: '#5B6370', bg: ['#F4F3F1', '#E2E2E1'] },
+  dark: { ink: '#F3F1EC', rgb: '243,241,236', muted: '#A3AAB5', bg: ['#232D3C', '#131A25'] },
+};
+let C = POSTER_TONES.light;
 
 function font(ctx: CanvasRenderingContext2D, weight: number, px: number, f: Family, tracking = 0) {
   ctx.font = `${weight} ${Math.round(px)}px ${family(f)}`;
@@ -242,7 +248,7 @@ function drawMark(ctx: CanvasRenderingContext2D, mark: Mark, cx: number, cy: num
       const hh = s * 0.62;
       const r = s * 0.16;
       const x = s * 0.48;
-      ctx.strokeStyle = i % 2 ? P_WARM : P_INK;
+      ctx.strokeStyle = i % 2 ? P_WARM : C.ink;
       ctx.globalAlpha = 1 - i * 0.12;
       ctx.lineWidth = lw;
       for (const side of [-1, 1]) {
@@ -260,7 +266,7 @@ function drawMark(ctx: CanvasRenderingContext2D, mark: Mark, cx: number, cy: num
     }
     ctx.globalAlpha = 1;
     ctx.setLineDash([lw * 1.5, lw * 2.5]);
-    ctx.strokeStyle = 'rgba(20,29,43,0.35)';
+    ctx.strokeStyle = `rgba(${C.rgb},0.35)`;
     ctx.lineWidth = lw * 0.6;
     ctx.beginPath();
     ctx.moveTo(cx, cy - size * 0.5);
@@ -278,7 +284,7 @@ function drawMark(ctx: CanvasRenderingContext2D, mark: Mark, cx: number, cy: num
     for (let r = 0; r < rows; r++)
       for (let c = 0; c < cols; c++) {
         const i = r * cols + c;
-        ctx.fillStyle = i === hot ? P_BLUE : 'rgba(20,29,43,0.28)';
+        ctx.fillStyle = i === hot ? P_BLUE : `rgba(${C.rgb},0.28)`;
         const rad = i === hot ? lw * 1.6 : lw * 0.8;
         ctx.beginPath();
         ctx.arc(cx + (c - (cols - 1) / 2) * gap, cy + (r - (rows - 1) / 2) * gap, rad, 0, Math.PI * 2);
@@ -288,7 +294,7 @@ function drawMark(ctx: CanvasRenderingContext2D, mark: Mark, cx: number, cy: num
     // Concentric arcs, open on one side, the outer one warm.
     for (let i = 0; i < 5; i++) {
       const rad = size * (0.5 - i * 0.09);
-      ctx.strokeStyle = i === 0 ? P_WARM : P_INK;
+      ctx.strokeStyle = i === 0 ? P_WARM : C.ink;
       ctx.globalAlpha = i === 0 ? 1 : 0.75 - i * 0.1;
       ctx.lineWidth = lw;
       const start = -Math.PI * 0.35 + i * 0.25 + seed * 0.4;
@@ -314,16 +320,17 @@ function drawMark(ctx: CanvasRenderingContext2D, mark: Mark, cx: number, cy: num
         ctx.fillStyle = P_BLUE;
         ctx.fillRect(x, y, bw, h);
       } else {
-        ctx.strokeStyle = i % 2 ? 'rgba(20,29,43,0.55)' : P_WARM;
+        ctx.strokeStyle = i % 2 ? `rgba(${C.rgb},0.55)` : P_WARM;
         ctx.strokeRect(x, y, bw, h);
       }
     }
-    ctx.fillStyle = 'rgba(20,29,43,0.3)';
+    ctx.fillStyle = `rgba(${C.rgb},0.3)`;
     ctx.fillRect(cx - size * 0.5, cy + size * 0.45 + lw, size, lw * 0.7);
   }
 }
 
 export function drawPoster(spec: PosterSpec, maxPx = 1024): THREE.CanvasTexture {
+  C = POSTER_TONES[spec.dark ? 'dark' : 'light'];
   const aspect = spec.h / spec.w;
   const W = aspect > 1 ? Math.round(maxPx / aspect) : maxPx;
   const H = Math.round(W * aspect);
@@ -339,8 +346,8 @@ export function drawPoster(spec: PosterSpec, maxPx = 1024): THREE.CanvasTexture 
 
   // Matte panel: a soft top-to-bottom falloff, as if lit from above.
   const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, '#F2F3F4');
-  bg.addColorStop(1, '#DFE2E5');
+  bg.addColorStop(0, C.bg[0]!);
+  bg.addColorStop(1, C.bg[1]!);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
   ctx.textBaseline = 'top';
@@ -348,7 +355,7 @@ export function drawPoster(spec: PosterSpec, maxPx = 1024): THREE.CanvasTexture 
   let y = pad;
   // Kicker and tick.
   font(ctx, 500, unit * 0.042, 'mono', 0.02);
-  ctx.fillStyle = P_MUTED;
+  ctx.fillStyle = C.muted;
   ctx.fillText(spec.kicker, pad, y);
   y += unit * 0.042 * 1.5;
   ctx.fillStyle = P_BLUE;
@@ -380,7 +387,7 @@ export function drawPoster(spec: PosterSpec, maxPx = 1024): THREE.CanvasTexture 
   const widest = rows.reduce((m, r) => Math.max(m, ctx.measureText(r).width), 0);
   const tFit = widest > colW ? (tSize * colW) / widest : tSize;
   font(ctx, 700, tFit, 'display', -0.025);
-  ctx.fillStyle = P_INK;
+  ctx.fillStyle = C.ink;
   for (const r of rows) {
     ctx.fillText(r, pad, y);
     y += tFit * (many ? 1.1 : 1.04);
@@ -391,7 +398,7 @@ export function drawPoster(spec: PosterSpec, maxPx = 1024): THREE.CanvasTexture 
     y += unit * 0.025;
     const sSize = fitSize(ctx, spec.sub, unit * 0.05, colW, 500, 'body');
     font(ctx, 500, sSize, 'body');
-    ctx.fillStyle = P_MUTED;
+    ctx.fillStyle = C.muted;
     ctx.fillText(spec.sub, pad, y);
     y += sSize * 1.3;
   }
@@ -403,7 +410,7 @@ export function drawPoster(spec: PosterSpec, maxPx = 1024): THREE.CanvasTexture 
     const wmW = landscape ? W - pad * 2 : W - pad * 1.2;
     const wSize = fitSize(ctx, spec.watermark, unit * (landscape ? 0.34 : 0.3), wmW, 800, 'display', -0.03);
     font(ctx, 800, wSize, 'display', -0.03);
-    ctx.fillStyle = P_FAINT;
+    ctx.fillStyle = `rgba(${C.rgb},0.09)`;
     ctx.textBaseline = 'alphabetic';
     const base = foot - unit * 0.03;
     ctx.textAlign = landscape ? 'right' : 'left';

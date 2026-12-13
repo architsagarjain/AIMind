@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'framer-motion';
-import { DIVE_START, ROUTE_LENGTH, STOPS } from '@/content/walk';
+import { DIVE_START, ROUTE_LENGTH, STOPS, stopAt } from '@/content/walk';
 import { useWindows } from '@/lib/store/windows';
 import { useTelemetry } from '@/lib/hooks/use-telemetry';
 import { useCanRender3D } from '@/lib/hooks/use-preferences';
@@ -120,6 +120,7 @@ export function WalkClient() {
       <AnimatePresence>
         {phase === 'booting' && (
           <BootSequence
+            tone="light"
             onComplete={() => {
               setPhase('desktop');
               track('boot_completed', { source: 'walk' });
@@ -139,22 +140,31 @@ export function WalkClient() {
 }
 
 /**
- * A bank of haze down the left edge while you're inside the corridor, so the
- * words sit on fog rather than on the dark fins. Desktop only: phones put the
- * text in a frosted card. Fades in after the plaza and out at the office.
+ * A bank of haze down the side the text is on while you're inside the
+ * corridor, so the words sit on fog rather than on the dark fins. It swaps
+ * sides with the text as the stops zigzag. Desktop only: phones put the text
+ * in a frosted card. Fades in after the plaza and out at the office.
  */
 function HazeBank() {
   const d = useWalkDistance();
   const corridorFrom = STOPS[1]!.from;
-  // The office is light and the desk sits behind the text, so clear it there.
+  // In the office it thins, so the desk behind the text stays clear, and it
+  // is gone before the dive into the laptop.
   const officeFrom = STOPS.find((s) => s.id === 'office')?.from ?? DIVE_START;
   const opacity =
     Math.min(1, Math.max(0, (d - (corridorFrom - 8)) / 8)) *
-    Math.min(1, Math.max(0, (officeFrom + 2 - d) / 6));
+    (1 - 0.4 * Math.min(1, Math.max(0, (d - officeFrom) / 6))) *
+    Math.min(1, Math.max(0, (DIVE_START - d) / 3));
+  const side = stopAt(d).panel;
   return (
-    <div
-      className="walk-haze pointer-events-none absolute inset-0 hidden transition-opacity duration-300 sm:block"
-      style={{ opacity }}
-    />
+    <>
+      {(['left', 'right'] as const).map((s) => (
+        <div
+          key={s}
+          className={`walk-haze walk-haze-${s} pointer-events-none absolute inset-0 hidden transition-opacity duration-500 sm:block`}
+          style={{ opacity: s === side ? opacity : 0 }}
+        />
+      ))}
+    </>
   );
 }

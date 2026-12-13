@@ -3,7 +3,7 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { DIVE_START } from '@/content/walk';
+import { DIVE_START, stopAt } from '@/content/walk';
 import { walk } from '../walk-scroll';
 import { ACCENT } from './palette';
 import { eyeAt } from './route';
@@ -55,9 +55,9 @@ export function Mascot() {
     if (dir.lengthSq() < 1e-6) dir.set(0, 0, -1);
     dir.normalize();
     const right = new THREE.Vector3(-dir.z, 0, dir.x);
-    // Always on the right, away from the text; close to the line through the
-    // cross wall's opening so it doesn't clip the wall.
-    const wantSide = d > 174 && d < 192 ? 0.3 : 1;
+    // Close to the line through the cross wall's opening so it doesn't clip the wall.
+    // Opposite the text, which zigzags from stop to stop.
+    const wantSide = d > 174 && d < 192 ? 0.3 : stopAt(walk.d).panel === 'right' ? -1 : 1;
     s.side += (wantSide - s.side) * (1 - Math.exp(-dt * 1.5));
     const target = tmp.a
       .clone()

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { NAV_STOPS, ROUTE_LENGTH, stopAt } from '@/content/walk';
 import { cn } from '@/lib/utils';
 import { goToStop, useWalkDistance } from './walk-scroll';
@@ -57,6 +57,14 @@ export function WalkHud() {
               {s.label}
             </a>
           ))}
+          <span className="mx-1 h-4 w-px bg-[var(--walk-line-strong)]" aria-hidden />
+          <Link
+            href="/articles"
+            className="walk-mono flex h-8 items-center gap-1 rounded-full px-3 text-[11px] tracking-[0.06em] text-[var(--walk-ink)] uppercase transition-colors hover:bg-[var(--walk-ink)] hover:text-[var(--walk-paper)]"
+          >
+            Articles
+            <ArrowUpRight className="h-3 w-3" aria-hidden />
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -97,6 +105,10 @@ export function WalkHud() {
               <span className="walk-mono text-[11px] opacity-60">{s.place}</span>
             </a>
           ))}
+          <Link href="/articles" className="flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-semibold text-[var(--walk-ink)]">
+            <span>All articles</span>
+            <ArrowUpRight className="h-4 w-4 opacity-60" aria-hidden />
+          </Link>
         </div>
       )}
 

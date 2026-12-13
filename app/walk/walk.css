@@ -57,7 +57,7 @@ html:has(.walk-root) body {
   position: relative;
   padding: 1.25rem;
   border-radius: 1.5rem;
-  background: rgba(236, 239, 243, 0.86);
+  background: rgba(245, 241, 235, 0.86);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -74,16 +74,17 @@ html:has(.walk-root) body {
   }
 }
 
-/* Fog down the left edge, the colour of the scene's own haze, so the text
-   column reads as distance rather than as a panel. */
+/* Fog down the side the text is on, the colour of the scene's own haze, so
+   the text column reads as distance rather than as a panel. */
 .walk-haze {
-  background: linear-gradient(
-    90deg,
-    rgba(229, 233, 238, 0.95) 0,
-    rgba(229, 233, 238, 0.88) min(600px, 46vw),
-    rgba(229, 233, 238, 0.45) min(720px, 56vw),
-    rgba(229, 233, 238, 0) min(900px, 70vw)
-  );
+  --haze: 240, 235, 228;
+  --haze-stops: rgba(var(--haze), 0.95) 0, rgba(var(--haze), 0.88) min(600px, 46vw), rgba(var(--haze), 0.45) min(720px, 56vw), rgba(var(--haze), 0) min(900px, 70vw);
+}
+.walk-haze-left {
+  background: linear-gradient(90deg, var(--haze-stops));
+}
+.walk-haze-right {
+  background: linear-gradient(270deg, var(--haze-stops));
 }
 
 /* Without 3D: quiet fins and haze, so the page still feels like the place. */
@@ -91,5 +92,5 @@ html:has(.walk-root) body {
   background:
     radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, 0.7), transparent 60%),
     repeating-linear-gradient(90deg, transparent 0 46px, rgba(34, 42, 53, 0.05) 46px 52px),
-    linear-gradient(180deg, #8f9db0 0%, #d3d9e0 45%, #e4e7eb 70%);
+    linear-gradient(180deg, #a9bfd8 0%, #eee6da 45%, #ece8e1 70%);
 }

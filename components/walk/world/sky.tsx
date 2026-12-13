@@ -3,13 +3,13 @@
 import { useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { HORIZON, SKY_TOP, SUN_COLOR, SUN_DIR } from './palette';
+import { GLOW_DIR, HORIZON, SKY_TOP, SUN_COLOR, SUN_DIR } from './palette';
 
 /**
- * The sky: blue-grey overhead, pale at the horizon, with slow soft clouds
- * and the sun breaking through on the left. Clouds are procedural noise on a
- * plane high above, so there is nothing to download; they thin out toward
- * the horizon and melt into the haze, and their sides facing the sun are lit.
+ * The sky: clear soft blue overhead, warm cream at the horizon, and a warm
+ * glow of late sun just above the word ARCHIT. A few thin, bright clouds
+ * drift high up (procedural noise, nothing to download); they melt into the
+ * haze toward the horizon.
  */
 export function Sky() {
   const material = useMemo(
@@ -23,10 +23,11 @@ export function Sky() {
           horizon: { value: new THREE.Color(HORIZON) },
           sunDir: { value: SUN_DIR.clone() },
           sunColor: { value: new THREE.Color(SUN_COLOR) },
+          glowDir: { value: GLOW_DIR.clone() },
           time: { value: 0 },
         },
         vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-        fragmentShader: `uniform vec3 top; uniform vec3 horizon; uniform vec3 sunDir; uniform vec3 sunColor; uniform float time; varying vec3 vDir;
+        fragmentShader: `uniform vec3 top; uniform vec3 horizon; uniform vec3 sunDir; uniform vec3 sunColor; uniform vec3 glowDir; uniform float time; varying vec3 vDir;
           float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
           float noise(vec2 p){
             vec2 i = floor(p); vec2 f = fract(p);
@@ -44,22 +45,24 @@ export function Sky() {
             float h = smoothstep(0.0, 0.55, up);
             float g = max(dot(d, sunDir), 0.0);
             vec3 col = mix(horizon, top, h);
-            // The sky warms and brightens a little around the sun.
-            col = mix(col, sunColor, pow(g, 6.0) * 0.35);
+            // The warm glow above the letters: a wide soft wash and a brighter heart.
+            float w = max(dot(d, glowDir), 0.0);
+            col = mix(col, sunColor, pow(w, 5.0) * 0.55);
+            col += sunColor * pow(w, 40.0) * 0.35;
+            col = mix(col, sunColor, pow(g, 8.0) * 0.25);
 
-            // Clouds on a plane overhead, drifting slowly.
-            vec2 uv = d.xz / (up + 0.12) * 0.9 + vec2(time * 0.006, time * 0.002);
+            // A few thin, bright clouds high up, drifting slowly.
+            vec2 uv = d.xz / (up + 0.12) * 0.7 + vec2(time * 0.005, time * 0.0015);
             float n = fbm(uv);
-            float cover = smoothstep(0.42, 0.74, n);
-            // Lit from the sun's side: sample a step toward the sun.
-            float lit = clamp((n - fbm(uv + sunDir.xz * 0.18)) * 3.0 + 0.55, 0.0, 1.0);
-            vec3 cloud = mix(vec3(0.42, 0.47, 0.55), vec3(0.97, 0.97, 0.96), lit);
-            cloud = mix(cloud, sunColor, pow(g, 4.0) * 0.4);
-            float fade = smoothstep(0.015, 0.22, up);
-            col = mix(col, cloud, cover * fade * 0.92);
+            float cover = smoothstep(0.55, 0.82, n);
+            float lit = clamp((n - fbm(uv + sunDir.xz * 0.18)) * 3.0 + 0.75, 0.0, 1.0);
+            vec3 cloud = mix(vec3(0.86, 0.88, 0.92), vec3(1.0, 0.99, 0.97), lit);
+            cloud = mix(cloud, sunColor, pow(w, 3.0) * 0.5);
+            float fade = smoothstep(0.03, 0.3, up);
+            col = mix(col, cloud, cover * fade * 0.55);
 
-            // The sun: a soft glow and a bright core showing through.
-            col += sunColor * (pow(g, 40.0) * 0.5 + smoothstep(0.9993, 0.99975, g) * 0.8) * (1.0 - cover * 0.6);
+            // The sun itself, high on the left.
+            col += sunColor * (pow(g, 60.0) * 0.4 + smoothstep(0.9993, 0.99975, g) * 0.6);
             gl_FragColor = vec4(col, 1.0);
             #include <colorspace_fragment>
           }`,

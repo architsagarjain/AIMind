@@ -2,14 +2,15 @@
 
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { MeshReflectorMaterial } from '@react-three/drei';
 import { CORRIDOR_START, OFFICE_Z } from './route';
 import { STONE, type Materials, HORIZON } from './palette';
 import { useCard } from './labels';
 
 /**
  * The corridor: a long run of portal frames with a thin light line on each,
- * walls of slender graphite fins with the haze showing between them, and an
- * open sky. Repeated parts are instanced, so the whole corridor costs a
+ * walls of slender graphite fins with the haze showing between them, and a
+ * roof (see ceilings.tsx). Repeated parts are instanced, so the whole corridor costs a
  * handful of draw calls. The stop names are written large and faint on the
  * floor, as the architecture's own signage.
  */
@@ -59,16 +60,35 @@ function floorTexture() {
   const c = document.createElement('canvas');
   c.width = c.height = 512;
   const ctx = c.getContext('2d')!;
-  ctx.fillStyle = '#CCD1D8';
+  // Warm pale concrete, polished.
+  const base = ctx.createLinearGradient(0, 0, 512, 512);
+  base.addColorStop(0, '#D4CFC8');
+  base.addColorStop(1, '#CAC5BD');
+  ctx.fillStyle = base;
   ctx.fillRect(0, 0, 512, 512);
-  // A faint mottle so the tiles read as stone, not plastic.
-  for (let i = 0; i < 1400; i++) {
-    ctx.fillStyle = `rgba(${i % 2 ? '255,255,255' : '60,70,85'},${0.015 + Math.random() * 0.02})`;
-    ctx.fillRect(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 6, 2 + Math.random() * 6);
+  // Soft clouding and fine aggregate, so the tiles read as stone, not plastic.
+  for (let i = 0; i < 40; i++) {
+    const x = Math.random() * 512;
+    const y = Math.random() * 512;
+    const r = 30 + Math.random() * 90;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${i % 2 ? '255,252,247' : '120,108,94'},${0.04 + Math.random() * 0.04})`);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
-  ctx.fillStyle = 'rgba(52,62,78,0.34)';
-  ctx.fillRect(0, 0, 512, 5);
-  ctx.fillRect(0, 0, 5, 512);
+  for (let i = 0; i < 2600; i++) {
+    ctx.fillStyle = `rgba(${i % 3 ? '255,255,255' : '82,72,60'},${0.03 + Math.random() * 0.05})`;
+    const sz = 1 + Math.random() * 2.2;
+    ctx.fillRect(Math.random() * 512, Math.random() * 512, sz, sz);
+  }
+  // Joints: a dark line with a light lip, like a ground edge.
+  ctx.fillStyle = 'rgba(70,62,52,0.34)';
+  ctx.fillRect(0, 0, 512, 4);
+  ctx.fillRect(0, 0, 4, 512);
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.fillRect(0, 4, 512, 1);
+  ctx.fillRect(4, 0, 1, 512);
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.colorSpace = THREE.SRGBColorSpace;
@@ -79,49 +99,77 @@ function floorTexture() {
 /** Tile size in metres. */
 const TILE = 3;
 
+/** Each stop's name on the floor, on the side away from its text (the stops zigzag). */
 const WORDMARKS = [
-  { text: 'PROOF', z: -44 },
-  { text: 'JOURNEY', z: -72 },
-  { text: 'WORK', z: -111 },
-  { text: 'WRITING', z: -146 },
+  { text: 'PROOF', z: -44, x: -1.7 },
+  { text: 'JOURNEY', z: -72, x: 1.7 },
+  { text: 'WORK', z: -111, x: -1.7 },
+  { text: 'WRITING', z: -146, x: 1.7 },
 ];
 
-function Wordmark({ text, z }: { text: string; z: number }) {
-  // Centred in the corridor and sized to fit, so no word is ever cut off.
+function Wordmark({ text, z, x }: { text: string; z: number; x: number }) {
+  // Sized to fit its half of the corridor, so no word is ever cut off.
   const tex = useCard({
-    w: 9.6,
+    w: 6.4,
     h: 2.2,
     transparent: true,
     pad: 0.04,
     middle: true,
-    lines: [{ text, size: 0.17, weight: 800, family: 'display', color: 'rgba(20,29,43,0.2)', tracking: -0.02, align: 'center', fit: true }],
+    lines: [{ text, size: 0.17, weight: 800, family: 'display', color: 'rgba(20,29,43,0.3)', tracking: -0.02, align: 'center', fit: true }],
   });
   if (!tex) return null;
   return (
-    <mesh position={[0, 0.02, z]} rotation={[-Math.PI / 2, 0, 0]} userData={{ noShadow: true }}>
-      <planeGeometry args={[9.6, 2.2]} />
+    <mesh position={[x, 0.02, z]} rotation={[-Math.PI / 2, 0, 0]} userData={{ noShadow: true }}>
+      <planeGeometry args={[6.4, 2.2]} />
       <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} />
     </mesh>
   );
 }
 
 /** The floor and the stop names written on it; always drawn, whatever the walls are. */
-export function CorridorFloor() {
-  const floor = useMemo(() => {
+/**
+ * The floor and the stop names written on it; always drawn, whatever the walls
+ * are. On capable screens it is polished: a soft, blurred reflection of the
+ * letters, the light lines and the sky, as on the reference. Phones get the
+ * same floor without the reflection (it renders the world twice).
+ */
+export function CorridorFloor({ reflect }: { reflect: boolean }) {
+  const map = useMemo(() => {
     const t = floorTexture();
     t.repeat.set(320 / TILE, 440 / TILE);
     // The plane starts at x = -130; shift so the route (x = 0) runs down the
     // middle of a row of tiles rather than along a joint.
     t.offset.set(((((-130 + TILE / 2) / TILE) % 1) + 1) % 1, 0);
-    // Pushed back a hair in depth, so the office's own floor (baked in Blender,
-    // at the same height) always wins where they overlap.
-    return new THREE.MeshStandardMaterial({ map: t, roughness: 0.62, metalness: 0, color: '#ffffff', polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 });
+    return t;
   }, []);
+  // Pushed back a hair in depth, so the office's own floor (baked in Blender,
+  // at nearly the same height) always wins where they overlap.
+  const offset = { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 };
   return (
     <group>
       {/* One floor under the plaza and the corridor; the haze ends it. */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[30, 0, -90]} material={floor} receiveShadow userData={{ shadow: 'receive' }}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[30, 0, -90]} receiveShadow userData={{ shadow: 'receive' }}>
         <planeGeometry args={[320, 440]} />
+        {reflect ? (
+          <MeshReflectorMaterial
+            map={map}
+            color="#ffffff"
+            roughness={0.6}
+            metalness={0.05}
+            resolution={1024}
+            blur={[500, 140]}
+            mixBlur={0.85}
+            mixStrength={0.9}
+            mixContrast={1}
+            depthScale={0.9}
+            minDepthThreshold={0.35}
+            maxDepthThreshold={1.4}
+            mirror={0}
+            {...offset}
+          />
+        ) : (
+          <meshStandardMaterial map={map} roughness={0.62} metalness={0} color="#ffffff" {...offset} />
+        )}
       </mesh>
       {WORDMARKS.map((w) => (
         <Wordmark key={w.text} {...w} />

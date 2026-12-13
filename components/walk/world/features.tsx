@@ -1,12 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
 import { useCursor } from '@react-three/drei';
 import { articlesByDate, plain } from '@/content/articles';
 import { heroStats } from '@/content/profile';
 import { projects } from '@/content/projects';
 import { experience } from '@/content/resume';
-import { ACCENT, FACE_RIGHT, type Materials } from './palette';
+import { ACCENT, FACE_LEFT, FACE_RIGHT, type Materials } from './palette';
 import { DOOR_WALL_Z } from './route';
 import { useCard, usePoster, type CardSpec, type Mark, type PosterSpec } from './labels';
 import { DoorWallModel, Stand, WithModel } from './models';
@@ -54,28 +56,70 @@ function Card({ spec, position, rotation = 0, href, lift = 0 }: { spec: CardSpec
  * shadows fall across it, as on the reference), with a little glow of its
  * own so the words never sink into shade.
  */
-function Poster({ spec, position, rotation = 0, href, lift = 0 }: { spec: PosterSpec; position: [number, number, number]; rotation?: number; href?: string; lift?: number }) {
+function Poster({
+  spec,
+  position,
+  rotation = 0,
+  href,
+  lift = 0,
+  prompt,
+}: {
+  spec: PosterSpec;
+  position: [number, number, number];
+  rotation?: number;
+  href?: string;
+  lift?: number;
+  /** Shown over the board on hover, for boards that open a page ("Read article →"). */
+  prompt?: string;
+}) {
   const tex = usePoster(spec);
   const [hover, setHover] = useState(false);
   useCursor(hover && !!href);
+  const board = useRef<THREE.Group>(null);
+  // On hover the board leans out toward you a little.
+  useFrame((_, dt) => {
+    const g = board.current;
+    if (!g) return;
+    const k = 1 - Math.exp(-dt * 12);
+    const want = hover ? 1.045 : 1;
+    g.scale.setScalar(g.scale.x + (want - g.scale.x) * k);
+    g.position.z += ((hover ? 0.08 : 0) - g.position.z) * k;
+  });
+  const pillW = Math.min(1.25, spec.w * 0.9);
   return (
     <group position={position} rotation={[0, rotation, 0]}>
-      <mesh
-        position={[0, spec.h / 2 + lift, 0]}
-        onPointerOver={href ? (e) => (e.stopPropagation(), setHover(true)) : undefined}
-        onPointerOut={href ? () => setHover(false) : undefined}
-        onClick={href ? (e) => (e.stopPropagation(), (window.location.href = href)) : undefined}
-        userData={{ shadow: 'receive' }}
-      >
-        <planeGeometry args={[spec.w, spec.h]} />
-        {tex ? (
-          <meshStandardMaterial key={tex.uuid} map={tex} emissiveMap={tex} emissive="#ffffff" emissiveIntensity={hover ? 0.75 : 0.5} roughness={0.85} />
-        ) : (
-          <meshBasicMaterial key="wait" transparent opacity={0} />
+      <group ref={board} position={[0, spec.h / 2 + lift, 0]}>
+        <mesh
+          onPointerOver={href ? (e) => (e.stopPropagation(), setHover(true)) : undefined}
+          onPointerOut={href ? () => setHover(false) : undefined}
+          onClick={href ? (e) => (e.stopPropagation(), (window.location.href = href)) : undefined}
+          userData={{ shadow: 'receive' }}
+        >
+          <planeGeometry args={[spec.w, spec.h]} />
+          {tex ? (
+            <meshStandardMaterial key={tex.uuid} map={tex} emissiveMap={tex} emissive="#ffffff" emissiveIntensity={hover ? 0.75 : 0.5} roughness={0.85} />
+          ) : (
+            <meshBasicMaterial key="wait" transparent opacity={0} />
+          )}
+        </mesh>
+        {prompt && (
+          <group visible={hover} position={[0, -spec.h / 2 + 0.32, 0.03]}>
+            <Card
+              position={[0, 0, 0]}
+              spec={{
+                w: pillW,
+                h: 0.24,
+                bg: ACCENT,
+                pad: 0.06,
+                middle: true,
+                lines: [{ text: prompt, size: 0.085, weight: 600, family: 'body', color: '#ffffff', align: 'center', fit: true }],
+              }}
+            />
+          </group>
         )}
-      </mesh>
+      </group>
       {href && hover && (
-        <mesh position={[0, lift - 0.05, 0.01]} userData={{ noShadow: true }}>
+        <mesh position={[0, lift - 0.05, 0.09]} userData={{ noShadow: true }}>
           <planeGeometry args={[spec.w, 0.03]} />
           <meshBasicMaterial color={ACCENT} />
         </mesh>
@@ -106,12 +150,12 @@ function Plinth({ m, w, h, lift }: { m: Materials; w: number; h: number; lift: n
 // ------------------------------------------------------------------ proof
 
 function Proof({ m }: { m: Materials }) {
-  // All on the right: the text always sits on the left of the screen.
+  // On the left: this stop's text sits on the right (the stops zigzag).
   const spots = [-45.5, -50, -54.5, -59];
   return (
     <>
       {heroStats.map((s, i) => (
-        <group key={s.label} position={[3.4, 0, spots[i]!]} rotation={[0, FACE_RIGHT, 0]}>
+        <group key={s.label} position={[-3.4, 0, spots[i]!]} rotation={[0, FACE_LEFT, 0]}>
           <WithModel
             fallback={
               <mesh material={m.stone} position={[0, 2.3, -0.3]}>
@@ -130,6 +174,7 @@ function Proof({ m }: { m: Materials }) {
               title: s.value,
               big: true,
               sub: s.label,
+              dark: i % 2 === 1,
               mark: MARKS[(i + 3) % MARKS.length],
             }}
           />
@@ -166,6 +211,7 @@ function Journey({ m }: { m: Materials }) {
                 sub: e.role,
                 mark: MARKS[i % 3],
                 watermark: now ? 'Now' : 'Before',
+                dark: i % 2 === 0,
               }}
             />
           </group>
@@ -181,13 +227,13 @@ function Gallery({ m }: { m: Materials }) {
   return (
     <>
       {projects.map((p, i) => {
-        // All on the right, opposite the text.
+        // On the left: this stop's text sits on the right.
         const z = -111 - i * 5.2;
         const w = 3.0;
         const h = 1.9;
         const top = p.metrics[0];
         return (
-          <group key={p.slug} position={[3.9, 0, z]} rotation={[0, -1.15, 0]}>
+          <group key={p.slug} position={[-3.9, 0, z]} rotation={[0, 1.15, 0]}>
             <WithModel fallback={<Plinth m={m} w={w} h={h} lift={0.86} />}>
               <Stand m={m} name="gallery-frame" />
             </WithModel>
@@ -195,6 +241,7 @@ function Gallery({ m }: { m: Materials }) {
               position={[0, 0, 0.08]}
               lift={0.86}
               href={`/about#${p.slug}`}
+              prompt="Open case study →"
               spec={{
                 w,
                 h,
@@ -203,6 +250,7 @@ function Gallery({ m }: { m: Materials }) {
                 sub: top ? `${top.value} ${top.label}` : undefined,
                 mark: MARKS[i % MARKS.length],
                 cta: 'Case study ↗',
+                dark: i % 2 === 1,
               }}
             />
           </group>
@@ -234,6 +282,7 @@ function Library({ m }: { m: Materials }) {
           position={[3.55, 0.9, -148 - i * 3.1]}
           rotation={FACE_RIGHT - 0.25}
           href={`/articles/${a.slug}`}
+          prompt="Read article →"
           spec={{
             w: 1.15,
             h: 1.65,
@@ -242,6 +291,7 @@ function Library({ m }: { m: Materials }) {
             titleRows: 4,
             watermark: String(i + 1).padStart(2, '0'),
             cta: 'Read ↗',
+            dark: i % 2 === 0,
           }}
         />
       ))}

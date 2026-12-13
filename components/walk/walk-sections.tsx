@@ -20,7 +20,9 @@ import { cn } from '@/lib/utils';
 
 function Panel({ stop, index, children }: { stop: Stop; index: number; children: React.ReactNode }) {
   return (
-    <section id={stop.id} aria-labelledby={`${stop.id}-title`} className="relative" style={{ height: `${stop.vh}svh` }}>
+    // On desktop, clicks pass through the empty page to the world behind it
+    // (the boards open their pages); only the panel itself takes them.
+    <section id={stop.id} aria-labelledby={`${stop.id}-title`} className="relative sm:pointer-events-none" style={{ height: `${stop.vh}svh` }}>
       <div
         className={cn(
           'sticky top-0 flex h-svh items-end px-4 pb-6 sm:px-10 lg:px-16',
@@ -28,7 +30,7 @@ function Panel({ stop, index, children }: { stop: Stop; index: number; children:
           stop.panel === 'right' ? 'sm:justify-end' : 'sm:justify-start',
         )}
       >
-        <div className="walk-panel w-full max-w-[30rem] sm:mt-10">
+        <div className="walk-panel w-full max-w-[30rem] sm:pointer-events-auto sm:mt-10">
           <p className="walk-mono text-[11px] tracking-[0.08em] text-[var(--walk-muted)] uppercase">
             {String(index + 1).padStart(2, '0')} · {stop.place}
           </p>
@@ -62,7 +64,7 @@ export function WalkSections() {
   const articles = articlesByDate().slice(0, 6);
 
   return (
-    <div className="relative z-10">
+    <div className="relative z-10 sm:pointer-events-none">
       <Panel stop={home} index={0}>
         {/* Compact, so it sits under the giant letters rather than over them. */}
         <h1 className="walk-title mt-3 text-[2.4rem] leading-[1] sm:text-[3.2rem]">

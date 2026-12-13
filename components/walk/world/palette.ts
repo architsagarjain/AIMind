@@ -1,19 +1,20 @@
 import * as THREE from 'three';
 
 /**
- * The world's palette, after the reference: cool concrete and near-black
- * letters under a blue-grey sky, with warm light only in the light lines.
+ * The world's palette, after the reference and the office bake: pale
+ * concrete and near-black letters in warm, bright daylight, under a clear
+ * soft-blue sky that turns to warm cream at the horizon.
  * Fog and the horizon share one tone, so every surface fades into the same
  * haze and the frame never looks busy.
  */
 export const PAPER = '#E9E7E2';
-export const SKY_TOP = '#6F7F96';
+export const SKY_TOP = '#A9BFD8';
 export const STONE = '#CFD2D6';
 export const FRAME = '#D9DBDE';
 export const GRAPHITE = '#141D2B';
 export const OAK = '#D8C6AC';
 export const ACCENT = '#2F5BFF';
-/** Warm light lines and bollard caps: the only warm colour in the world. */
+/** Warm light lines and bollard caps. */
 export const LIGHT = '#F6C98B';
 
 /**
@@ -24,9 +25,14 @@ export const LIGHT = '#F6C98B';
  * light agree.
  */
 export const SUN_DIR = new THREE.Vector3(-0.627, 0.643, -0.44).normalize();
-export const SUN_COLOR = '#FFF0DC';
+export const SUN_COLOR = '#FFE6C4';
+/**
+ * Where the sky glows warmest: just above the word ARCHIT as you face it from
+ * the plaza (the sun itself is higher and to the left, for the shadows).
+ */
+export const GLOW_DIR = new THREE.Vector3(-0.1, 0.17, -1).normalize();
 /** Sky at the horizon; the haze uses the same tone. */
-export const HORIZON = '#D3D9E0';
+export const HORIZON = '#EEE6DA';
 
 /** Shared materials, created once per scene. */
 export function createMaterials() {

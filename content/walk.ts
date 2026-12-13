@@ -4,8 +4,9 @@
  * Archit's story, to the desk and the laptop that opens ARCHIT.OS.
  *
  * One source for the page sections (the crawlable text), the nav, the
- * distance counter and the camera. The text always sits on the left and
- * everything the world shows sits on the right, so they never overlap. The world is laid out along -Z: a stop
+ * distance counter and the camera. The stops zigzag like the reference: the
+ * text sits on one side and what the world shows on the other, swapping
+ * sides from stop to stop, so they never overlap. The world is laid out along -Z: a stop
  * covers [from, to] metres of the route, and its section on the page is
  * `vh` tall, so scrolling through the section walks that stretch.
  */
@@ -32,9 +33,9 @@ export interface Stop {
 
 export const STOPS: Stop[] = [
   { id: 'home', label: 'Home', place: 'Plaza', from: 0, to: 40, vh: 170, panel: 'left', low: true },
-  { id: 'proof', label: 'Proof', place: 'Proof hall', from: 40, to: 68, vh: 160, panel: 'left' },
+  { id: 'proof', label: 'Proof', place: 'Proof hall', from: 40, to: 68, vh: 160, panel: 'right' },
   { id: 'journey', label: 'Journey', place: 'Career corridor', from: 68, to: 108, vh: 220, panel: 'left' },
-  { id: 'work', label: 'Work', place: 'Gallery', from: 108, to: 144, vh: 220, panel: 'left' },
+  { id: 'work', label: 'Work', place: 'Gallery', from: 108, to: 144, vh: 220, panel: 'right' },
   { id: 'writing', label: 'Writing', place: 'Library', from: 144, to: 168, vh: 170, panel: 'left' },
   { id: 'hire', label: 'Work with me', place: 'Two doors', from: 168, to: 186, vh: 150, panel: 'left' },
   { id: 'office', label: 'Office', place: 'The office', from: 186, to: 204, vh: 170, panel: 'left' },

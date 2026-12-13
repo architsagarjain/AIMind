@@ -19,8 +19,8 @@
  *  - "baked": the full bake is kept (the office: an interior whose warm
  *    baked light is the look).
  *
- * The plaza floor and the city backdrop are not used: the site draws its own
- * tiled floor and sky.
+ * The plaza floor is not used: the site draws its own tiled floor. The
+ * city backdrop is shown only from inside the office, through its window.
  *
  * The office's dense downloaded props are simplified (meshoptimizer).
  *
@@ -56,8 +56,10 @@ const MODELS = {
   shelf: { mode: 'ao', size: 1024 },
   // The downloaded props (plant, vases, sofa) are far denser than they look at
   // this distance; simplifying keeps their silhouettes and drops most triangles.
-  office: { mode: 'baked', size: 1024, simplify: 0.35 },
+  office: { mode: 'baked', size: 1024, simplify: 0.35, unlit: true },
   mascot: { mode: 'live', skinned: true },
+  // The city and trees outside the office window: shown, as baked, only from inside the office.
+  'office-backdrop': { mode: 'baked', size: 1024, unlit: true },
 };
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
@@ -79,10 +81,15 @@ for (const [name, cfg] of Object.entries(MODELS)) {
     for (const m of root.listMaterials()) m.setBaseColorTexture(null);
   }
 
+  if (cfg.unlit) {
+    // Shown as baked, unlit: the normals are never read.
+    for (const mesh of root.listMeshes()) for (const p of mesh.listPrimitives()) p.setAttribute('NORMAL', null);
+  }
+
   const steps = [dedup(), prune({ keepAttributes: false }), weld()];
   if (cfg.simplify) {
     await MeshoptSimplifier.ready;
-    steps.push(simplify({ simplifier: MeshoptSimplifier, ratio: cfg.simplify, error: 0.002 }));
+    steps.push(simplify({ simplifier: MeshoptSimplifier, ratio: cfg.simplify, error: cfg.error ?? 0.002 }));
   }
   if (cfg.size) steps.push(textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [cfg.size, cfg.size], quality: 80 }));
   // Skinned meshes keep float positions: quantizing them moves the bind pose.

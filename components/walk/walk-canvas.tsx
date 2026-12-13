@@ -15,6 +15,7 @@ import { BollardsModel, CorridorModel, LettersModel, WithModel } from './world/m
 import { Features } from './world/features';
 import { OfficeEnd } from './world/office-end';
 import { Mascot } from './world/mascot';
+import { Ceilings } from './world/ceilings';
 
 /**
  * The walk's 3D world, drawn behind the page.
@@ -98,7 +99,7 @@ function Environment() {
     const pmrem = new THREE.PMREMGenerator(gl);
     const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = env;
-    scene.environmentIntensity = 0.35;
+    scene.environmentIntensity = 0.5;
     return () => {
       env.dispose();
       pmrem.dispose();
@@ -157,7 +158,7 @@ function Sun({ mapSize }: { mapSize: number }) {
   return (
     <directionalLight
       ref={light}
-      intensity={2.6}
+      intensity={3.1}
       color={SUN_COLOR}
       castShadow
       shadow-mapSize-width={mapSize}
@@ -258,20 +259,20 @@ export default function WalkCanvas({ onReady, paused = false }: { onReady: () =>
       onCreated={({ gl, scene }) => {
         gl.setClearColor(HORIZON);
         gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.0;
+        gl.toneMappingExposure = 1.08;
         scene.fog = new THREE.Fog(FOG.color, FOG.near, FOG.far);
       }}
     >
       <Environment />
-      {/* Cool sky light from above and a darker bounce from the ground, so
-          the shade is blue-grey like the reference; the sun brings the warmth. */}
-      <hemisphereLight args={['#E2E9F2', '#8F959E', 1.05]} />
+      {/* Soft daylight from above and a warm bounce off the pale floor, so the
+          shade stays light and warm, like the office bake. */}
+      <hemisphereLight args={['#EEF1F5', '#C9B9A4', 1.35]} />
       <Sun mapSize={mobile ? 1024 : 2048} />
       {/* A faint fill from behind the visitor so faces turned toward you keep some shape. */}
-      <directionalLight position={[25, 35, 60]} intensity={0.3} color="#EEF2F8" />
+      <directionalLight position={[25, 35, 60]} intensity={0.45} color="#FFF4E6" />
       <ShadowFlags />
       <Sky />
-      <CorridorFloor />
+      <CorridorFloor reflect={!mobile} />
       {/* The Blender architecture, each with its greybox until it has loaded. */}
       <WithModel fallback={<PlazaLetters m={m} />}>
         <LettersModel m={m} />
@@ -282,6 +283,7 @@ export default function WalkCanvas({ onReady, paused = false }: { onReady: () =>
       <WithModel fallback={<CorridorGreybox m={m} />}>
         <CorridorModel m={m} />
       </WithModel>
+      <Ceilings m={m} />
       <Suspense fallback={null}>
         <Features m={m} />
         <OfficeEnd m={m} />
