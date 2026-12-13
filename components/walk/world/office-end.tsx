@@ -7,6 +7,7 @@ import { AvatarModel } from '@/components/three/avatar-model';
 import { paintWallpaper } from '@/components/desktop/wallpaper';
 import { DESK, LAPTOP, LID_OFFSET, LID_TILT, OFFICE_END, OFFICE_Z, SCREEN_LOCAL } from './route';
 import type { Materials } from './palette';
+import { OfficeModel, WithModel } from './models';
 
 /**
  * The end of the corridor: a glass partition, then the office, in daylight.
@@ -41,12 +42,10 @@ function screenTexture() {
   return t;
 }
 
-export function OfficeEnd({ m }: { m: Materials }) {
-  const pointer = useRef({ x: 0, y: 0 });
-  const screen = useMemo(() => screenTexture(), []);
+/** The greybox room, desk and chair: shown until the Blender office has loaded. */
+function OfficeGreybox({ m }: { m: Materials }) {
   const depth = OFFICE_Z - OFFICE_END;
   const mid = (OFFICE_Z + OFFICE_END) / 2;
-
   return (
     <group>
       {/* Glass partition with an open doorway in the middle. */}
@@ -105,6 +104,19 @@ export function OfficeEnd({ m }: { m: Materials }) {
           </mesh>
         </group>
       </group>
+    </group>
+  );
+}
+
+export function OfficeEnd({ m }: { m: Materials }) {
+  const pointer = useRef({ x: 0, y: 0 });
+  const screen = useMemo(() => screenTexture(), []);
+
+  return (
+    <group>
+      <WithModel fallback={<OfficeGreybox m={m} />}>
+        <OfficeModel m={m} />
+      </WithModel>
 
       {/* Laptop: base, and the lid tilted back with the OS on screen. */}
       <group position={[LAPTOP.x, LAPTOP.y, LAPTOP.z]}>

@@ -50,16 +50,27 @@ function useLetters() {
   }, []);
 }
 
-export function Plaza({ m }: { m: Materials }) {
+/** The greybox letters: shown until the Blender letters have loaded. */
+export function PlazaLetters({ m }: { m: Materials }) {
   const letters = useLetters();
-  const bollards = useMemo(() => [-9, -4.5, 4.5, 9].flatMap((x) => [-10, 2, 14].map((z) => [x, z] as const)), []);
   return (
     <group>
       {letters.map((l) => (
         <mesh key={l.ch + l.x} geometry={l.geometry} material={m.graphite} position={[l.x, 0, LETTERS_Z - DEPTH]} />
       ))}
+    </group>
+  );
+}
+
+/** Where the bollards stand: two rows each side of the approach. */
+export const BOLLARDS = [-9, -4.5, 4.5, 9].flatMap((x) => [-10, 2, 14].map((z) => [x, z] as const));
+
+/** The greybox bollards: shown until the Blender bollard has loaded. */
+export function PlazaBollards({ m }: { m: Materials }) {
+  return (
+    <group>
       {/* Low bollards with a light cap mark the approach. */}
-      {bollards.map(([x, z]) => (
+      {BOLLARDS.map(([x, z]) => (
         <group key={`${x}:${z}`} position={[x, 0, z]}>
           <mesh material={m.frame} position={[0, 0.45, 0]}>
             <cylinderGeometry args={[0.12, 0.14, 0.9, 16]} />

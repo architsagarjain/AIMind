@@ -84,7 +84,6 @@ const WORDMARKS = [
   { text: 'JOURNEY', z: -72 },
   { text: 'WORK', z: -111 },
   { text: 'WRITING', z: -146 },
-  { text: 'OFFICE', z: -193.5 },
 ];
 
 function Wordmark({ text, z }: { text: string; z: number }) {
@@ -106,7 +105,33 @@ function Wordmark({ text, z }: { text: string; z: number }) {
   );
 }
 
-export function Corridor({ m }: { m: Materials }) {
+/** The floor and the stop names written on it; always drawn, whatever the walls are. */
+export function CorridorFloor() {
+  const floor = useMemo(() => {
+    const t = floorTexture();
+    t.repeat.set(320 / TILE, 440 / TILE);
+    // The plane starts at x = -130; shift so the route (x = 0) runs down the
+    // middle of a row of tiles rather than along a joint.
+    t.offset.set(((((-130 + TILE / 2) / TILE) % 1) + 1) % 1, 0);
+    // Pushed back a hair in depth, so the office's own floor (baked in Blender,
+    // at the same height) always wins where they overlap.
+    return new THREE.MeshStandardMaterial({ map: t, roughness: 0.62, metalness: 0, color: '#ffffff', polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 });
+  }, []);
+  return (
+    <group>
+      {/* One floor under the plaza and the corridor; the haze ends it. */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[30, 0, -90]} material={floor} receiveShadow userData={{ shadow: 'receive' }}>
+        <planeGeometry args={[320, 440]} />
+      </mesh>
+      {WORDMARKS.map((w) => (
+        <Wordmark key={w.text} {...w} />
+      ))}
+    </group>
+  );
+}
+
+/** The greybox walls: shown until the Blender corridor has loaded. */
+export function CorridorGreybox({ m }: { m: Materials }) {
   const frames = useRef<THREE.InstancedMesh>(null);
   const strips = useRef<THREE.InstancedMesh>(null);
   const fins = useRef<THREE.InstancedMesh>(null);
@@ -136,21 +161,8 @@ export function Corridor({ m }: { m: Materials }) {
   useInstances(strips, layout.frameM);
   useInstances(fins, layout.finM);
 
-  const floor = useMemo(() => {
-    const t = floorTexture();
-    t.repeat.set(320 / TILE, 440 / TILE);
-    // The plane starts at x = -130; shift so the route (x = 0) runs down the
-    // middle of a row of tiles rather than along a joint.
-    t.offset.set((((-130 + TILE / 2) / TILE) % 1 + 1) % 1, 0);
-    return new THREE.MeshStandardMaterial({ map: t, roughness: 0.62, metalness: 0, color: '#ffffff' });
-  }, []);
-
   return (
     <group>
-      {/* One floor under the plaza and the corridor; the haze ends it. */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[30, 0, -90]} material={floor} receiveShadow userData={{ shadow: 'receive' }}>
-        <planeGeometry args={[320, 440]} />
-      </mesh>
       <instancedMesh ref={frames} args={[geo.frame, m.frame, layout.frameM.length]} />
       <instancedMesh ref={strips} args={[geo.strip, m.strip, layout.frameM.length]} userData={{ noShadow: true }} />
       <instancedMesh ref={fins} args={[geo.fin, m.graphite, layout.finM.length]} />
@@ -159,9 +171,6 @@ export function Corridor({ m }: { m: Materials }) {
         <mesh key={side} material={m.stone} position={[side * (WALL_X + 0.2), 0.2, (CORRIDOR_START + OFFICE_Z) / 2]}>
           <boxGeometry args={[1.6, 0.4, CORRIDOR_START - OFFICE_Z]} />
         </mesh>
-      ))}
-      {WORDMARKS.map((w) => (
-        <Wordmark key={w.text} {...w} />
       ))}
     </group>
   );

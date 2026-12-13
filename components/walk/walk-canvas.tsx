@@ -9,8 +9,9 @@ import { walk } from './walk-scroll';
 import { createMaterials, HORIZON, SUN_COLOR, SUN_DIR } from './world/palette';
 import { eyeAt, fovAt, lookAt } from './world/route';
 import { Sky } from './world/sky';
-import { Plaza } from './world/plaza';
-import { Corridor, FOG } from './world/corridor';
+import { PlazaBollards, PlazaLetters } from './world/plaza';
+import { CorridorFloor, CorridorGreybox, FOG } from './world/corridor';
+import { BollardsModel, CorridorModel, LettersModel, WithModel } from './world/models';
 import { Features } from './world/features';
 import { OfficeEnd } from './world/office-end';
 import { Mascot } from './world/mascot';
@@ -270,8 +271,17 @@ export default function WalkCanvas({ onReady, paused = false }: { onReady: () =>
       <directionalLight position={[25, 35, 60]} intensity={0.3} color="#EEF2F8" />
       <ShadowFlags />
       <Sky />
-      <Plaza m={m} />
-      <Corridor m={m} />
+      <CorridorFloor />
+      {/* The Blender architecture, each with its greybox until it has loaded. */}
+      <WithModel fallback={<PlazaLetters m={m} />}>
+        <LettersModel m={m} />
+      </WithModel>
+      <WithModel fallback={<PlazaBollards m={m} />}>
+        <BollardsModel m={m} />
+      </WithModel>
+      <WithModel fallback={<CorridorGreybox m={m} />}>
+        <CorridorModel m={m} />
+      </WithModel>
       <Suspense fallback={null}>
         <Features m={m} />
         <OfficeEnd m={m} />

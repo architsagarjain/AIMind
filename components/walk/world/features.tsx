@@ -9,6 +9,7 @@ import { experience } from '@/content/resume';
 import { ACCENT, FACE_RIGHT, type Materials } from './palette';
 import { DOOR_WALL_Z } from './route';
 import { useCard, usePoster, type CardSpec, type Mark, type PosterSpec } from './labels';
+import { DoorWallModel, Stand, WithModel } from './models';
 
 /**
  * What each stop shows inside the world, built from the same content files as
@@ -35,11 +36,7 @@ function Card({ spec, position, rotation = 0, href, lift = 0 }: { spec: CardSpec
       >
         <planeGeometry args={[spec.w, spec.h]} />
         {/* Printed-panel look: unlit, so the text reads the same from any angle. */}
-        {tex ? (
-          <meshBasicMaterial key={tex.uuid} map={tex} color={hover ? '#ffffff' : '#F4F3F0'} toneMapped={false} />
-        ) : (
-          <meshBasicMaterial key="wait" transparent opacity={0} />
-        )}
+        {tex ? <meshBasicMaterial key={tex.uuid} map={tex} color={hover ? '#ffffff' : '#F4F3F0'} toneMapped={false} /> : <meshBasicMaterial key="wait" transparent opacity={0} />}
       </mesh>
       {/* Hover: a thin accent line under the board. */}
       {href && hover && (
@@ -72,14 +69,7 @@ function Poster({ spec, position, rotation = 0, href, lift = 0 }: { spec: Poster
       >
         <planeGeometry args={[spec.w, spec.h]} />
         {tex ? (
-          <meshStandardMaterial
-            key={tex.uuid}
-            map={tex}
-            emissiveMap={tex}
-            emissive="#ffffff"
-            emissiveIntensity={hover ? 0.75 : 0.5}
-            roughness={0.85}
-          />
+          <meshStandardMaterial key={tex.uuid} map={tex} emissiveMap={tex} emissive="#ffffff" emissiveIntensity={hover ? 0.75 : 0.5} roughness={0.85} />
         ) : (
           <meshBasicMaterial key="wait" transparent opacity={0} />
         )}
@@ -122,9 +112,15 @@ function Proof({ m }: { m: Materials }) {
     <>
       {heroStats.map((s, i) => (
         <group key={s.label} position={[3.4, 0, spots[i]!]} rotation={[0, FACE_RIGHT, 0]}>
-          <mesh material={m.stone} position={[0, 2.3, -0.3]}>
-            <boxGeometry args={[2.5, 4.6, 0.55]} />
-          </mesh>
+          <WithModel
+            fallback={
+              <mesh material={m.stone} position={[0, 2.3, -0.3]}>
+                <boxGeometry args={[2.5, 4.6, 0.55]} />
+              </mesh>
+            }
+          >
+            <Stand m={m} name="monolith" position={[0, 0, -0.3]} />
+          </WithModel>
           <Poster
             position={[0, 0.6, 0.0]}
             spec={{
@@ -156,10 +152,12 @@ function Journey({ m }: { m: Materials }) {
         const h = 2.35;
         return (
           <group key={e.org + e.role} position={[3.4, 0, z]} rotation={[0, FACE_RIGHT, 0]}>
-            <Plinth m={m} w={w} h={h} lift={0.35} />
+            <WithModel fallback={<Plinth m={m} w={w} h={h} lift={0.41} />}>
+              <Stand m={m} name="board-stand" />
+            </WithModel>
             <Poster
-              position={[0, 0, 0.0]}
-              lift={0.35}
+              position={[0, 0, 0.04]}
+              lift={0.41}
               spec={{
                 w,
                 h,
@@ -190,10 +188,12 @@ function Gallery({ m }: { m: Materials }) {
         const top = p.metrics[0];
         return (
           <group key={p.slug} position={[3.9, 0, z]} rotation={[0, -1.15, 0]}>
-            <Plinth m={m} w={w} h={h} lift={0.85} />
+            <WithModel fallback={<Plinth m={m} w={w} h={h} lift={0.86} />}>
+              <Stand m={m} name="gallery-frame" />
+            </WithModel>
             <Poster
-              position={[0, 0, 0.0]}
-              lift={0.85}
+              position={[0, 0, 0.08]}
+              lift={0.86}
               href={`/about#${p.slug}`}
               spec={{
                 w,
@@ -219,9 +219,15 @@ function Library({ m }: { m: Materials }) {
   return (
     <>
       {/* A long low shelf on the right, with the articles standing on it. */}
-      <mesh material={m.frame} position={[3.7, 0.45, -156]}>
-        <boxGeometry args={[1.2, 0.9, 19]} />
-      </mesh>
+      <WithModel
+        fallback={
+          <mesh material={m.frame} position={[3.7, 0.45, -156]}>
+            <boxGeometry args={[1.2, 0.9, 19]} />
+          </mesh>
+        }
+      >
+        <Stand m={m} name="shelf" position={[3.7, 0, -156]} rotY={Math.PI / 2} />
+      </WithModel>
       {list.map((a, i) => (
         <Poster
           key={a.slug}
@@ -273,15 +279,18 @@ function DoorWall({ m }: { m: Materials }) {
   );
 }
 
-function Door({ m, x, title, sub, href }: { m: Materials; x: number; title: string; sub: string; href: string }) {
+/** A door: drawn in code for the greybox; over the Blender wall (`ghost`), only its click area, hover light and sign. */
+function Door({ m, x, title, sub, href, ghost = false }: { m: Materials; x: number; title: string; sub: string; href: string; ghost?: boolean }) {
   const [hover, setHover] = useState(false);
   useCursor(hover);
   return (
     <group position={[x, 0, DOOR_WALL_Z + 0.02]}>
       {/* Frame */}
-      <mesh material={m.frame} position={[0, 1.75, -0.05]}>
-        <boxGeometry args={[2.1, 3.4, 0.14]} />
-      </mesh>
+      {!ghost && (
+        <mesh material={m.frame} position={[0, 1.75, -0.05]}>
+          <boxGeometry args={[2.1, 3.4, 0.14]} />
+        </mesh>
+      )}
       <mesh
         position={[0, 1.6, 0.06]}
         onPointerOver={(e) => (e.stopPropagation(), setHover(true))}
@@ -289,13 +298,15 @@ function Door({ m, x, title, sub, href }: { m: Materials; x: number; title: stri
         onClick={(e) => (e.stopPropagation(), (window.location.href = href))}
       >
         <boxGeometry args={[1.6, 3.0, 0.06]} />
-        <meshStandardMaterial color={hover ? '#2A3442' : '#222A35'} roughness={0.6} />
+        {ghost ? <meshBasicMaterial colorWrite={false} depthWrite={false} /> : <meshStandardMaterial color={hover ? '#2A3442' : '#222A35'} roughness={0.6} />}
       </mesh>
       {/* Light under the door, brighter on hover. */}
-      <mesh position={[0, 0.03, 0.12]}>
-        <boxGeometry args={[1.6, 0.04, 0.02]} />
-        <meshStandardMaterial color="#E4EEFF" emissive="#E4EEFF" emissiveIntensity={hover ? 3 : 1.2} />
-      </mesh>
+      {(!ghost || hover) && (
+        <mesh position={[0, 0.03, 0.12]} userData={{ noShadow: true }}>
+          <boxGeometry args={[1.6, 0.04, 0.02]} />
+          <meshStandardMaterial color="#E4EEFF" emissive="#E4EEFF" emissiveIntensity={hover ? 3 : 1.2} />
+        </mesh>
+      )}
       <Card
         position={[0, 3.55, 0.02]}
         spec={{
@@ -313,6 +324,16 @@ function Door({ m, x, title, sub, href }: { m: Materials; x: number; title: stri
   );
 }
 
+function Doors({ m, model = false }: { m: Materials; model?: boolean }) {
+  return (
+    <>
+      {model ? <DoorWallModel m={m} /> : <DoorWall m={m} />}
+      <Door m={m} ghost={model} x={1.2} title="Hiring?" sub="Founder's Office · Chief of Staff · Strategy" href="/work-with-me#roles" />
+      <Door m={m} ghost={model} x={3.6} title="Consulting?" sub="GTM · Pricing · Unit economics" href="/work-with-me#consulting" />
+    </>
+  );
+}
+
 export function Features({ m }: { m: Materials }) {
   return (
     <>
@@ -320,10 +341,9 @@ export function Features({ m }: { m: Materials }) {
       <Journey m={m} />
       <Gallery m={m} />
       <Library m={m} />
-      <DoorWall m={m} />
-      <Door m={m} x={1.2} title="Hiring?" sub="Founder's Office · Chief of Staff · Strategy" href="/work-with-me#roles" />
-      <Door m={m} x={3.6} title="Consulting?" sub="GTM · Pricing · Unit economics" href="/work-with-me#consulting" />
+      <WithModel fallback={<Doors m={m} />}>
+        <Doors m={m} model />
+      </WithModel>
     </>
   );
 }
-

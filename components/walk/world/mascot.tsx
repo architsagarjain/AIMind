@@ -7,6 +7,7 @@ import { DIVE_START } from '@/content/walk';
 import { walk } from '../walk-scroll';
 import { ACCENT } from './palette';
 import { eyeAt } from './route';
+import { MascotModel, WithModel, type MascotMotion } from './models';
 
 /**
  * The companion: a small round character with big eyes and a glowing
@@ -26,6 +27,7 @@ export function Mascot() {
   const arms = useRef<[THREE.Mesh | null, THREE.Mesh | null]>([null, null]);
   const bulb = useRef<THREE.MeshStandardMaterial>(null);
   const state = useRef({ pos: new THREE.Vector3(), yaw: Math.PI, phase: 0, init: false, side: 1 });
+  const motion = useRef<MascotMotion>({ walking: 0, idle: false });
   const tmp = useMemo(() => ({ a: new THREE.Vector3(), b: new THREE.Vector3(), cam: new THREE.Vector3() }), []);
 
   const mats = useMemo(
@@ -57,7 +59,10 @@ export function Mascot() {
     // cross wall's opening so it doesn't clip the wall.
     const wantSide = d > 174 && d < 192 ? 0.3 : 1;
     s.side += (wantSide - s.side) * (1 - Math.exp(-dt * 1.5));
-    const target = tmp.a.clone().setY(0).addScaledVector(right, SIDE * s.side);
+    const target = tmp.a
+      .clone()
+      .setY(0)
+      .addScaledVector(right, SIDE * s.side);
     // At the end, wait beside the desk.
     if (walk.d > DIVE_START - 10) target.lerp(new THREE.Vector3(2.7, 0, -201.5), Math.min(1, (walk.d - (DIVE_START - 10)) / 10));
 
@@ -100,15 +105,13 @@ export function Mascot() {
       ar.rotation.z = -0.5 - Math.sin(s.phase) * 0.3 * walking;
     }
     if (bulb.current) bulb.current.emissiveIntensity = 1.6 + Math.sin(t * 3) * 0.6;
+    motion.current.walking = walking;
+    motion.current.idle = idle;
   });
 
-  return (
-    <group ref={root} scale={0.82}>
-      {/* Soft contact shadow */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
-        <circleGeometry args={[0.3, 32]} />
-        <meshBasicMaterial color="#1A2029" transparent opacity={0.12} depthWrite={false} />
-      </mesh>
+  // Built from primitives: shown until the Blender model has loaded.
+  const primitive = (
+    <group scale={0.82}>
       {[-1, 1].map((s, i) => (
         <mesh
           key={s}
@@ -164,6 +167,19 @@ export function Mascot() {
           <meshStandardMaterial ref={bulb} color={ACCENT} emissive={ACCENT} emissiveIntensity={1.6} />
         </mesh>
       </group>
+    </group>
+  );
+
+  return (
+    <group ref={root}>
+      {/* Soft contact shadow */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
+        <circleGeometry args={[0.25, 32]} />
+        <meshBasicMaterial color="#1A2029" transparent opacity={0.12} depthWrite={false} />
+      </mesh>
+      <WithModel fallback={primitive}>
+        <MascotModel motion={motion} />
+      </WithModel>
     </group>
   );
 }
