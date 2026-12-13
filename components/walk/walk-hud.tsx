@@ -1,0 +1,117 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { Menu, X } from 'lucide-react';
+import { ROUTE_LENGTH, STOPS, stopAt } from '@/content/walk';
+import { cn } from '@/lib/utils';
+import { goToStop, useWalkDistance } from './walk-scroll';
+
+/**
+ * The chrome over the world: a name pill, the stops as a numbered pill bar
+ * (a menu on phones), and on the right edge a thin rail with where you are
+ * and how far along the route. Kept small and quiet so the world carries
+ * the page. Every stop is a real #anchor, so it also works without script.
+ */
+export function WalkHud() {
+  const d = useWalkDistance();
+  const current = stopAt(d);
+  const [menu, setMenu] = useState(false);
+
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menu]);
+
+  const go = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    setMenu(false);
+    goToStop(id);
+  };
+
+  return (
+    <>
+      <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-5">
+        <Link href="/" className="walk-glass flex h-11 items-center gap-2 rounded-full pr-4 pl-3 text-[14px] font-semibold text-[var(--walk-ink)]">
+          <span className="walk-mark" aria-hidden />
+          {/* Name on wider screens; the monogram alone is enough on a phone. */}
+          <span className="hidden sm:inline">Archit Sagar Jain</span>
+          <span className="sm:hidden">Archit</span>
+        </Link>
+
+        <nav aria-label="Stops on the walk" className="walk-glass hidden h-11 items-center gap-0.5 rounded-full px-1.5 lg:flex">
+          {STOPS.map((s, i) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              onClick={go(s.id)}
+              aria-current={current.id === s.id ? 'location' : undefined}
+              className={cn(
+                'walk-mono flex h-8 items-center gap-1.5 rounded-full px-3 text-[11px] tracking-[0.06em] uppercase transition-colors',
+                current.id === s.id ? 'bg-[var(--walk-ink)] text-[var(--walk-paper)]' : 'text-[var(--walk-muted)] hover:text-[var(--walk-ink)]',
+              )}
+            >
+              <span className="opacity-60">{String(i + 1).padStart(2, '0')}</span>
+              {s.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Link href="/work-with-me" className="walk-glass hidden h-11 items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-[var(--walk-ink)] sm:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--walk-accent)]" aria-hidden />
+            Open to roles and projects
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMenu((m) => !m)}
+            aria-expanded={menu}
+            aria-controls="walk-menu"
+            className="flex h-11 items-center gap-2 rounded-full bg-[var(--walk-ink)] px-4 text-[12px] font-semibold tracking-[0.08em] text-[var(--walk-paper)] uppercase lg:hidden"
+          >
+            {menu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            Menu
+          </button>
+        </div>
+      </header>
+
+      {/* Phones and tablets: the stops as a sheet. */}
+      {menu && (
+        <div id="walk-menu" className="fixed inset-x-3 top-[4.5rem] z-40 rounded-3xl bg-[var(--walk-paper)] p-2 shadow-[0_20px_60px_-20px_#1a1f2a55] lg:hidden">
+          {STOPS.map((s, i) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              onClick={go(s.id)}
+              className={cn(
+                'flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-semibold',
+                current.id === s.id ? 'bg-[var(--walk-ink)] text-[var(--walk-paper)]' : 'text-[var(--walk-ink)]',
+              )}
+            >
+              <span>
+                <span className="walk-mono mr-3 text-[11px] opacity-60">{String(i + 1).padStart(2, '0')}</span>
+                {s.label}
+              </span>
+              <span className="walk-mono text-[11px] opacity-60">{s.place}</span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      {/* Where you are on the route. */}
+      <div className="pointer-events-none fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 sm:flex" aria-hidden>
+        <div className="relative h-[38vh] w-px bg-[var(--walk-line-strong)]">
+          <span
+            className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--walk-accent)] shadow-[0_0_0_4px_#2f5bff22]"
+            style={{ top: `${(d / ROUTE_LENGTH) * 100}%` }}
+          />
+        </div>
+        <p className="walk-mono text-[10.5px] tracking-[0.08em] whitespace-nowrap text-[var(--walk-muted)] uppercase [writing-mode:vertical-rl]">
+          {current.place} · {String(d).padStart(3, '0')} / {ROUTE_LENGTH} m
+        </p>
+      </div>
+    </>
+  );
+}
