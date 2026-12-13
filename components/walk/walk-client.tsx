@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'framer-motion';
-import { DIVE_START, ROUTE_LENGTH, STOPS, stopAt } from '@/content/walk';
+import { DIVE_START, ROUTE_LENGTH, STOPS } from '@/content/walk';
 import { useWindows } from '@/lib/store/windows';
 import { useTelemetry } from '@/lib/hooks/use-telemetry';
 import { useCanRender3D } from '@/lib/hooks/use-preferences';
 import { SmoothScroll } from '@/components/motion/smooth-scroll';
-import { subscribeWalk, useWalkDistance, useWalkScroll } from './walk-scroll';
+import { subscribeWalk, useWalkDistance, useWalkScroll, walk } from './walk-scroll';
 import { WalkHud } from './walk-hud';
 
 /**
@@ -115,6 +115,7 @@ export function WalkClient() {
         <HazeBank />
       </div>
       {checked && can3D && <Loader done={ready} />}
+      {can3D && <PanelTiming />}
       <WalkHud />
 
       <AnimatePresence>
@@ -140,6 +141,44 @@ export function WalkClient() {
 }
 
 /**
+ * Each stop's text comes in as you reach the stop and leaves before the next
+ * stop's boards come into view on its side (see `textUntil`), with a short
+ * fade and rise (walk.css). Desktop only: on phones the text is a card under
+ * the world. Server HTML has no flag, so without JavaScript all text shows.
+ */
+/** Whether a stop's text is up at distance d (desktop): from just before the stop until its boards need the room. */
+function textUp(stop: (typeof STOPS)[number], d: number) {
+  return d >= stop.from - 3 && d < (stop.textUntil ?? stop.to);
+}
+
+function PanelTiming() {
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 640px)');
+    const panels = STOPS.map((s) => ({ stop: s, el: document.querySelector<HTMLElement>(`#${s.id} .walk-panel`) }));
+    let last = 0;
+    const apply = (d: number) => {
+      last = d;
+      for (const { stop, el } of panels) {
+        if (!el) continue;
+        // Whole metres, like the haze bank's distance, so the two always agree.
+        const shown = !wide.matches || textUp(stop, Math.round(d));
+        el.dataset.shown = shown ? 'true' : 'false';
+      }
+    };
+    const unsub = subscribeWalk(apply);
+    apply(walk.d);
+    const onChange = () => apply(last);
+    wide.addEventListener('change', onChange);
+    return () => {
+      unsub();
+      wide.removeEventListener('change', onChange);
+      for (const { el } of panels) if (el) delete el.dataset.shown;
+    };
+  }, []);
+  return null;
+}
+
+/**
  * A bank of haze down the side the text is on while you're inside the
  * corridor, so the words sit on fog rather than on the dark fins. It swaps
  * sides with the text as the stops zigzag. Desktop only: phones put the text
@@ -155,7 +194,8 @@ function HazeBank() {
     Math.min(1, Math.max(0, (d - (corridorFrom - 8)) / 8)) *
     (1 - 0.4 * Math.min(1, Math.max(0, (d - officeFrom) / 6))) *
     Math.min(1, Math.max(0, (DIVE_START - d) / 3));
-  const side = stopAt(d).panel;
+  // Only while a stop's text is up, on its side.
+  const side = STOPS.findLast((s) => textUp(s, d))?.panel ?? null;
   return (
     <>
       {(['left', 'right'] as const).map((s) => (

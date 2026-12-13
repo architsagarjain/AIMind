@@ -11,6 +11,11 @@ except these props in the office, downloaded from Poly Haven under CC0
 - gallinera_chair: https://polyhaven.com/a/gallinera_chair
 - pachira_aquatica_01: https://polyhaven.com/a/pachira_aquatica_01
 
+Sky (not a model): the walk's evening sky is "Evening Road 01 (Pure Sky)" from
+Poly Haven, CC0 (photography Sergej Majboroda, sky edits Jarod Guest),
+https://polyhaven.com/a/evening_road_01_puresky, graded with
+`scripts/sky/grade.py` into `public/walk/sky-evening.jpg`.
+
 To update a model: export the new .glb from Blender, then run
 `node scripts/optimize-walk-models.mjs <exports-folder>` and commit
 `public/walk/models/`.

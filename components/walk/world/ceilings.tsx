@@ -2,7 +2,8 @@
 
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { CORRIDOR_START, OFFICE_END, OFFICE_Z } from './route';
+import { CORRIDOR_START, DOOR_WALL_Z, OFFICE_END, OFFICE_Z } from './route';
+import { useCard } from './labels';
 import type { Materials } from './palette';
 
 /**
@@ -20,6 +21,25 @@ const CORRIDOR_END = OFFICE_Z;
 
 const OFFICE_CEIL_Y = 4.4;
 const OFFICE_HALF_W = 5.7;
+
+/** Big quiet signage over the cross wall, like the stop names on the floor. */
+function OfficeSign() {
+  const tex = useCard({
+    w: 9,
+    h: 1.6,
+    transparent: true,
+    pad: 0.02,
+    middle: true,
+    lines: [{ text: 'THE OFFICE', size: 0.13, weight: 800, family: 'display', color: 'rgba(20,29,43,0.82)', tracking: 0.04, align: 'center', fit: true }],
+  });
+  if (!tex) return null;
+  return (
+    <mesh position={[0, 6.75, DOOR_WALL_Z + 0.02]} userData={{ noShadow: true }}>
+      <planeGeometry args={[9, 1.6]} />
+      <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} />
+    </mesh>
+  );
+}
 
 export function Ceilings({ m }: { m: Materials }) {
   const beams = useRef<THREE.InstancedMesh>(null);
@@ -57,6 +77,20 @@ export function Ceilings({ m }: { m: Materials }) {
           <planeGeometry args={[0.14, length]} />
         </mesh>
       ))}
+
+      {/* The wall above the cross wall's doors, up to the roof, with its sign
+          and a light line along the top of the doors. Then the same over the
+          office's glass front. */}
+      <mesh material={m.frame} position={[0, (4.6 + CEIL_Y) / 2, DOOR_WALL_Z - 0.15]} {...roof} castShadow>
+        <boxGeometry args={[HALF_W * 2, CEIL_Y - 4.6, 0.3]} />
+      </mesh>
+      <mesh material={m.strip} position={[0, 4.72, DOOR_WALL_Z + 0.005]} {...roof}>
+        <planeGeometry args={[HALF_W * 2 - 1.2, 0.06]} />
+      </mesh>
+      <OfficeSign />
+      <mesh material={m.frame} position={[0, (OFFICE_CEIL_Y + CEIL_Y) / 2 + 0.1, OFFICE_Z + 0.15]} {...roof}>
+        <boxGeometry args={[HALF_W * 2, CEIL_Y - OFFICE_CEIL_Y + 0.2, 0.3]} />
+      </mesh>
 
       {/* Office ceiling, with a light line round a shallow coffer */}
       <mesh material={m.frame} position={[0, OFFICE_CEIL_Y + 0.12, officeMid]} {...roof}>

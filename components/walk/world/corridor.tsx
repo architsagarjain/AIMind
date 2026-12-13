@@ -102,9 +102,9 @@ const TILE = 3;
 /** Each stop's name on the floor, on the side away from its text (the stops zigzag). */
 const WORDMARKS = [
   { text: 'PROOF', z: -44, x: -1.7 },
-  { text: 'JOURNEY', z: -72, x: 1.7 },
-  { text: 'WORK', z: -111, x: -1.7 },
-  { text: 'WRITING', z: -146, x: 1.7 },
+  { text: 'JOURNEY', z: -76, x: 1.7 },
+  { text: 'WORK', z: -112, x: -1.7 },
+  { text: 'WRITING', z: -147, x: 1.7 },
 ];
 
 function Wordmark({ text, z, x }: { text: string; z: number; x: number }) {

@@ -10,11 +10,15 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['lucide-react', 'framer-motion', '@react-three/drei'],
   },
   async redirects() {
-    return Object.entries(RETIRED_SLUGS).map(([from, to]) => ({
-      source: `/articles/${from}`,
-      destination: `/articles/${to}`,
-      permanent: true,
-    }));
+    return [
+      // The walk was previewed at /walk before it became the home page.
+      { source: '/walk', destination: '/', permanent: true },
+      ...Object.entries(RETIRED_SLUGS).map(([from, to]) => ({
+        source: `/articles/${from}`,
+        destination: `/articles/${to}`,
+        permanent: true,
+      })),
+    ];
   },
   async headers() {
     return [

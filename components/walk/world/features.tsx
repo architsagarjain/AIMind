@@ -191,7 +191,8 @@ function Journey({ m }: { m: Materials }) {
     <>
       {experience.map((e, i) => {
         // All on the right: the text panel for this stop sits on the left.
-        const z = -73 - i * 4;
+        // Starting a little into the stop, so the proof text has cleared before they come into view.
+        const z = -80 - i * 4;
         const now = /present/i.test(e.period);
         const w = 1.5;
         const h = 2.35;
@@ -228,7 +229,7 @@ function Gallery({ m }: { m: Materials }) {
     <>
       {projects.map((p, i) => {
         // On the left: this stop's text sits on the right.
-        const z = -111 - i * 5.2;
+        const z = -116 - i * 4.6;
         const w = 3.0;
         const h = 1.9;
         const top = p.metrics[0];
@@ -269,17 +270,17 @@ function Library({ m }: { m: Materials }) {
       {/* A long low shelf on the right, with the articles standing on it. */}
       <WithModel
         fallback={
-          <mesh material={m.frame} position={[3.7, 0.45, -156]}>
+          <mesh material={m.frame} position={[3.7, 0.45, -158.5]}>
             <boxGeometry args={[1.2, 0.9, 19]} />
           </mesh>
         }
       >
-        <Stand m={m} name="shelf" position={[3.7, 0, -156]} rotY={Math.PI / 2} />
+        <Stand m={m} name="shelf" position={[3.7, 0, -158.5]} rotY={Math.PI / 2} />
       </WithModel>
       {list.map((a, i) => (
         <Poster
           key={a.slug}
-          position={[3.55, 0.9, -148 - i * 3.1]}
+          position={[3.55, 0.9, -151 - i * 2.9]}
           rotation={FACE_RIGHT - 0.25}
           href={`/articles/${a.slug}`}
           prompt="Read article →"

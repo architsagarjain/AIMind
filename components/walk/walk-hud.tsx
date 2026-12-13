@@ -109,6 +109,10 @@ export function WalkHud() {
             <span>All articles</span>
             <ArrowUpRight className="h-4 w-4 opacity-60" aria-hidden />
           </Link>
+          <Link href="/classic" className="flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-semibold text-[var(--walk-ink)]">
+            <span>Original site</span>
+            <ArrowUpRight className="h-4 w-4 opacity-60" aria-hidden />
+          </Link>
         </div>
       )}
 

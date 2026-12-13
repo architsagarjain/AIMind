@@ -189,8 +189,9 @@ export function WalkSections() {
           <Link href="/ask" className={pillDark}>
             Talk to Archit <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link href="/" className={pill}>
-            Open ARCHIT.OS
+          {/* The original night-office site, kept at its own link. */}
+          <Link href="/classic" className={pill}>
+            Original site <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
       </Panel>

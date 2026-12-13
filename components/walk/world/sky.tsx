@@ -1,16 +1,25 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { GLOW_DIR, HORIZON, SKY_TOP, SUN_COLOR, SUN_DIR } from './palette';
 
 /**
- * The sky: clear soft blue overhead, warm cream at the horizon, and a warm
- * glow of late sun just above the word ARCHIT. A few thin, bright clouds
- * drift high up (procedural noise, nothing to download); they melt into the
- * haze toward the horizon.
+ * A photographed cloud sky (Poly Haven's "Evening Road 01 (Pure Sky)", CC0),
+ * graded to a bright late-evening orange: dusty lavender overhead, peach and
+ * gold toward the horizon. Only the upper half is shipped (154 KB), cropped
+ * just below the horizon, and it is turned so the brightest part of the sky
+ * sits just above the word ARCHIT.
+ *
+ * Until the photo arrives (or if it fails) the procedural sky below shows,
+ * then the photo fades in over it. scripts/sky/grade.py remakes the image.
  */
+const SKY_URL = '/walk/sky-evening.jpg';
+/** Share of the full panorama's height in the file (zenith to just below the horizon). */
+const SKY_CROP = 0.56;
+/** Where the photo's bright patch is across its width (0..1). */
+const SKY_GLOW_U = 0.725;
 export function Sky() {
   const material = useMemo(
     () =>
@@ -25,9 +34,12 @@ export function Sky() {
           sunColor: { value: new THREE.Color(SUN_COLOR) },
           glowDir: { value: GLOW_DIR.clone() },
           time: { value: 0 },
+          photo: { value: null as THREE.Texture | null },
+          photoMix: { value: 0 },
+          uOffset: { value: SKY_GLOW_U - Math.atan2(GLOW_DIR.x, -GLOW_DIR.z) / (Math.PI * 2) },
         },
         vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-        fragmentShader: `uniform vec3 top; uniform vec3 horizon; uniform vec3 sunDir; uniform vec3 sunColor; uniform vec3 glowDir; uniform float time; varying vec3 vDir;
+        fragmentShader: `uniform vec3 top; uniform vec3 horizon; uniform vec3 sunDir; uniform vec3 sunColor; uniform vec3 glowDir; uniform float time; uniform sampler2D photo; uniform float photoMix; uniform float uOffset; varying vec3 vDir;
           float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
           float noise(vec2 p){
             vec2 i = floor(p); vec2 f = fract(p);
@@ -63,14 +75,44 @@ export function Sky() {
 
             // The sun itself, high on the left.
             col += sunColor * (pow(g, 60.0) * 0.4 + smoothstep(0.9993, 0.99975, g) * 0.6);
+
+            if (photoMix > 0.0) {
+              float u = fract(atan(d.x, -d.z) / 6.2831853 + uOffset);
+              float v = acos(clamp(d.y, -1.0, 1.0)) / 3.1415927 / ${SKY_CROP.toFixed(3)};
+              vec3 p = texture2D(photo, vec2(u, 1.0 - min(v, 0.995))).rgb;
+              // Below the horizon, melt into the haze.
+              p = mix(p, horizon, smoothstep(-0.01, -0.12, d.y));
+              col = mix(col, p, photoMix);
+            }
             gl_FragColor = vec4(col, 1.0);
             #include <colorspace_fragment>
           }`,
       }),
     [],
   );
+  useEffect(() => {
+    let alive = true;
+    let tex: THREE.Texture | null = null;
+    new THREE.TextureLoader().load(SKY_URL, (t) => {
+      if (!alive) return t.dispose();
+      t.colorSpace = THREE.SRGBColorSpace;
+      // No mipmaps: the photo is only ever magnified, and mip selection
+      // would draw a seam where the longitude wraps.
+      t.generateMipmaps = false;
+      t.minFilter = THREE.LinearFilter;
+      t.wrapS = THREE.RepeatWrapping;
+      tex = t;
+      material.uniforms.photo!.value = t;
+    });
+    return () => {
+      alive = false;
+      tex?.dispose();
+    };
+  }, [material]);
   useFrame((_, dt) => {
-    material.uniforms.time!.value += dt;
+    const u = material.uniforms;
+    u.time!.value += dt;
+    if (u.photo!.value && u.photoMix!.value < 1) u.photoMix!.value = Math.min(1, u.photoMix!.value + dt * 1.5);
   });
   return (
     <mesh material={material} renderOrder={-1} frustumCulled={false} userData={{ noShadow: true }}>

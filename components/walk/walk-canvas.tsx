@@ -266,7 +266,7 @@ export default function WalkCanvas({ onReady, paused = false }: { onReady: () =>
       <Environment />
       {/* Soft daylight from above and a warm bounce off the pale floor, so the
           shade stays light and warm, like the office bake. */}
-      <hemisphereLight args={['#EEF1F5', '#C9B9A4', 1.35]} />
+      <hemisphereLight args={['#F4E9E0', '#C9B39E', 1.35]} />
       <Sun mapSize={mobile ? 1024 : 2048} />
       {/* A faint fill from behind the visitor so faces turned toward you keep some shape. */}
       <directionalLight position={[25, 35, 60]} intensity={0.45} color="#FFF4E6" />

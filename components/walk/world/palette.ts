@@ -25,14 +25,14 @@ export const LIGHT = '#F6C98B';
  * light agree.
  */
 export const SUN_DIR = new THREE.Vector3(-0.627, 0.643, -0.44).normalize();
-export const SUN_COLOR = '#FFE6C4';
+export const SUN_COLOR = '#FFDDB8';
 /**
  * Where the sky glows warmest: just above the word ARCHIT as you face it from
  * the plaza (the sun itself is higher and to the left, for the shadows).
  */
 export const GLOW_DIR = new THREE.Vector3(-0.1, 0.17, -1).normalize();
-/** Sky at the horizon; the haze uses the same tone. */
-export const HORIZON = '#EEE6DA';
+/** Sky at the horizon; the haze uses the same tone (the evening sky photo's peach). */
+export const HORIZON = '#E9CDB8';
 
 /** Shared materials, created once per scene. */
 export function createMaterials() {

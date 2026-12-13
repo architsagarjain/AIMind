@@ -29,13 +29,19 @@ export interface Stop {
   low?: boolean;
   /** Part of the route but not listed in the nav (the dive into the laptop). */
   hidden?: boolean;
+  /**
+   * Where the text leaves (desktop), if before the stop ends: the next stop's
+   * boards stand on this side (the stops zigzag), so the text clears out
+   * before they come into view instead of covering them.
+   */
+  textUntil?: number;
 }
 
 export const STOPS: Stop[] = [
-  { id: 'home', label: 'Home', place: 'Plaza', from: 0, to: 40, vh: 170, panel: 'left', low: true },
-  { id: 'proof', label: 'Proof', place: 'Proof hall', from: 40, to: 68, vh: 160, panel: 'right' },
-  { id: 'journey', label: 'Journey', place: 'Career corridor', from: 68, to: 108, vh: 220, panel: 'left' },
-  { id: 'work', label: 'Work', place: 'Gallery', from: 108, to: 144, vh: 220, panel: 'right' },
+  { id: 'home', label: 'Home', place: 'Plaza', from: 0, to: 40, vh: 170, panel: 'left', low: true, textUntil: 24 },
+  { id: 'proof', label: 'Proof', place: 'Proof hall', from: 40, to: 68, vh: 160, panel: 'right', textUntil: 58 },
+  { id: 'journey', label: 'Journey', place: 'Career corridor', from: 68, to: 108, vh: 220, panel: 'left', textUntil: 94 },
+  { id: 'work', label: 'Work', place: 'Gallery', from: 108, to: 144, vh: 220, panel: 'right', textUntil: 129 },
   { id: 'writing', label: 'Writing', place: 'Library', from: 144, to: 168, vh: 170, panel: 'left' },
   { id: 'hire', label: 'Work with me', place: 'Two doors', from: 168, to: 186, vh: 150, panel: 'left' },
   { id: 'office', label: 'Office', place: 'The office', from: 186, to: 204, vh: 170, panel: 'left' },
