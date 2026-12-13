@@ -70,8 +70,8 @@ function Stand({ m, w, h, lift }: { m: Materials; w: number; h: number; lift: nu
 // ------------------------------------------------------------------ proof
 
 function Proof({ m }: { m: Materials }) {
-  // All on the left: the text panel for this stop sits on the right.
-  const spots = [-45.5, -50, -54.5, -59].map((z) => ({ x: -3.4, z, r: FACE_LEFT }));
+  // All on the right: the text always sits on the left of the screen.
+  const spots = [-45.5, -50, -54.5, -59].map((z) => ({ x: 3.4, z, r: FACE_RIGHT }));
   return (
     <>
       {heroStats.map((s, i) => {
@@ -147,8 +147,8 @@ function Gallery({ m }: { m: Materials }) {
   return (
     <>
       {projects.map((p, i) => {
-        // All on the left, opposite the text panel.
-        const left = true;
+        // All on the right, opposite the text.
+        const left = false;
         const z = -111 - i * 5.2;
         const w = 3.0;
         const h = 1.9;
@@ -218,27 +218,39 @@ function Library({ m }: { m: Materials }) {
 
 // ------------------------------------------------------------------ doors
 
-/** A cross wall before the office, with a door either side of the way through. */
+/**
+ * A cross wall before the office: the way through on the left, the two doors
+ * on the right, so the text on the left never covers them.
+ */
+const OPENING = { x: -1.7, w: 2.6, h: 3.9 };
+const WALL = { left: -5.6, right: 5.6, h: 4.6, depth: 0.3 };
+
 function DoorWall({ m }: { m: Materials }) {
+  const leftEdge = OPENING.x - OPENING.w / 2;
+  const rightEdge = OPENING.x + OPENING.w / 2;
+  const slabs = [
+    { from: WALL.left, to: leftEdge },
+    { from: rightEdge, to: WALL.right },
+  ];
   return (
     <group position={[0, 0, DOOR_WALL_Z]}>
-      {[-1, 1].map((s) => (
-        <mesh key={s} material={m.stone} position={[s * 3.45, 2.3, -0.15]}>
-          <boxGeometry args={[4.3, 4.6, 0.3]} />
+      {slabs.map((sl) => (
+        <mesh key={sl.from} material={m.stone} position={[(sl.from + sl.to) / 2, WALL.h / 2, -WALL.depth / 2]}>
+          <boxGeometry args={[sl.to - sl.from, WALL.h, WALL.depth]} />
         </mesh>
       ))}
-      <mesh material={m.stone} position={[0, 4.25, -0.15]}>
-        <boxGeometry args={[2.6, 0.7, 0.3]} />
+      <mesh material={m.stone} position={[OPENING.x, (OPENING.h + WALL.h) / 2, -WALL.depth / 2]}>
+        <boxGeometry args={[OPENING.w, WALL.h - OPENING.h, WALL.depth]} />
       </mesh>
     </group>
   );
 }
 
-function Door({ m, side, title, sub, href }: { m: Materials; side: -1 | 1; title: string; sub: string; href: string }) {
+function Door({ m, x, title, sub, href }: { m: Materials; x: number; title: string; sub: string; href: string }) {
   const [hover, setHover] = useState(false);
   useCursor(hover);
   return (
-    <group position={[side * 3.4, 0, DOOR_WALL_Z + 0.02]}>
+    <group position={[x, 0, DOOR_WALL_Z + 0.02]}>
       {/* Frame */}
       <mesh material={m.frame} position={[0, 1.75, -0.05]}>
         <boxGeometry args={[2.1, 3.4, 0.14]} />
@@ -260,7 +272,7 @@ function Door({ m, side, title, sub, href }: { m: Materials; side: -1 | 1; title
       <Card
         position={[0, 3.55, 0.02]}
         spec={{
-          w: 2.3,
+          w: 2.15,
           h: 0.62,
           bg: '#F3F1EC',
           pad: 0.035,
@@ -282,8 +294,8 @@ export function Features({ m }: { m: Materials }) {
       <Gallery m={m} />
       <Library m={m} />
       <DoorWall m={m} />
-      <Door m={m} side={-1} title="Hiring?" sub="Founder's Office · Chief of Staff · Strategy" href="/work-with-me#roles" />
-      <Door m={m} side={1} title="Consulting?" sub="GTM · Pricing · Unit economics" href="/work-with-me#consulting" />
+      <Door m={m} x={1.2} title="Hiring?" sub="Founder's Office · Chief of Staff · Strategy" href="/work-with-me#roles" />
+      <Door m={m} x={3.6} title="Consulting?" sub="GTM · Pricing · Unit economics" href="/work-with-me#consulting" />
     </>
   );
 }

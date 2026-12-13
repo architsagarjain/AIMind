@@ -179,18 +179,24 @@ Origin: middle of the partition, on the floor. Under 60,000 triangles.
 
 ### 6.6 `door-wall.glb` — the two doors
 
-What the code expects: a cross wall **11 m wide × 4.6 m tall × 0.3 m deep**
-with a **2.6 m** opening in the middle, and a door either side, centred
-**3.4 m** left and right of the middle: each door **1.6 × 3.0 m**, graphite,
-with a thin light line under it. Origin: middle of the opening, on the floor.
-The signs above the doors stay in code (so the text stays editable).
+What the code expects: a cross wall **11.2 m wide × 4.6 m tall × 0.3 m deep**.
+The walk-through opening is on the **left**: **2.6 m wide**, centred **1.7 m
+left** of the wall's middle, **3.9 m** high with a 0.7 m lintel above it. Both
+doors are on the **right**, each **1.6 × 3.0 m**, centred **1.2 m** and **3.6 m
+right** of the middle, graphite, with a thin light line under each. (The text
+on the site always sits on the left of the screen, so everything to look at
+sits on the right.) Origin: the middle of the wall, on the floor. The signs
+above the doors stay in code, so their text stays editable.
 
-> Using the style lock: model a cross wall 11 m wide, 4.6 m tall, 0.3 m deep,
-> paper white, with a 2.6 m wide opening in the middle running full height
-> to a 0.7 m lintel. Set a door into the wall either side, centred 3.4 m from
-> the middle: each 1.6 m wide, 3.0 m tall, graphite #222A35 with a slim
-> recessed frame and a minimal vertical bar handle; under each door a 4 cm
-> light line glowing #E4EEFF. Bake full lighting.
+> Using the style lock: model a cross wall 11.2 m wide, 4.6 m tall and
+> 0.3 m deep, paper white. Cut a walk-through opening on the left side:
+> 2.6 m wide, centred 1.7 m left of the wall's middle, 3.9 m high, leaving a
+> 0.7 m lintel above it. On the right side set two doors into the wall,
+> centred 1.2 m and 3.6 m right of the middle: each 1.6 m wide and 3.0 m
+> tall, graphite #222A35, with a slim recessed frame and a minimal vertical
+> bar handle; under each door a 4 cm light line glowing #E4EEFF. Leave a
+> clear 2.15 × 0.62 m area above each door for a sign. Put the origin at the
+> middle of the wall on the floor, and bake full lighting.
 
 ### 6.7 `board-stand.glb`, `gallery-frame.glb`, `monolith.glb`, `shelf.glb` — the display pieces
 

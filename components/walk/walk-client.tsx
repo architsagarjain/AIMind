@@ -1,10 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ROUTE_LENGTH } from '@/content/walk';
+import { useWindows } from '@/lib/store/windows';
+import { useTelemetry } from '@/lib/hooks/use-telemetry';
 import { useCanRender3D } from '@/lib/hooks/use-preferences';
 import { SmoothScroll } from '@/components/motion/smooth-scroll';
-import { useWalkScroll } from './walk-scroll';
+import { subscribeWalk, useWalkScroll } from './walk-scroll';
 import { WalkHud } from './walk-hud';
 
 /**
@@ -12,9 +16,14 @@ import { WalkHud } from './walk-hud';
  * HUD, the loading counter and the 3D canvas. The page's words are already
  * in the server HTML (walk-sections.tsx); this only adds the world behind
  * them. Where 3D can't run (reduced motion, a weak device, no WebGL) the
- * page stays a calm, readable column on the paper background.
+ * page stays a calm, readable column on the paper background. At the end of
+ * the route the camera dives into the laptop and ARCHIT.OS boots, the same
+ * desktop and AI as the home page.
  */
 const WalkCanvas = dynamic(() => import('./walk-canvas'), { ssr: false, loading: () => null });
+/** ARCHIT.OS, loaded only when the walk reaches the laptop. */
+const BootSequence = dynamic(() => import('@/components/hero/boot-sequence').then((m) => m.BootSequence), { ssr: false });
+const Desktop = dynamic(() => import('@/components/desktop/desktop').then((m) => m.Desktop), { ssr: false });
 
 /** A count from 000 to 100 while the world loads; never longer than a few seconds. */
 function Loader({ done }: { done: boolean }) {
@@ -51,21 +60,79 @@ function Loader({ done }: { done: boolean }) {
   );
 }
 
+type Phase = 'walk' | 'booting' | 'desktop';
+
 export function WalkClient() {
   useWalkScroll();
   const can3D = useCanRender3D();
   const [ready, setReady] = useState(false);
   const [checked, setChecked] = useState(false);
+  const [phase, setPhase] = useState<Phase>('walk');
+  const armed = useRef(true);
+  const closeAll = useWindows((s) => s.closeAll);
+  const track = useTelemetry();
   useEffect(() => setChecked(true), []);
+
+  // The end of the dive: the camera is inside the laptop, so ARCHIT.OS boots.
+  // Armed again only once the visitor is back up the route, so it can't
+  // fire twice from the same scroll position.
+  useEffect(
+    () =>
+      subscribeWalk((d) => {
+        if (d < ROUTE_LENGTH - 2) armed.current = true;
+        if (armed.current && d >= ROUTE_LENGTH - 0.3) {
+          armed.current = false;
+          setPhase((p) => (p === 'walk' ? 'booting' : p));
+        }
+      }),
+    [],
+  );
+
+  // The desktop owns the screen: no page scroll behind it.
+  useEffect(() => {
+    document.body.style.overflow = phase === 'walk' ? '' : 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [phase]);
+
+  const exitDesktop = useCallback(() => {
+    closeAll();
+    setPhase('walk');
+    // Back to the start of the walk, past the plaza's loading moment.
+    requestAnimationFrame(() => window.scrollTo({ top: 0 }));
+  }, [closeAll]);
 
   return (
     <>
-      <SmoothScroll />
+      <SmoothScroll enabled={phase === 'walk'} />
       <div className="fixed inset-0 z-0" aria-hidden>
-        {can3D ? <WalkCanvas onReady={() => setReady(true)} /> : <div className="walk-still absolute inset-0" />}
+        {can3D ? (
+          <WalkCanvas onReady={() => setReady(true)} paused={phase !== 'walk'} />
+        ) : (
+          <div className="walk-still absolute inset-0" />
+        )}
       </div>
       {checked && can3D && <Loader done={ready} />}
       <WalkHud />
+
+      <AnimatePresence>
+        {phase === 'booting' && (
+          <BootSequence
+            onComplete={() => {
+              setPhase('desktop');
+              track('boot_completed', { source: 'walk' });
+            }}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {phase === 'desktop' && (
+          <motion.div key="desktop" exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+            <Desktop onExit={exitDesktop} />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

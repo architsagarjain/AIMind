@@ -62,6 +62,14 @@ export function useWalkScroll() {
   }, []);
 }
 
+/** Called with the exact distance on every scroll update. Returns an unsubscribe. */
+export function subscribeWalk(listener: Listener): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
 /** The route distance, rounded to whole metres, for the HUD. */
 export function useWalkDistance(): number {
   const [d, setD] = useState(0);

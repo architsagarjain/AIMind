@@ -154,11 +154,13 @@ function Ready({ onReady }: { onReady: () => void }) {
   return null;
 }
 
-export default function WalkCanvas({ onReady }: { onReady: () => void }) {
+/** `paused` stops drawing while ARCHIT.OS covers the world. */
+export default function WalkCanvas({ onReady, paused = false }: { onReady: () => void; paused?: boolean }) {
   const mobile = useIsMobile();
   const m = useMemo(() => createMaterials(), []);
   return (
     <Canvas
+      frameloop={paused ? 'never' : 'always'}
       dpr={mobile ? [1, 1.5] : [1, 1.75]}
       gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
       camera={{ fov: 46, near: 0.05, far: 600, position: [34, 6.5, 52] }}

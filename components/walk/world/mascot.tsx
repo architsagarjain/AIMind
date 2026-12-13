@@ -3,7 +3,7 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { ROUTE_LENGTH, stopAt } from '@/content/walk';
+import { DIVE_START } from '@/content/walk';
 import { walk } from '../walk-scroll';
 import { ACCENT } from './palette';
 import { eyeAt } from './route';
@@ -43,21 +43,23 @@ export function Mascot() {
     const g = root.current;
     if (!g) return;
     const s = state.current;
-    const d = Math.min(walk.d + AHEAD, ROUTE_LENGTH - 0.5);
+    // It walks the route to the desk; the dive into the laptop is the camera's alone.
+    const d = Math.min(walk.d + AHEAD, DIVE_START - 0.5);
 
     // Target: on the floor, a little to the right of the camera's line.
     eyeAt(d, tmp.a);
-    eyeAt(Math.min(d + 1, ROUTE_LENGTH), tmp.b);
+    eyeAt(Math.min(d + 1, DIVE_START), tmp.b);
     const dir = tmp.b.clone().sub(tmp.a).setY(0);
     if (dir.lengthSq() < 1e-6) dir.set(0, 0, -1);
     dir.normalize();
     const right = new THREE.Vector3(-dir.z, 0, dir.x);
-    // Walk on the side away from the text panel, so it never sits under the words.
-    const wantSide = stopAt(walk.d).panel === 'right' ? -1 : 1;
+    // Always on the right, away from the text; close to the line through the
+    // cross wall's opening so it doesn't clip the wall.
+    const wantSide = d > 174 && d < 192 ? 0.3 : 1;
     s.side += (wantSide - s.side) * (1 - Math.exp(-dt * 1.5));
     const target = tmp.a.clone().setY(0).addScaledVector(right, SIDE * s.side);
     // At the end, wait beside the desk.
-    if (walk.d > ROUTE_LENGTH - 10) target.lerp(new THREE.Vector3(2.7, 0, -201.5), (walk.d - (ROUTE_LENGTH - 10)) / 10);
+    if (walk.d > DIVE_START - 10) target.lerp(new THREE.Vector3(2.7, 0, -201.5), Math.min(1, (walk.d - (DIVE_START - 10)) / 10));
 
     if (!s.init) {
       s.pos.copy(target);

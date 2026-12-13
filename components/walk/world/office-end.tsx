@@ -5,7 +5,7 @@ import { Suspense } from 'react';
 import * as THREE from 'three';
 import { AvatarModel } from '@/components/three/avatar-model';
 import { paintWallpaper } from '@/components/desktop/wallpaper';
-import { DESK, LAPTOP, OFFICE_END, OFFICE_Z } from './route';
+import { DESK, LAPTOP, LID_OFFSET, LID_TILT, OFFICE_END, OFFICE_Z, SCREEN_LOCAL } from './route';
 import type { Materials } from './palette';
 
 /**
@@ -112,12 +112,12 @@ export function OfficeEnd({ m }: { m: Materials }) {
           <boxGeometry args={[0.34, 0.016, 0.24]} />
           <meshStandardMaterial color="#C9CCD1" metalness={0.6} roughness={0.35} />
         </mesh>
-        <group position={[0, 0.016, -0.04]} rotation={[-0.28, 0, 0]}>
+        <group position={LID_OFFSET.toArray()} rotation={[LID_TILT, 0, 0]}>
           <mesh position={[0, 0.11, -0.004]}>
             <boxGeometry args={[0.34, 0.22, 0.008]} />
             <meshStandardMaterial color="#C9CCD1" metalness={0.6} roughness={0.35} />
           </mesh>
-          <mesh position={[0, 0.112, 0.001]}>
+          <mesh position={SCREEN_LOCAL.toArray()}>
             <planeGeometry args={[0.31, 0.194]} />
             <meshBasicMaterial map={screen} toneMapped={false} />
           </mesh>

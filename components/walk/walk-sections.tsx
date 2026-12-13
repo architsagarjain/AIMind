@@ -56,7 +56,7 @@ function Title({ id, a, b }: { id: string; a: string; b?: string }) {
 }
 
 export function WalkSections() {
-  const [home, proof, journey, work, writing, hire, office] = STOPS as [Stop, Stop, Stop, Stop, Stop, Stop, Stop];
+  const [home, proof, journey, work, writing, hire, office, enter] = STOPS as [Stop, Stop, Stop, Stop, Stop, Stop, Stop, Stop];
   const now = experience.filter((e) => /present/i.test(e.period));
   const before = experience.filter((e) => !/present/i.test(e.period));
   const articles = articlesByDate().slice(0, 6);
@@ -64,9 +64,12 @@ export function WalkSections() {
   return (
     <div className="relative z-10">
       <Panel stop={home} index={0}>
-        <h1 className="walk-title mt-3 text-[2.3rem] leading-[0.98] sm:text-[3.1rem]">
+        {/* Compact, so it sits under the giant letters rather than over them. */}
+        <h1 className="walk-title mt-3 text-[2.4rem] leading-[1] sm:text-[3.2rem]">
           {profile.name}{' '}
-          <span className="block text-[var(--walk-faint)]">{positioning.headline}.</span>
+          <span className="mt-1.5 block text-[1.2rem] leading-tight tracking-[-0.02em] text-[var(--walk-faint)] sm:text-[1.55rem]">
+            {positioning.headline}.
+          </span>
         </h1>
         <p className="mt-4 text-[15px] leading-relaxed text-[var(--walk-muted)] sm:text-[16px]">{profile.summary}</p>
         <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -189,6 +192,22 @@ export function WalkSections() {
           </Link>
         </div>
       </Panel>
+
+      {/* The dive: keep scrolling at the desk and the camera enters the laptop. */}
+      <section id={enter.id} aria-labelledby="enter-title" className="relative" style={{ height: `${enter.vh}svh` }}>
+        <div className="sticky top-0 flex h-svh items-end justify-center pb-10">
+          <h2 id="enter-title" className="sr-only">
+            Enter ARCHIT.OS
+          </h2>
+          <p className="sr-only">
+            The walk ends inside the laptop: ARCHIT.OS, a desktop with my projects, resume and writing, and an AI that
+            answers as me.
+          </p>
+          <p aria-hidden className="walk-mono text-[11px] tracking-[0.1em] text-[var(--walk-faint)] uppercase">
+            Entering ARCHIT.OS
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

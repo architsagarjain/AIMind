@@ -75,14 +75,22 @@ const WORDMARKS = [
   { text: 'JOURNEY', z: -72 },
   { text: 'WORK', z: -111 },
   { text: 'WRITING', z: -146 },
-  { text: 'OFFICE', z: -184 },
+  { text: 'OFFICE', z: -193.5 },
 ];
 
 function Wordmark({ text, z }: { text: string; z: number }) {
-  const tex = useCard({ w: 9.6, h: 2.2, transparent: true, pad: 0.02, lines: [{ text, size: 0.17, weight: 800, family: 'display', color: 'rgba(34,42,53,0.16)', tracking: -0.02 }] });
+  // Centred in the corridor and sized to fit, so no word is ever cut off.
+  const tex = useCard({
+    w: 9.6,
+    h: 2.2,
+    transparent: true,
+    pad: 0.04,
+    middle: true,
+    lines: [{ text, size: 0.17, weight: 800, family: 'display', color: 'rgba(34,42,53,0.16)', tracking: -0.02, align: 'center', fit: true }],
+  });
   if (!tex) return null;
   return (
-    <mesh position={[0, 0.012, z]} rotation={[-Math.PI / 2, 0, 0]}>
+    <mesh position={[0, 0.02, z]} rotation={[-Math.PI / 2, 0, 0]}>
       <planeGeometry args={[9.6, 2.2]} />
       <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} />
     </mesh>

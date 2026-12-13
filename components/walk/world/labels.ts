@@ -37,6 +37,10 @@ export interface Line {
   maxLines?: number;
   upper?: boolean;
   tracking?: number;
+  /** Horizontal alignment; left by default. */
+  align?: 'left' | 'center';
+  /** One line, shrunk if needed so it fits inside the padding. */
+  fit?: boolean;
 }
 
 export interface CardSpec {
@@ -52,6 +56,8 @@ export interface CardSpec {
   /** A thin accent rule under the first line. */
   rule?: string;
   transparent?: boolean;
+  /** Centre the lines vertically (for single-line signage such as the floor wordmarks). */
+  middle?: boolean;
 }
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, width: number, maxLines: number): string[] {
@@ -93,17 +99,35 @@ export function drawCard(spec: CardSpec, maxPx = 1024): THREE.CanvasTexture {
     ctx.fillRect(0, 0, W, H);
   }
   const pad = (spec.pad ?? 0.08) * W;
-  let y = pad;
+  const inner = W - pad * 2;
   ctx.textBaseline = 'top';
-  spec.lines.forEach((l, i) => {
+
+  // Lines marked `fit` shrink until they fit on one row inside the padding.
+  const lines = spec.lines.map((l) => {
+    if (!l.fit) return l;
+    setFont(ctx, l, W);
+    const width = ctx.measureText(l.upper ? l.text.toUpperCase() : l.text).width;
+    return width > inner ? { ...l, size: (l.size * inner) / width } : l;
+  });
+
+  let y = pad;
+  if (spec.middle) {
+    const block = lines.reduce((h, l) => h + (l.gap ?? 0) * W + l.size * W, 0);
+    y = (H - block) / 2;
+  }
+  lines.forEach((l, i) => {
     setFont(ctx, l, W);
     y += (l.gap ?? 0) * W;
     ctx.fillStyle = l.color ?? '#1A2029';
+    ctx.textAlign = l.align === 'center' ? 'center' : 'left';
+    const x = l.align === 'center' ? W / 2 : pad;
     const text = l.upper ? l.text.toUpperCase() : l.text;
-    for (const row of wrap(ctx, text, W - pad * 2, l.maxLines ?? 3)) {
-      ctx.fillText(row, pad, y);
+    const rows = l.fit ? [text] : wrap(ctx, text, inner, l.maxLines ?? 3);
+    for (const row of rows) {
+      ctx.fillText(row, x, y);
       y += l.size * W * 1.12;
     }
+    ctx.textAlign = 'left';
     if (i === 0 && spec.rule) {
       ctx.fillStyle = spec.rule;
       ctx.fillRect(pad, y + 0.012 * W, 0.08 * W, Math.max(2, 0.006 * W));

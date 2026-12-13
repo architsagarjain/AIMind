@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
-import { ROUTE_LENGTH, STOPS, stopAt } from '@/content/walk';
+import { NAV_STOPS, ROUTE_LENGTH, stopAt } from '@/content/walk';
 import { cn } from '@/lib/utils';
 import { goToStop, useWalkDistance } from './walk-scroll';
 
@@ -42,7 +42,7 @@ export function WalkHud() {
         </Link>
 
         <nav aria-label="Stops on the walk" className="walk-glass hidden h-11 items-center gap-0.5 rounded-full px-1.5 lg:flex">
-          {STOPS.map((s, i) => (
+          {NAV_STOPS.map((s, i) => (
             <a
               key={s.id}
               href={`#${s.id}`}
@@ -80,7 +80,7 @@ export function WalkHud() {
       {/* Phones and tablets: the stops as a sheet. */}
       {menu && (
         <div id="walk-menu" className="fixed inset-x-3 top-[4.5rem] z-40 rounded-3xl bg-[var(--walk-paper)] p-2 shadow-[0_20px_60px_-20px_#1a1f2a55] lg:hidden">
-          {STOPS.map((s, i) => (
+          {NAV_STOPS.map((s, i) => (
             <a
               key={s.id}
               href={`#${s.id}`}
