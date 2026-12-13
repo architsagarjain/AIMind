@@ -1,29 +1,32 @@
 import * as THREE from 'three';
 
 /**
- * The world's palette: warm paper, pale stone and graphite, with one blue
- * for light and for the mascot. Fog and sky share the paper tone, so every
- * surface fades into the same haze and the frame never looks busy.
+ * The world's palette, after the reference: cool concrete and near-black
+ * letters under a blue-grey sky, with warm light only in the light lines.
+ * Fog and the horizon share one tone, so every surface fades into the same
+ * haze and the frame never looks busy.
  */
 export const PAPER = '#E9E7E2';
-export const SKY_TOP = '#B9C9DA';
-export const STONE = '#DCD8D1';
-export const FRAME = '#ECE9E3';
-export const GRAPHITE = '#222A35';
+export const SKY_TOP = '#6F7F96';
+export const STONE = '#CFD2D6';
+export const FRAME = '#D9DBDE';
+export const GRAPHITE = '#141D2B';
 export const OAK = '#D8C6AC';
 export const ACCENT = '#2F5BFF';
-/** Warm light lines and bollard caps, as if lit by the same low sun. */
+/** Warm light lines and bollard caps: the only warm colour in the world. */
 export const LIGHT = '#F6C98B';
 
 /**
- * The sun: low, warm, ahead and to the left of the walk, 30° up. The same
- * direction as the sun in docs/blender-brief (Blender rotation X -60°, Z 30°),
- * so baked models and the site's own light agree.
+ * The sun: 40° up, to the left of the walk and a little ahead, so it shines
+ * across the corridor through the gaps between the fins and stripes the
+ * floor with shadow. The same direction as the sun in docs/blender-brief
+ * (Blender rotation X -50°, Y 0°, Z 55°), so baked models and the site's own
+ * light agree.
  */
-export const SUN_DIR = new THREE.Vector3(-0.433, 0.5, -0.75).normalize();
-export const SUN_COLOR = '#FFE3B8';
-/** Sky at the horizon, warmed by the sun; the haze uses the same tone. */
-export const HORIZON = '#EEE7DC';
+export const SUN_DIR = new THREE.Vector3(-0.627, 0.643, -0.44).normalize();
+export const SUN_COLOR = '#FFF0DC';
+/** Sky at the horizon; the haze uses the same tone. */
+export const HORIZON = '#D3D9E0';
 
 /** Shared materials, created once per scene. */
 export function createMaterials() {
@@ -31,7 +34,8 @@ export function createMaterials() {
     stone: new THREE.MeshStandardMaterial({ color: STONE, roughness: 0.92 }),
     frame: new THREE.MeshStandardMaterial({ color: FRAME, roughness: 0.6 }),
     graphite: new THREE.MeshStandardMaterial({ color: GRAPHITE, roughness: 0.78 }),
-    strip: new THREE.MeshStandardMaterial({ color: LIGHT, emissive: LIGHT, emissiveIntensity: 1.6, roughness: 0.4, toneMapped: false }),
+    // Pure colour, unaffected by the sun, so the lines read amber rather than washing out to white.
+    strip: new THREE.MeshBasicMaterial({ color: LIGHT, toneMapped: false }),
     oak: new THREE.MeshStandardMaterial({ color: OAK, roughness: 0.7 }),
     glass: new THREE.MeshStandardMaterial({ color: '#F4F6F8', roughness: 0.08, transparent: true, opacity: 0.22 }),
   };

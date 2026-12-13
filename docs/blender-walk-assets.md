@@ -1,5 +1,11 @@
 # Blender assets for the walk
 
+> **Superseded for look and colours by [`docs/blender-brief/`](blender-brief/BRIEF.md).**
+> The brief (and its `PROMPT.md` and references) is the source of truth for
+> the palette, the sun, baking and each model's detailing. This file is kept
+> for its export notes and the sizes the code expects; where the two differ,
+> follow the brief.
+
 The walk at `/walk` is built in code from simple shapes ("greybox"). This file
 lists the models that replace those shapes, the exact sizes the code expects,
 how to export them, and a prompt for each one to paste into the Claude desktop

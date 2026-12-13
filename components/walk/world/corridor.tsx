@@ -54,21 +54,30 @@ function useInstances(ref: React.RefObject<THREE.InstancedMesh | null>, matrices
   }, [ref, matrices]);
 }
 
+/** Large pale concrete tiles with crisp joints, as on the reference plaza. */
 function floorTexture() {
   const c = document.createElement('canvas');
-  c.width = c.height = 256;
+  c.width = c.height = 512;
   const ctx = c.getContext('2d')!;
-  ctx.fillStyle = '#E2DFD9';
-  ctx.fillRect(0, 0, 256, 256);
-  ctx.fillStyle = 'rgba(40,45,55,0.10)';
-  ctx.fillRect(0, 0, 256, 2);
-  ctx.fillRect(0, 0, 2, 256);
+  ctx.fillStyle = '#CCD1D8';
+  ctx.fillRect(0, 0, 512, 512);
+  // A faint mottle so the tiles read as stone, not plastic.
+  for (let i = 0; i < 1400; i++) {
+    ctx.fillStyle = `rgba(${i % 2 ? '255,255,255' : '60,70,85'},${0.015 + Math.random() * 0.02})`;
+    ctx.fillRect(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 6, 2 + Math.random() * 6);
+  }
+  ctx.fillStyle = 'rgba(52,62,78,0.34)';
+  ctx.fillRect(0, 0, 512, 5);
+  ctx.fillRect(0, 0, 5, 512);
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8;
+  t.anisotropy = 16;
   return t;
 }
+
+/** Tile size in metres. */
+const TILE = 3;
 
 const WORDMARKS = [
   { text: 'PROOF', z: -44 },
@@ -86,11 +95,11 @@ function Wordmark({ text, z }: { text: string; z: number }) {
     transparent: true,
     pad: 0.04,
     middle: true,
-    lines: [{ text, size: 0.17, weight: 800, family: 'display', color: 'rgba(34,42,53,0.16)', tracking: -0.02, align: 'center', fit: true }],
+    lines: [{ text, size: 0.17, weight: 800, family: 'display', color: 'rgba(20,29,43,0.2)', tracking: -0.02, align: 'center', fit: true }],
   });
   if (!tex) return null;
   return (
-    <mesh position={[0, 0.02, z]} rotation={[-Math.PI / 2, 0, 0]}>
+    <mesh position={[0, 0.02, z]} rotation={[-Math.PI / 2, 0, 0]} userData={{ noShadow: true }}>
       <planeGeometry args={[9.6, 2.2]} />
       <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} />
     </mesh>
@@ -129,18 +138,21 @@ export function Corridor({ m }: { m: Materials }) {
 
   const floor = useMemo(() => {
     const t = floorTexture();
-    t.repeat.set(160, 220);
-    return new THREE.MeshStandardMaterial({ map: t, roughness: 0.55, color: '#ffffff' });
+    t.repeat.set(320 / TILE, 440 / TILE);
+    // The plane starts at x = -130; shift so the route (x = 0) runs down the
+    // middle of a row of tiles rather than along a joint.
+    t.offset.set((((-130 + TILE / 2) / TILE) % 1 + 1) % 1, 0);
+    return new THREE.MeshStandardMaterial({ map: t, roughness: 0.62, metalness: 0, color: '#ffffff' });
   }, []);
 
   return (
     <group>
       {/* One floor under the plaza and the corridor; the haze ends it. */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[30, 0, -90]} material={floor}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[30, 0, -90]} material={floor} receiveShadow userData={{ shadow: 'receive' }}>
         <planeGeometry args={[320, 440]} />
       </mesh>
       <instancedMesh ref={frames} args={[geo.frame, m.frame, layout.frameM.length]} />
-      <instancedMesh ref={strips} args={[geo.strip, m.strip, layout.frameM.length]} />
+      <instancedMesh ref={strips} args={[geo.strip, m.strip, layout.frameM.length]} userData={{ noShadow: true }} />
       <instancedMesh ref={fins} args={[geo.fin, m.graphite, layout.finM.length]} />
       {/* A low stone kerb along each wall grounds the fins. */}
       {[-1, 1].map((side) => (

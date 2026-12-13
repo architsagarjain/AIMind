@@ -6,9 +6,9 @@ import { articlesByDate, plain } from '@/content/articles';
 import { heroStats } from '@/content/profile';
 import { projects } from '@/content/projects';
 import { experience } from '@/content/resume';
-import { ACCENT, FACE_LEFT, FACE_RIGHT, type Materials } from './palette';
+import { ACCENT, FACE_RIGHT, type Materials } from './palette';
 import { DOOR_WALL_Z } from './route';
-import { useCard, type CardSpec } from './labels';
+import { useCard, usePoster, type CardSpec, type Mark, type PosterSpec } from './labels';
 
 /**
  * What each stop shows inside the world, built from the same content files as
@@ -20,7 +20,6 @@ import { useCard, type CardSpec } from './labels';
 
 const INK = '#1A2029';
 const MUTED = '#646C77';
-const FAINT = 'rgba(26,32,41,0.13)';
 
 function Card({ spec, position, rotation = 0, href, lift = 0 }: { spec: CardSpec; position: [number, number, number]; rotation?: number; href?: string; lift?: number }) {
   const tex = useCard(spec);
@@ -53,15 +52,62 @@ function Card({ spec, position, rotation = 0, href, lift = 0 }: { spec: CardSpec
   );
 }
 
-/** A plinth and a back slab, so boards stand rather than float. */
-function Stand({ m, w, h, lift }: { m: Materials; w: number; h: number; lift: number }) {
+/**
+ * A poster board. Lit like the rest of the world (so the sun and the fins'
+ * shadows fall across it, as on the reference), with a little glow of its
+ * own so the words never sink into shade.
+ */
+function Poster({ spec, position, rotation = 0, href, lift = 0 }: { spec: PosterSpec; position: [number, number, number]; rotation?: number; href?: string; lift?: number }) {
+  const tex = usePoster(spec);
+  const [hover, setHover] = useState(false);
+  useCursor(hover && !!href);
+  return (
+    <group position={position} rotation={[0, rotation, 0]}>
+      <mesh
+        position={[0, spec.h / 2 + lift, 0]}
+        onPointerOver={href ? (e) => (e.stopPropagation(), setHover(true)) : undefined}
+        onPointerOut={href ? () => setHover(false) : undefined}
+        onClick={href ? (e) => (e.stopPropagation(), (window.location.href = href)) : undefined}
+        userData={{ shadow: 'receive' }}
+      >
+        <planeGeometry args={[spec.w, spec.h]} />
+        {tex ? (
+          <meshStandardMaterial
+            key={tex.uuid}
+            map={tex}
+            emissiveMap={tex}
+            emissive="#ffffff"
+            emissiveIntensity={hover ? 0.75 : 0.5}
+            roughness={0.85}
+          />
+        ) : (
+          <meshBasicMaterial key="wait" transparent opacity={0} />
+        )}
+      </mesh>
+      {href && hover && (
+        <mesh position={[0, lift - 0.05, 0.01]} userData={{ noShadow: true }}>
+          <planeGeometry args={[spec.w, 0.03]} />
+          <meshBasicMaterial color={ACCENT} />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+const MARKS: Mark[] = ['brackets', 'dots', 'rings', 'bars'];
+
+/** A slim plinth with a warm line at its foot, and a thin back plate. */
+function Plinth({ m, w, h, lift }: { m: Materials; w: number; h: number; lift: number }) {
   return (
     <>
-      <mesh material={m.stone} position={[0, lift / 2, -0.06]}>
-        <boxGeometry args={[w + 0.3, lift, 0.5]} />
+      <mesh material={m.stone} position={[0, lift / 2, -0.08]}>
+        <boxGeometry args={[w + 0.2, lift, 0.42]} />
       </mesh>
-      <mesh material={m.frame} position={[0, lift + h / 2, -0.07]}>
-        <boxGeometry args={[w + 0.08, h + 0.08, 0.1]} />
+      <mesh material={m.strip} position={[0, lift * 0.35, 0.135]} userData={{ noShadow: true }}>
+        <boxGeometry args={[w * 0.6, 0.035, 0.01]} />
+      </mesh>
+      <mesh material={m.frame} position={[0, lift + h / 2, -0.05]}>
+        <boxGeometry args={[w + 0.05, h + 0.05, 0.07]} />
       </mesh>
     </>
   );
@@ -71,30 +117,28 @@ function Stand({ m, w, h, lift }: { m: Materials; w: number; h: number; lift: nu
 
 function Proof({ m }: { m: Materials }) {
   // All on the right: the text always sits on the left of the screen.
-  const spots = [-45.5, -50, -54.5, -59].map((z) => ({ x: 3.4, z, r: FACE_RIGHT }));
+  const spots = [-45.5, -50, -54.5, -59];
   return (
     <>
-      {heroStats.map((s, i) => {
-        const p = spots[i]!;
-        return (
-          <group key={s.label} position={[p.x, 0, p.z]} rotation={[0, p.r, 0]}>
-            <mesh material={m.stone} position={[0, 2.3, -0.3]}>
-              <boxGeometry args={[2.5, 4.6, 0.55]} />
-            </mesh>
-            <Card
-              position={[0, 0.6, 0.0]}
-              spec={{
-                w: 2.2,
-                h: 3.4,
-                bg: '#EFEDE8',
-                pad: 0.1,
-                lines: [{ text: s.value, size: 0.24, weight: 700, family: 'display', color: INK, tracking: -0.03 }],
-                footer: [{ text: s.label, size: 0.058, weight: 500, family: 'mono', color: MUTED, upper: true, tracking: 0.02 }],
-              }}
-            />
-          </group>
-        );
-      })}
+      {heroStats.map((s, i) => (
+        <group key={s.label} position={[3.4, 0, spots[i]!]} rotation={[0, FACE_RIGHT, 0]}>
+          <mesh material={m.stone} position={[0, 2.3, -0.3]}>
+            <boxGeometry args={[2.5, 4.6, 0.55]} />
+          </mesh>
+          <Poster
+            position={[0, 0.6, 0.0]}
+            spec={{
+              w: 2.2,
+              h: 3.4,
+              kicker: `Proof — 0${i + 1}`,
+              title: s.value,
+              big: true,
+              sub: s.label,
+              mark: MARKS[(i + 3) % MARKS.length],
+            }}
+          />
+        </group>
+      ))}
     </>
   );
 }
@@ -106,32 +150,24 @@ function Journey({ m }: { m: Materials }) {
     <>
       {experience.map((e, i) => {
         // All on the right: the text panel for this stop sits on the left.
-        const left = false;
         const z = -73 - i * 4;
         const now = /present/i.test(e.period);
         const w = 1.5;
         const h = 2.35;
         return (
-          <group key={e.org + e.role} position={[left ? -3.4 : 3.4, 0, z]} rotation={[0, left ? FACE_LEFT : FACE_RIGHT, 0]}>
-            <Stand m={m} w={w} h={h} lift={0.35} />
-            <Card
-              position={[0, 0, 0]}
+          <group key={e.org + e.role} position={[3.4, 0, z]} rotation={[0, FACE_RIGHT, 0]}>
+            <Plinth m={m} w={w} h={h} lift={0.35} />
+            <Poster
+              position={[0, 0, 0.0]}
               lift={0.35}
               spec={{
                 w,
                 h,
-                bg: '#F3F1EC',
-                pad: 0.09,
-                rule: ACCENT,
-                lines: [
-                  { text: `${now ? 'Now' : 'Before'} · ${e.location}`, size: 0.052, family: 'mono', color: MUTED, upper: true, tracking: 0.03 },
-                  { text: e.org, size: 0.13, weight: 700, family: 'display', color: INK, gap: 0.04, maxLines: 2, tracking: -0.02 },
-                  { text: e.role, size: 0.06, weight: 500, color: MUTED, gap: 0.02, maxLines: 3 },
-                ],
-                footer: [
-                  { text: e.period, size: 0.05, family: 'mono', color: MUTED, upper: true },
-                  { text: now ? 'Now' : 'Before', size: 0.2, weight: 800, family: 'display', color: FAINT, gap: 0.02, tracking: -0.03 },
-                ],
+                kicker: `${now ? 'Now' : 'Before'} — ${e.location.split(',')[0]}`,
+                title: e.org,
+                sub: e.role,
+                mark: MARKS[i % 3],
+                watermark: now ? 'Now' : 'Before',
               }}
             />
           </group>
@@ -148,31 +184,25 @@ function Gallery({ m }: { m: Materials }) {
     <>
       {projects.map((p, i) => {
         // All on the right, opposite the text.
-        const left = false;
         const z = -111 - i * 5.2;
         const w = 3.0;
         const h = 1.9;
+        const top = p.metrics[0];
         return (
-          <group key={p.slug} position={[left ? -3.9 : 3.9, 0, z]} rotation={[0, left ? 1.15 : -1.15, 0]}>
-            <Stand m={m} w={w} h={h} lift={0.85} />
-            <Card
-              position={[0, 0, 0]}
+          <group key={p.slug} position={[3.9, 0, z]} rotation={[0, -1.15, 0]}>
+            <Plinth m={m} w={w} h={h} lift={0.85} />
+            <Poster
+              position={[0, 0, 0.0]}
               lift={0.85}
               href={`/about#${p.slug}`}
               spec={{
                 w,
                 h,
-                bg: '#F4F2EE',
-                pad: 0.06,
-                lines: [
-                  { text: p.subtitle, size: 0.028, family: 'mono', color: MUTED, upper: true, tracking: 0.03 },
-                  { text: p.name, size: 0.085, weight: 700, family: 'display', color: INK, gap: 0.015, tracking: -0.02 },
-                  { text: p.summary, size: 0.03, color: MUTED, gap: 0.015, maxLines: 3 },
-                ],
-                footer: [
-                  { text: p.metrics.map((x) => `${x.value} ${x.label}`).join('   ·   '), size: 0.032, weight: 600, color: INK },
-                  { text: 'Open case study →', size: 0.026, family: 'mono', color: ACCENT, upper: true, gap: 0.012 },
-                ],
+                kicker: p.subtitle,
+                title: p.name,
+                sub: top ? `${top.value} ${top.label}` : undefined,
+                mark: MARKS[i % MARKS.length],
+                cta: 'Case study ↗',
               }}
             />
           </group>
@@ -193,7 +223,7 @@ function Library({ m }: { m: Materials }) {
         <boxGeometry args={[1.2, 0.9, 19]} />
       </mesh>
       {list.map((a, i) => (
-        <Card
+        <Poster
           key={a.slug}
           position={[3.55, 0.9, -148 - i * 3.1]}
           rotation={FACE_RIGHT - 0.25}
@@ -201,14 +231,11 @@ function Library({ m }: { m: Materials }) {
           spec={{
             w: 1.15,
             h: 1.65,
-            bg: '#F6F4F0',
-            pad: 0.1,
-            rule: ACCENT,
-            lines: [
-              { text: a.category, size: 0.06, family: 'mono', color: MUTED, upper: true, tracking: 0.03 },
-              { text: plain(a.title), size: 0.105, weight: 700, family: 'display', color: INK, gap: 0.05, maxLines: 6, tracking: -0.02 },
-            ],
-            footer: [{ text: 'Read →', size: 0.065, family: 'mono', color: ACCENT, upper: true }],
+            kicker: a.category,
+            title: plain(a.title),
+            titleRows: 4,
+            watermark: String(i + 1).padStart(2, '0'),
+            cta: 'Read ↗',
           }}
         />
       ))}

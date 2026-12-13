@@ -10,7 +10,7 @@ you don't use a Project, attach `BRIEF.md` and the images to the first message.
 ```
 You're helping me build the 3D models for my portfolio website in Blender, through the Blender connection. Everything you need is in BRIEF.md and the reference images (palette, the current greybox of every stop, and the mascot close-up). Read the whole brief and look at every image before touching Blender.
 
-The brief is the source of truth: exact sizes, the one shared sun, the colour targets for baked light, the "do" and "don't" lists, and each model's budget. Keep to the look it describes: light, sunlit, architectural, decluttered, with a few precise details. When in doubt, leave it out.
+The brief is the source of truth: exact sizes, the one shared sun, the colour targets for baked light, the "do" and "don't" lists, and each model's budget. Keep to the look it describes: light, architectural, decluttered, cool concrete and near-black navy under a cloudy sky with side sun, with a few precise details. When in doubt, leave it out.
 
 Work one model at a time, in this order: corridor-slice, letters-archit, mascot, bollard, plaza-floor, door-wall, office, then the display pieces.
 

@@ -21,9 +21,10 @@ import { Mascot } from './world/mascot';
  * The camera follows the route by scroll distance (walk.d), easing toward
  * each new position so a fast scroll still glides. While moving it bobs a
  * little, like a person walking, and the pointer steers the gaze a touch.
- * Light is soft daylight from above plus a neutral room environment for the
- * sheen on stone and metal; real shadows and bounce light come later, baked
- * into the Blender assets.
+ * Light is a sun that casts real shadows (the fins stripe the floor, the
+ * letters throw long shadows across the plaza) plus soft sky light and a
+ * neutral room environment for the sheen on stone. The sun's shadow box
+ * follows the camera, so it stays sharp wherever you are on the walk.
  */
 
 function Rig() {
@@ -96,13 +97,101 @@ function Environment() {
     const pmrem = new THREE.PMREMGenerator(gl);
     const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = env;
-    scene.environmentIntensity = 0.45;
+    scene.environmentIntensity = 0.35;
     return () => {
       env.dispose();
       pmrem.dispose();
       scene.environment = null;
     };
   }, [gl, scene]);
+  return null;
+}
+
+/**
+ * The sun and its shadows. The shadow box is centred a little ahead of the
+ * camera and snapped to whole shadow-map texels, so edges stay steady as you
+ * walk instead of shimmering. It is wide on the plaza (to catch the letters)
+ * and tighter, so sharper, in the corridor.
+ */
+function Sun({ mapSize }: { mapSize: number }) {
+  const light = useRef<THREE.DirectionalLight>(null);
+  const { camera, scene } = useThree();
+  const tmp = useMemo(() => ({ fwd: new THREE.Vector3(), focus: new THREE.Vector3(), half: 0 }), []);
+  useEffect(() => {
+    const l = light.current;
+    if (!l) return;
+    scene.add(l.target);
+    return () => {
+      scene.remove(l.target);
+    };
+  }, [scene]);
+  useFrame(() => {
+    const l = light.current;
+    if (!l) return;
+    const inside = THREE.MathUtils.smoothstep(walk.d, 22, 40);
+    const half = THREE.MathUtils.lerp(62, 26, inside);
+    const ahead = THREE.MathUtils.lerp(48, 16, inside);
+    camera.getWorldDirection(tmp.fwd);
+    tmp.fwd.y = 0;
+    tmp.fwd.normalize();
+    tmp.focus.copy(camera.position).addScaledVector(tmp.fwd, ahead);
+    tmp.focus.y = 0;
+    // Snap to the texel grid so the shadows don't crawl while moving.
+    const texel = (half * 2) / mapSize;
+    tmp.focus.x = Math.round(tmp.focus.x / texel) * texel;
+    tmp.focus.z = Math.round(tmp.focus.z / texel) * texel;
+    l.target.position.copy(tmp.focus);
+    l.position.copy(tmp.focus).addScaledVector(SUN_DIR, 120);
+    l.target.updateMatrixWorld();
+    if (Math.abs(half - tmp.half) > 0.25) {
+      tmp.half = half;
+      const cam = l.shadow.camera;
+      cam.left = -half;
+      cam.right = half;
+      cam.top = half;
+      cam.bottom = -half;
+      cam.updateProjectionMatrix();
+    }
+  });
+  return (
+    <directionalLight
+      ref={light}
+      intensity={2.6}
+      color={SUN_COLOR}
+      castShadow
+      shadow-mapSize-width={mapSize}
+      shadow-mapSize-height={mapSize}
+      shadow-camera-near={1}
+      shadow-camera-far={260}
+      shadow-bias={-0.0004}
+      shadow-normalBias={0.04}
+      shadow-radius={3}
+    />
+  );
+}
+
+/**
+ * Everything solid casts and catches shadows, without tagging each mesh:
+ * a pass over the scene that also picks up parts that load later (the
+ * avatar). Meshes marked userData.noShadow (sky, floor lettering, glass,
+ * light lines) are left alone; userData.shadow = 'receive' only catches.
+ */
+function ShadowFlags() {
+  const { scene } = useThree();
+  const n = useRef(0);
+  useFrame(() => {
+    // Every half second for the first half minute is enough.
+    if (n.current > 60 * 30 || n.current++ % 30 !== 0) return;
+    scene.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh || mesh.userData.noShadow) return;
+      const mat = mesh.material as THREE.Material | undefined;
+      if (!mat || (mat as THREE.MeshBasicMaterial).isMeshBasicMaterial || mat.transparent) return;
+      const receiveOnly = mesh.userData.shadow === 'receive';
+      if (mesh.castShadow !== !receiveOnly) mesh.castShadow = !receiveOnly;
+      if (!mesh.receiveShadow) mesh.receiveShadow = true;
+    });
+  });
   return null;
 }
 
@@ -160,6 +249,7 @@ export default function WalkCanvas({ onReady, paused = false }: { onReady: () =>
   const m = useMemo(() => createMaterials(), []);
   return (
     <Canvas
+      shadows={mobile ? 'percentage' : 'soft'}
       frameloop={paused ? 'never' : 'always'}
       dpr={mobile ? [1, 1.5] : [1, 1.75]}
       gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
@@ -167,16 +257,18 @@ export default function WalkCanvas({ onReady, paused = false }: { onReady: () =>
       onCreated={({ gl, scene }) => {
         gl.setClearColor(HORIZON);
         gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.05;
+        gl.toneMappingExposure = 1.0;
         scene.fog = new THREE.Fog(FOG.color, FOG.near, FOG.far);
       }}
     >
       <Environment />
-      <hemisphereLight args={['#F5F7FA', '#CFC9BF', 1.35]} />
-      {/* The sun (ahead-left, low and warm), and a soft fill from behind the
-          visitor so the faces turned toward you don't fall into shadow. */}
-      <directionalLight position={SUN_DIR.clone().multiplyScalar(100).toArray()} intensity={1.5} color={SUN_COLOR} />
-      <directionalLight position={[25, 35, 60]} intensity={0.55} color="#F4F6FA" />
+      {/* Cool sky light from above and a darker bounce from the ground, so
+          the shade is blue-grey like the reference; the sun brings the warmth. */}
+      <hemisphereLight args={['#E2E9F2', '#8F959E', 1.05]} />
+      <Sun mapSize={mobile ? 1024 : 2048} />
+      {/* A faint fill from behind the visitor so faces turned toward you keep some shape. */}
+      <directionalLight position={[25, 35, 60]} intensity={0.3} color="#EEF2F8" />
+      <ShadowFlags />
       <Sky />
       <Plaza m={m} />
       <Corridor m={m} />
