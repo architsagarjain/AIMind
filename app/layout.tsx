@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Inter_Tight } from 'next/font/google';
+import { inter, interTight } from '@/lib/fonts';
 import { profile } from '@/content/profile';
 import { positioning } from '@/content/positioning';
 import { SITE_URL_OBJECT } from '@/lib/site';
@@ -7,18 +7,7 @@ import { JsonLd } from '@/components/seo/json-ld';
 import { graph, personSchema, websiteSchema } from '@/lib/seo';
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const interTight = Inter_Tight({
-  subsets: ['latin'],
-  variable: '--font-inter-tight',
-  display: 'swap',
-  weight: ['500', '600', '700', '800'],
-});
+// Fonts are self-hosted; see lib/fonts.ts.
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL_OBJECT,

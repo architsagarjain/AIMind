@@ -1,20 +1,13 @@
 import type { Viewport } from 'next';
 import Link from 'next/link';
-import { Source_Serif_4 } from 'next/font/google';
+import { serif } from '@/lib/fonts';
 import { SiteHeader } from '@/components/articles/site-header';
 import { SmoothScroll } from '@/components/motion/smooth-scroll';
 import { ArticleMotion } from '@/components/motion/article-motion';
 import { profile } from '@/content/profile';
 import './articles.css';
 
-/** A reading serif for article text, loaded only on these pages. */
-const serif = Source_Serif_4({
-  subsets: ['latin'],
-  variable: '--font-serif',
-  display: 'swap',
-  weight: ['400', '600'],
-  style: ['normal', 'italic'],
-});
+// The reading serif (lib/fonts.ts) is used on these pages only.
 
 /** The reading pages are light, so the browser chrome should be too. */
 export const viewport: Viewport = {
