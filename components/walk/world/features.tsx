@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useCursor } from '@react-three/drei';
+import { articleCards } from '@/content/walk-copy';
 import { articlesByDate, plain } from '@/content/articles';
 import { heroStats } from '@/content/profile';
 import { projects } from '@/content/projects';
@@ -288,7 +289,7 @@ function Library({ m }: { m: Materials }) {
             w: 1.15,
             h: 1.65,
             kicker: a.category,
-            title: plain(a.title),
+            title: articleCards[a.slug]?.line ?? plain(a.title),
             titleRows: 4,
             watermark: String(i + 1).padStart(2, '0'),
             cta: 'Read ↗',

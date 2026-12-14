@@ -75,6 +75,12 @@ export function Mascot() {
     const speed = before.distanceTo(s.pos) / Math.max(dt, 1e-3);
     g.position.copy(s.pos);
 
+    // Where its head is on screen, for the speech bubble (walk-guide.tsx).
+    const head = tmp.cam.copy(s.pos).setY(1.0).project(frame.camera);
+    walk.guide.on = head.z < 1 && Math.abs(head.x) < 1.1 && Math.abs(head.y) < 1.1;
+    walk.guide.x = ((head.x + 1) / 2) * frame.size.width;
+    walk.guide.y = ((1 - head.y) / 2) * frame.size.height;
+
     // Face the way it walks; when you stop, turn round and look at you.
     const idle = performance.now() - walk.lastMove > 1200 && speed < 0.3;
     frame.camera.getWorldPosition(tmp.cam);

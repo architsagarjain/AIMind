@@ -18,7 +18,13 @@ export interface Stop {
   label: string;
   /** The place you are in, shown by the distance counter. */
   place: string;
-  /** Route metres this stop covers. */
+  /**
+   * Route metres this stop covers. Each stop starts where the camera first
+   * sees its boards (within about 24 m) and ends where its last board leaves
+   * the screen, so the stop's text is up exactly while its boards are, and
+   * never over the previous stop's last boards. Measured off the board
+   * positions in world/features.tsx; move boards and these move with them.
+   */
   from: number;
   to: number;
   /** Section height on the page, in viewport heights. */
@@ -30,20 +36,21 @@ export interface Stop {
   /** Part of the route but not listed in the nav (the dive into the laptop). */
   hidden?: boolean;
   /**
-   * Where the text leaves (desktop), if before the stop ends: the next stop's
-   * boards stand on this side (the stops zigzag), so the text clears out
-   * before they come into view instead of covering them.
+   * Where the text leaves (desktop), if before the stop ends: once the last
+   * board has gone, or before the next stop's boards come into view on this
+   * side (the stops zigzag).
    */
   textUntil?: number;
 }
 
 export const STOPS: Stop[] = [
-  { id: 'home', label: 'Home', place: 'Plaza', from: 0, to: 40, vh: 170, panel: 'left', low: true, textUntil: 24 },
-  { id: 'proof', label: 'Proof', place: 'Proof hall', from: 40, to: 68, vh: 160, panel: 'right', textUntil: 58 },
-  { id: 'journey', label: 'Journey', place: 'Career corridor', from: 68, to: 108, vh: 220, panel: 'left', textUntil: 94 },
-  { id: 'work', label: 'Work', place: 'Gallery', from: 108, to: 144, vh: 220, panel: 'right', textUntil: 129 },
-  { id: 'writing', label: 'Writing', place: 'Library', from: 144, to: 168, vh: 170, panel: 'left' },
-  { id: 'hire', label: 'Work with me', place: 'Two doors', from: 168, to: 186, vh: 150, panel: 'left' },
+  // The plaza's text leaves as the proof boards (on its side) come into view through the H.
+  { id: 'home', label: 'Home', place: 'Plaza', from: 0, to: 33, vh: 160, panel: 'left', low: true, textUntil: 30 },
+  { id: 'proof', label: 'Proof', place: 'Proof hall', from: 33, to: 57, vh: 160, panel: 'right', textUntil: 55 },
+  { id: 'journey', label: 'Journey', place: 'Career corridor', from: 57, to: 102, vh: 240, panel: 'left' },
+  { id: 'work', label: 'Work', place: 'Gallery', from: 102, to: 133, vh: 190, panel: 'right' },
+  { id: 'writing', label: 'Writing', place: 'Library', from: 133, to: 161, vh: 180, panel: 'left' },
+  { id: 'hire', label: 'Work with me', place: 'Two doors', from: 161, to: 186, vh: 170, panel: 'left' },
   { id: 'office', label: 'Office', place: 'The office', from: 186, to: 204, vh: 170, panel: 'left' },
   // Keep scrolling at the desk and the camera dives into the laptop, which
   // opens ARCHIT.OS. Not a stop in the nav.

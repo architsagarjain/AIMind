@@ -14,14 +14,16 @@ import { positioning } from './positioning';
 
 /** Full-time roles, in order of preference (Section 2 of the context file). */
 export const roles = [
-  { title: "Founder's Office / Chief of Staff", short: "Founder's Office and Chief of Staff roles", note: 'My first choice: working next to a founder on whatever moves the business most.' },
-  { title: 'Strategy & Business Transformation', short: 'strategy and business transformation', note: 'Diagnosis, problem structuring and the operating fixes that follow.' },
-  { title: 'Startup and corporate finance, VC/PE portfolio operations', short: 'startup or corporate finance and VC/PE portfolio operations', note: 'Unit economics, business cases and helping portfolio companies hit their numbers.' },
+  { title: "Founder's Office / Chief of Staff", label: "Founder's Office / Chief of Staff", short: "Founder's Office and Chief of Staff roles", note: 'My first choice: working next to a founder on whatever moves the business most.' },
+  { title: 'Strategy & Business Transformation', label: 'Strategy and transformation', short: 'strategy and business transformation', note: 'Diagnosis, problem structuring and the operating fixes that follow.' },
+  { title: 'Startup and corporate finance, VC/PE portfolio operations', label: 'Finance and VC/PE portfolio ops', short: 'startup or corporate finance and VC/PE portfolio operations', note: 'Unit economics, business cases and helping portfolio companies hit their numbers.' },
 ] as const;
 
 export interface Offer {
   id: string;
   title: string;
+  /** A few words, for short lists (the walk's two doors). */
+  label: string;
   /** The title as it reads mid-sentence ("I take on …"). */
   short: string;
   /** What the work is, in plain words. */
@@ -36,6 +38,7 @@ export const offers: Offer[] = [
   {
     id: 'gtm',
     title: 'GTM and growth strategy',
+    label: 'GTM and growth',
     short: 'GTM and growth strategy',
     what: 'Who to sell to first, through which channels, at what price, and how to grow without buying the growth.',
     proof:
@@ -45,6 +48,7 @@ export const offers: Offer[] = [
   {
     id: 'pricing',
     title: 'Pricing and conversion',
+    label: 'Pricing and conversion',
     short: 'pricing and conversion',
     what: 'Pricing, packaging and the funnel from first enquiry to paying customer, fixed in that order.',
     proof: 'Shaadi Mangalam: monthly revenue from ₹2L to ₹8L, and conversion from 1.4% to 4%.',
@@ -53,6 +57,7 @@ export const offers: Offer[] = [
   {
     id: 'unit-economics',
     title: 'Unit economics, market sizing and expansion cases',
+    label: 'Unit economics and market sizing',
     short: 'unit economics and market sizing',
     what: 'What one unit earns, how big the market really is, and whether the next city, product or fleet expansion pays.',
     proof: 'ZenCabs: revenue per car to ₹83K a month, and the sizing and business case for adding 10+ cars a month.',
@@ -61,6 +66,7 @@ export const offers: Offer[] = [
   {
     id: 'cost',
     title: 'Business diagnosis and cost reduction',
+    label: 'Diagnosis and cost reduction',
     short: 'cost reduction',
     what: 'Finding where margin leaks, with root-cause diagnostics that leadership can act on.',
     proof: 'PwC India: ₹6+ Cr in annual client cost savings across 10+ clients. MCCS Infra: ₹2 Cr in cost savings unlocked.',
@@ -69,6 +75,7 @@ export const offers: Offer[] = [
   {
     id: 'cadence',
     title: 'Operating cadence: KPIs, reviews and SOPs',
+    label: 'KPIs, reviews and SOPs',
     short: 'setting up KPIs, weekly reviews and SOPs',
     what: "A Founder's Office in practice: the metric tree, the weekly review and the SOPs that keep numbers moving.",
     proof: 'ZenCabs: 10+ SOPs and a weekly review of 15+ KPIs; driver-side cancellations fell from 40% to 6%.',

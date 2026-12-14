@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, VolumeX, X } from 'lucide-react';
 import { NAV_STOPS, ROUTE_LENGTH, stopAt } from '@/content/walk';
 import { cn } from '@/lib/utils';
 import { goToStop, useWalkDistance } from './walk-scroll';
+import { setSound, soundOn, subscribeSound } from './ambient';
 
 /**
  * The chrome over the world: a name pill, the stops as a numbered pill bar
@@ -34,12 +35,10 @@ export function WalkHud() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-5">
-        <Link href="/" className="walk-glass flex h-11 items-center gap-2 rounded-full pr-4 pl-3 text-[14px] font-semibold text-[var(--walk-ink)]">
-          <span className="walk-mark" aria-hidden />
-          {/* Name on wider screens; the monogram alone is enough on a phone. */}
-          <span className="hidden sm:inline">Archit Sagar Jain</span>
-          <span className="sm:hidden">Archit</span>
-        </Link>
+        {/* Left: the music. The name lives in the plaza's heading, not here. */}
+        <div className="flex flex-1 items-center">
+          <SoundToggle />
+        </div>
 
         <nav aria-label="Stops on the walk" className="walk-glass hidden h-11 items-center gap-0.5 rounded-full px-1.5 lg:flex">
           {NAV_STOPS.map((s, i) => (
@@ -67,11 +66,17 @@ export function WalkHud() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link href="/work-with-me" className="walk-glass hidden h-11 items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-[var(--walk-ink)] sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--walk-accent)]" aria-hidden />
-            Open to roles and projects
-          </Link>
+        <div className="flex flex-1 items-center justify-end gap-2">
+          {/* Straight to the AI: the camera flies down the hallway into the laptop (walk-client.tsx). */}
+          <a
+            href="/ask"
+            data-talk
+            className="walk-talk flex h-11 items-center gap-2 rounded-full pr-4 pl-3.5 text-[13px] font-semibold whitespace-nowrap"
+          >
+            <span className="walk-talk-dot" aria-hidden />
+            <span className="sm:hidden">Talk to AI</span>
+            <span className="hidden sm:inline">Talk to Archit AI</span>
+          </a>
           <button
             type="button"
             onClick={() => setMenu((m) => !m)}
@@ -129,5 +134,37 @@ export function WalkHud() {
         </p>
       </div>
     </>
+  );
+}
+
+/** Music on or off: four small bars that move while it plays. */
+function SoundToggle() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    setOn(soundOn());
+    return subscribeSound(setOn);
+  }, []);
+  return (
+    <button
+      type="button"
+      data-sound-toggle
+      onClick={() => setSound(!on)}
+      aria-pressed={on}
+      aria-label={on ? 'Turn music off' : 'Turn music on'}
+      title={on ? 'Music on' : 'Music off'}
+      className="walk-glass flex h-11 items-center gap-2 rounded-full px-3.5 text-[var(--walk-ink)]"
+    >
+      {on ? (
+        <span className="walk-bars walk-bars-on" aria-hidden>
+          <i />
+          <i />
+          <i />
+          <i />
+        </span>
+      ) : (
+        <VolumeX className="h-4 w-4" aria-hidden />
+      )}
+      <span className="walk-mono hidden text-[11px] tracking-[0.06em] uppercase sm:inline">{on ? 'Music on' : 'Music'}</span>
+    </button>
   );
 }

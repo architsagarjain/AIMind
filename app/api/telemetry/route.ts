@@ -17,6 +17,7 @@ const ALLOWED = new Set([
   'press_opened',
   'app_opened',
   'link_clicked',
+  'walk_talk_clicked',
 ]);
 
 export async function POST(req: Request) {

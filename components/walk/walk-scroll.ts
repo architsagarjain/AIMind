@@ -19,7 +19,20 @@ export const walk = {
    * text card (1 = the whole screen). The camera frames the world in it.
    */
   viewBottom: 1,
+  /** Where the guide's head is on screen, in CSS pixels (set by the mascot each frame), for its speech bubble. */
+  guide: { x: 0, y: 0, on: false },
 };
+
+/**
+ * Fly straight to the AI: the camera runs the rest of the hallway, dives into
+ * the laptop and ARCHIT.OS opens on the chat. Anything can ask for it (the
+ * header button, the guide's bubble, the "Talk to Archit" links); the walk
+ * page does the flying (walk-client.tsx).
+ */
+export const TRAVEL_EVENT = 'walk:talk';
+export function travelToAI() {
+  window.dispatchEvent(new Event(TRAVEL_EVENT));
+}
 
 type Listener = (d: number) => void;
 const listeners = new Set<Listener>();

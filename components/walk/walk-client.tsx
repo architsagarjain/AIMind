@@ -8,8 +8,11 @@ import { useWindows } from '@/lib/store/windows';
 import { useTelemetry } from '@/lib/hooks/use-telemetry';
 import { useCanRender3D } from '@/lib/hooks/use-preferences';
 import { SmoothScroll } from '@/components/motion/smooth-scroll';
-import { subscribeWalk, useWalkDistance, useWalkScroll, walk } from './walk-scroll';
+import { subscribeWalk, TRAVEL_EVENT, useWalkDistance, useWalkScroll, walk } from './walk-scroll';
+import { WalkGuide } from './walk-guide';
+import { getLenis } from '@/components/motion/smooth-scroll';
 import { WalkHud } from './walk-hud';
+import { holdSound, initSound } from './ambient';
 
 /**
  * Everything on the walk that needs the browser: the scroll tracking, the
@@ -88,6 +91,72 @@ export function WalkClient() {
     [],
   );
 
+  // Straight to the AI: run the rest of the walk quickly (the camera flies
+  // down the hallway and into the laptop), then open ARCHIT.OS on the chat.
+  // The text panels stand aside while it flies. Reduced motion jumps.
+  const wantChat = useRef(false);
+  useEffect(() => {
+    const root = document.querySelector('.walk-root');
+    let raf = 0;
+    const travel = () => {
+      if (phase !== 'walk') return;
+      wantChat.current = true;
+      track('walk_talk_clicked', {});
+      const end = document.documentElement.scrollHeight - window.innerHeight;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !can3D) {
+        getLenis()?.scrollTo(end, { immediate: true });
+        window.scrollTo(0, end);
+        return;
+      }
+      root?.classList.add('walk-fast');
+      const left = Math.max(0, ROUTE_LENGTH - walk.d) / ROUTE_LENGTH;
+      const duration = 1.8 + 3.4 * left;
+      const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const lenis = getLenis();
+      if (lenis) {
+        lenis.scrollTo(end, { duration, easing: ease, lock: true, force: true });
+        return;
+      }
+      const from = window.scrollY;
+      const t0 = performance.now();
+      cancelAnimationFrame(raf);
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / (duration * 1000));
+        window.scrollTo(0, from + (end - from) * ease(t));
+        if (t < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    // "Talk to Archit" links in the page fly too (they still go to /ask without JavaScript or with a modifier key).
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target instanceof Element ? e.target.closest('[data-talk]') : null;
+      if (!a) return;
+      e.preventDefault();
+      travel();
+    };
+    window.addEventListener(TRAVEL_EVENT, travel);
+    document.addEventListener('click', onClick);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener(TRAVEL_EVENT, travel);
+      document.removeEventListener('click', onClick);
+    };
+  }, [phase, can3D, track]);
+  useEffect(() => {
+    if (phase !== 'walk') document.querySelector('.walk-root')?.classList.remove('walk-fast');
+    if (phase === 'desktop' && wantChat.current) {
+      wantChat.current = false;
+      const t = setTimeout(() => useWindows.getState().open('ask'), 700);
+      return () => clearTimeout(t);
+    }
+  }, [phase]);
+
+  // Music: resumes on the first tap if it was on last time; pauses while ARCHIT.OS (which can speak) is open.
+  useEffect(() => initSound(), []);
+  useEffect(() => holdSound(phase !== 'walk'), [phase]);
+
   // The desktop owns the screen: no page scroll behind it.
   useEffect(() => {
     document.body.style.overflow = phase === 'walk' ? '' : 'hidden';
@@ -117,6 +186,7 @@ export function WalkClient() {
       {checked && can3D && <Loader done={ready} />}
       <PanelTiming />
       <WalkHud />
+      {phase === 'walk' && <WalkGuide ready={!can3D ? checked : ready} />}
 
       <AnimatePresence>
         {phase === 'booting' && (
@@ -148,9 +218,9 @@ export function WalkClient() {
  * camera is told how much of the screen the card leaves clear. Server HTML
  * has no flags, so without JavaScript all text shows and scrolls normally.
  */
-/** Whether a stop's text is up at distance d (desktop): from just before the stop until its boards need the room. */
+/** Whether a stop's text is up at distance d (desktop): while its boards are in view (content/walk.ts). */
 function textUp(stop: (typeof STOPS)[number], d: number) {
-  return d >= stop.from - 3 && d < (stop.textUntil ?? stop.to);
+  return d >= stop.from && d < (stop.textUntil ?? stop.to);
 }
 
 function PanelTiming() {
@@ -226,7 +296,7 @@ function HazeBank() {
   const officeFrom = STOPS.find((s) => s.id === 'office')?.from ?? DIVE_START;
   const opacity =
     Math.min(1, Math.max(0, (d - (corridorFrom - 8)) / 8)) *
-    (1 - 0.4 * Math.min(1, Math.max(0, (d - officeFrom) / 6))) *
+    (1 - 0.1 * Math.min(1, Math.max(0, (d - officeFrom) / 6))) *
     Math.min(1, Math.max(0, (DIVE_START - d) / 3));
   // Only while a stop's text is up, on its side.
   const side = STOPS.findLast((s) => textUp(s, d))?.panel ?? null;
