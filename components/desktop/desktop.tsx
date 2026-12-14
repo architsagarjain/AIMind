@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MenuBar } from './menu-bar';
-import { Wallpaper } from './wallpaper';
+import { SkyWallpaper, Wallpaper } from './wallpaper';
 import { AskPanel } from './ask-panel';
 import { FolderGrid } from './folder-grid';
 import { Dock } from './dock';
@@ -35,7 +35,7 @@ const BODIES: Record<WindowId, React.ComponentType> = {
  * is not holding four case studies in the tree, and the chat is not keeping a
  * stream open behind a hidden panel.
  */
-export function Desktop({ onExit }: { onExit: () => void }) {
+export function Desktop({ onExit, wallpaper = 'classic' }: { onExit: () => void; wallpaper?: 'classic' | 'sky' }) {
   const windows = useWindows((s) => s.windows);
   // Minimised windows are out of the way, so the prompt comes back for them.
   const anyOpen = WINDOW_IDS.some((id) => windows[id].open && !windows[id].minimized);
@@ -69,7 +69,7 @@ export function Desktop({ onExit }: { onExit: () => void }) {
     >
       {/* ------------------------------------------------------------ wallpaper */}
       {/* Shared with the lock screen and the laptop's screen; see wallpaper.tsx. */}
-      <Wallpaper />
+      {wallpaper === 'sky' ? <SkyWallpaper /> : <Wallpaper />}
 
       <MenuBar onExit={onExit} />
       <FolderGrid />

@@ -212,10 +212,12 @@ let engine: Ambient | null = null;
 let wanted = false;
 /** Paused for now (tab hidden, ARCHIT.OS open). */
 let held = false;
+/** Set by the first tap, click or key press: before that, browsers block sound. */
+let unlocked = false;
 
 function sync() {
   if (typeof window === 'undefined') return;
-  const play = wanted && !held && !document.hidden;
+  const play = wanted && unlocked && !held && !document.hidden;
   if (play) {
     engine ??= new Ambient();
     void engine.start().catch(() => {});
@@ -228,6 +230,7 @@ export function soundOn() {
 
 /** Turn the music on or off; must be called from a tap or click to start it. */
 export function setSound(on: boolean) {
+  unlocked = true;
   wanted = on;
   try {
     localStorage.setItem(KEY, on ? 'on' : 'off');
@@ -250,30 +253,31 @@ export function subscribeSound(l: Listener) {
 }
 
 /**
- * Mount once: if the visitor turned the music on last time, it resumes on
- * their first tap, click or key press (browsers won't start sound before).
+ * Mount once. Music is on by default: it starts on the visitor's first tap,
+ * click or key press (browsers won't play sound before one), unless they
+ * turned it off on an earlier visit. The toggle shows "on" from the start.
  */
 export function initSound() {
-  let saved = false;
+  let saved = true;
   try {
-    saved = localStorage.getItem(KEY) === 'on';
+    saved = localStorage.getItem(KEY) !== 'off';
   } catch {}
+  if (saved) {
+    wanted = true;
+    listeners.forEach((l) => l(true));
+  }
   const onVisibility = () => sync();
   document.addEventListener('visibilitychange', onVisibility);
   const resume = (e: Event) => {
     // A tap on the sound button itself decides on its own.
     if (e.target instanceof Element && e.target.closest('[data-sound-toggle]')) return;
     remove();
-    if (saved && !wanted) setSound(true);
+    unlocked = true;
+    sync();
   };
-  const remove = () => {
-    window.removeEventListener('pointerdown', resume);
-    window.removeEventListener('keydown', resume);
-  };
-  if (saved) {
-    window.addEventListener('pointerdown', resume);
-    window.addEventListener('keydown', resume);
-  }
+  const events = ['pointerdown', 'keydown', 'touchend', 'click'] as const;
+  const remove = () => events.forEach((t) => window.removeEventListener(t, resume, true));
+  if (saved) events.forEach((t) => window.addEventListener(t, resume, true));
   return () => {
     remove();
     document.removeEventListener('visibilitychange', onVisibility);

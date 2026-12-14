@@ -25,7 +25,7 @@ import { holdSound, initSound } from './ambient';
  */
 const WalkCanvas = dynamic(() => import('./walk-canvas'), { ssr: false, loading: () => null });
 /** ARCHIT.OS, loaded only when the walk reaches the laptop. */
-const BootSequence = dynamic(() => import('@/components/hero/boot-sequence').then((m) => m.BootSequence), { ssr: false });
+const WalkBoot = dynamic(() => import('./walk-boot').then((m) => m.WalkBoot), { ssr: false });
 const Desktop = dynamic(() => import('@/components/desktop/desktop').then((m) => m.Desktop), { ssr: false });
 
 /** A count from 000 to 100 while the world loads; never longer than a few seconds. */
@@ -72,6 +72,7 @@ export function WalkClient() {
   const [checked, setChecked] = useState(false);
   const [phase, setPhase] = useState<Phase>('walk');
   const armed = useRef(true);
+  const warmed = useRef(false);
   const closeAll = useWindows((s) => s.closeAll);
   const track = useTelemetry();
   useEffect(() => setChecked(true), []);
@@ -82,6 +83,12 @@ export function WalkClient() {
   useEffect(
     () =>
       subscribeWalk((d) => {
+        // Near the desk: fetch ARCHIT.OS and its spoken hello ahead of the dive.
+        if (d > 165 && !warmed.current) {
+          warmed.current = true;
+          void import('./walk-boot');
+          void fetch('/walk/audio/archit-ai-hello.mp3').catch(() => {});
+        }
         if (d < ROUTE_LENGTH - 2) armed.current = true;
         if (armed.current && d >= ROUTE_LENGTH - 0.3) {
           armed.current = false;
@@ -144,6 +151,17 @@ export function WalkClient() {
       document.removeEventListener('click', onClick);
     };
   }, [phase, can3D, track]);
+  // From another page's "Talk to Archit AI" (/?talk=1): straight into ARCHIT.OS on the chat.
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (!url.searchParams.has('talk')) return;
+    url.searchParams.delete('talk');
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+    wantChat.current = true;
+    track('walk_talk_clicked', { from: 'page' });
+    setPhase('booting');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     if (phase !== 'walk') document.querySelector('.walk-root')?.classList.remove('walk-fast');
     if (phase === 'desktop' && wantChat.current) {
@@ -165,12 +183,43 @@ export function WalkClient() {
     };
   }, [phase]);
 
-  const exitDesktop = useCallback(() => {
+  // Every visit starts at the plaza, so the guide greets on a reload too.
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) window.scrollTo(0, 0);
+    if ((history.state as { archit?: string } | null)?.archit === 'os') history.replaceState(null, '');
+  }, []);
+
+  // Leaving ARCHIT.OS puts you back in the office, standing at the desk.
+  const leaveOS = useCallback(() => {
     closeAll();
     setPhase('walk');
-    // Back to the start of the walk, past the plaza's loading moment.
-    requestAnimationFrame(() => window.scrollTo({ top: 0 }));
+    const toOffice = () => {
+      const el = document.getElementById('office');
+      if (!el) return;
+      const y = el.offsetTop + 2;
+      getLenis()?.scrollTo(y, { immediate: true, force: true });
+      window.scrollTo(0, y);
+    };
+    requestAnimationFrame(() => requestAnimationFrame(toOffice));
   }, [closeAll]);
+
+  // The browser's Back button closes ARCHIT.OS instead of leaving the site:
+  // entering it adds a history step, and going back from that step returns
+  // to the office. The on-screen exit goes back through the same step.
+  const inOS = phase !== 'walk';
+  useEffect(() => {
+    if (!inOS) return;
+    if ((history.state as { archit?: string } | null)?.archit !== 'os') history.pushState({ archit: 'os' }, '');
+    const onPop = () => leaveOS();
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [inOS, leaveOS]);
+
+  const exitDesktop = useCallback(() => {
+    if ((history.state as { archit?: string } | null)?.archit === 'os') history.back();
+    else leaveOS();
+  }, [leaveOS]);
 
   return (
     <>
@@ -190,8 +239,7 @@ export function WalkClient() {
 
       <AnimatePresence>
         {phase === 'booting' && (
-          <BootSequence
-            tone="light"
+          <WalkBoot
             onComplete={() => {
               setPhase('desktop');
               track('boot_completed', { source: 'walk' });
@@ -202,7 +250,7 @@ export function WalkClient() {
       <AnimatePresence>
         {phase === 'desktop' && (
           <motion.div key="desktop" exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
-            <Desktop onExit={exitDesktop} />
+            <Desktop onExit={exitDesktop} wallpaper="sky" />
           </motion.div>
         )}
       </AnimatePresence>

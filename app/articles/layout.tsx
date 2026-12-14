@@ -1,6 +1,6 @@
 import type { Viewport } from 'next';
 import Link from 'next/link';
-import { serif } from '@/lib/fonts';
+import { mono, serif } from '@/lib/fonts';
 import { SiteHeader } from '@/components/articles/site-header';
 import { SmoothScroll } from '@/components/motion/smooth-scroll';
 import { ArticleMotion } from '@/components/motion/article-motion';
@@ -11,13 +11,13 @@ import './articles.css';
 
 /** The reading pages are light, so the browser chrome should be too. */
 export const viewport: Viewport = {
-  themeColor: '#f7f4ee',
+  themeColor: '#f3f1ec',
   colorScheme: 'light',
 };
 
 export default function ArticlesLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`theme-paper ${serif.variable} relative min-h-dvh overflow-x-clip`}>
+    <div className={`theme-paper ${serif.variable} ${mono.variable} relative min-h-dvh overflow-x-clip`}>
       <SmoothScroll />
       <ArticleMotion />
       <SiteHeader />
@@ -31,7 +31,7 @@ export default function ArticlesLayout({ children }: { children: React.ReactNode
           </p>
           <div className="flex gap-5">
             <Link href="/" className="hover:text-ink">
-              Home
+              Walk the portfolio
             </Link>
             <Link href="/articles" className="hover:text-ink">
               Articles

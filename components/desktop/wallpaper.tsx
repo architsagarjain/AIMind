@@ -34,6 +34,29 @@ const hexAlpha = (a: number) =>
     .toString(16)
     .padStart(2, '0');
 
+/**
+ * The walk's wallpaper: the same evening sky the 3D walk is lit by, softened
+ * so windows stay readable over it. Used for ARCHIT.OS when it opens from the
+ * walk, so the desktop feels like the same world, not a different site.
+ */
+export function SkyWallpaper() {
+  return (
+    <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div
+        className="absolute inset-[-3%] bg-cover bg-center"
+        style={{ backgroundImage: 'url(/walk/sky-evening.jpg)', filter: 'blur(2px) saturate(1.08)' }}
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 70% 55% at 50% 78%, rgba(255,214,170,0.45), transparent 70%), linear-gradient(180deg, rgba(247,243,236,0.10) 0%, rgba(247,243,236,0.28) 60%, rgba(247,240,230,0.55) 100%)',
+        }}
+      />
+    </div>
+  );
+}
+
 export function Wallpaper() {
   const base = `linear-gradient(${WALLPAPER_BASE.angle}deg, ${WALLPAPER_BASE.stops
     .map(([c, p]) => `${c} ${p * 100}%`)

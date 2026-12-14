@@ -14,7 +14,6 @@ import { subscribeWalk, travelToAI, walk } from './walk-scroll';
  * without the 3D world it sits near the top of the screen instead.
  */
 
-const SEEN = 'walk-guide-seen';
 const WIDTH = 288;
 
 export function WalkGuide({ ready }: { ready: boolean }) {
@@ -22,14 +21,9 @@ export function WalkGuide({ ready }: { ready: boolean }) {
   const [typing, setTyping] = useState(true);
   const box = useRef<HTMLDivElement>(null);
 
-  // Comes up a moment after the world is ready, only at the start, once a visit.
+  // Comes up a moment after the world is ready, only at the start, on every visit and reload.
   useEffect(() => {
     if (!ready) return;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SEEN) === '1';
-    } catch {}
-    if (seen) return;
     const t = setTimeout(() => {
       if (walk.d < 4) setShow(true);
     }, 1100);
@@ -38,9 +32,6 @@ export function WalkGuide({ ready }: { ready: boolean }) {
 
   const dismiss = () => {
     setShow(false);
-    try {
-      sessionStorage.setItem(SEEN, '1');
-    } catch {}
   };
 
   // Walking on is an answer too.
