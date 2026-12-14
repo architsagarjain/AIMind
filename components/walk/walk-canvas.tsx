@@ -37,6 +37,7 @@ function Rig() {
   const pointer = useRef({ x: 0, y: 0 });
   const init = useRef(false);
   const last = useRef(0);
+  const view = useRef(1);
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
@@ -80,12 +81,28 @@ function Rig() {
     camera.lookAt(look.current.x + px, look.current.y + py, look.current.z);
 
     if (camera instanceof THREE.PerspectiveCamera) {
-      // Portrait screens need a wider lens to keep the corridor readable.
-      const portrait = THREE.MathUtils.clamp((1 / (size.width / size.height) - 0.8) / 1.2, 0, 1);
-      const fov = fovAt(d) + portrait * 16;
-      if (Math.abs(camera.fov - fov) > 0.05) {
-        camera.fov = fov;
-        camera.updateProjectionMatrix();
+      if (size.width < size.height) {
+        // Phones: the same sideways view a laptop gets (a touch narrower),
+        // framed in the part of the screen above the text card. The lens is
+        // shifted (an off-centre view) rather than tilted, so walls stay
+        // upright; the stretch of floor under the card is the only cost.
+        view.current = THREE.MathUtils.lerp(view.current, walk.viewBottom, 1 - Math.exp(-dt * 4));
+        const r = view.current;
+        const hfov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fovAt(d)) / 2) * 1.6) * 0.94;
+        const clearAspect = size.width / (size.height * r);
+        const full = 2 - r; // virtual frame height, in screen heights, centred on the clear area
+        camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(((Math.tan(hfov / 2) / clearAspect) * full) / r));
+        camera.aspect = size.width / (size.height * full);
+        camera.setViewOffset(size.width, size.height * full, 0, size.height * (1 - r), size.width, size.height);
+      } else {
+        if (camera.view) camera.clearViewOffset();
+        const fov = fovAt(d);
+        const aspect = size.width / size.height;
+        if (Math.abs(camera.fov - fov) > 0.05 || Math.abs(camera.aspect - aspect) > 1e-4) {
+          camera.fov = fov;
+          camera.aspect = aspect;
+          camera.updateProjectionMatrix();
+        }
       }
     }
   });

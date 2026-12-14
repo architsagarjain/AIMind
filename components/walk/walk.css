@@ -89,6 +89,41 @@ html:has(.walk-root) body {
   }
 }
 
+/* Phones, once the page is live (walk-client.tsx adds .walk-live): every
+   stop's card is pinned to the bottom of the screen and only the current
+   one shows, cross-fading as you walk, so cards never scroll up under the
+   header and the world stays in view above them. Without JavaScript the
+   cards just scroll with the page. */
+@media (max-width: 639px) {
+  .walk-live .walk-stick {
+    position: fixed;
+    inset: 0;
+    height: auto;
+    pointer-events: none;
+    padding: 0 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .walk-live .walk-panel {
+    max-height: calc(100svh - 5.5rem);
+    overflow: hidden;
+    transition:
+      opacity 0.35s ease,
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .walk-live .walk-panel[data-shown='true'],
+  .walk-live .walk-panel:focus-within {
+    pointer-events: auto;
+  }
+  .walk-live .walk-panel[data-shown='false']:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walk-panel {
+    transform: none !important;
+  }
+}
+
 /* Fog down the side the text is on, the colour of the scene's own haze, so
    the text column reads as distance rather than as a panel. */
 .walk-haze {
@@ -102,10 +137,12 @@ html:has(.walk-root) body {
   background: linear-gradient(270deg, var(--haze-stops));
 }
 
-/* Without 3D: quiet fins and haze, so the page still feels like the place. */
+/* Without 3D: the evening sky photo over quiet fins and haze, so the page
+   still feels like the place. */
 .walk-still {
   background:
-    radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, 0.7), transparent 60%),
-    repeating-linear-gradient(90deg, transparent 0 46px, rgba(34, 42, 53, 0.05) 46px 52px),
-    linear-gradient(180deg, #a9bfd8 0%, #eee6da 45%, #ece8e1 70%);
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(34, 42, 53, 0.045) 46px 52px),
+    linear-gradient(180deg, rgba(236, 230, 223, 0) 28%, rgba(236, 230, 223, 0.85) 62%, #ece6df 78%),
+    url('/walk/sky-evening.jpg') 72% 0 / auto 78% no-repeat,
+    #e9cdb8;
 }

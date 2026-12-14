@@ -115,7 +115,7 @@ export function WalkClient() {
         <HazeBank />
       </div>
       {checked && can3D && <Loader done={ready} />}
-      {can3D && <PanelTiming />}
+      <PanelTiming />
       <WalkHud />
 
       <AnimatePresence>
@@ -141,10 +141,12 @@ export function WalkClient() {
 }
 
 /**
- * Each stop's text comes in as you reach the stop and leaves before the next
- * stop's boards come into view on its side (see `textUntil`), with a short
- * fade and rise (walk.css). Desktop only: on phones the text is a card under
- * the world. Server HTML has no flag, so without JavaScript all text shows.
+ * Which stop's text shows. Desktop: each stop's text comes in as you reach
+ * the stop and leaves before the next stop's boards come into view on its
+ * side (see `textUntil`), with a short fade and rise. Phones: the current
+ * stop's card, pinned to the bottom of the screen (walk.css), and the
+ * camera is told how much of the screen the card leaves clear. Server HTML
+ * has no flags, so without JavaScript all text shows and scrolls normally.
  */
 /** Whether a stop's text is up at distance d (desktop): from just before the stop until its boards need the room. */
 function textUp(stop: (typeof STOPS)[number], d: number) {
@@ -154,24 +156,56 @@ function textUp(stop: (typeof STOPS)[number], d: number) {
 function PanelTiming() {
   useEffect(() => {
     const wide = window.matchMedia('(min-width: 640px)');
+    const root = document.querySelector('.walk-root');
+    root?.classList.add('walk-live');
     const panels = STOPS.map((s) => ({ stop: s, el: document.querySelector<HTMLElement>(`#${s.id} .walk-panel`) }));
     let last = 0;
+    let current: HTMLElement | null = null;
+    const measure = () => {
+      if (!current || wide.matches) {
+        walk.viewBottom = 1;
+        return;
+      }
+      // The card sits at the bottom of its fixed frame; work its top out from
+      // sizes, which ignore its entrance transform.
+      const frame = current.parentElement;
+      const gap = frame ? parseFloat(getComputedStyle(frame).paddingBottom) || 0 : 0;
+      const top = window.innerHeight - gap - current.offsetHeight;
+      walk.viewBottom = Math.max(0.35, top / window.innerHeight - 0.015);
+    };
     const apply = (d: number) => {
       last = d;
+      const r = Math.round(d);
+      let shownEl: HTMLElement | null = null;
       for (const { stop, el } of panels) {
         if (!el) continue;
         // Whole metres, like the haze bank's distance, so the two always agree.
-        const shown = !wide.matches || textUp(stop, Math.round(d));
+        const shown = wide.matches ? textUp(stop, r) : r >= stop.from && r < stop.to;
         el.dataset.shown = shown ? 'true' : 'false';
+        if (shown) shownEl = el;
+      }
+      if (shownEl !== current) {
+        current = shownEl;
+        measure();
       }
     };
+    const ro = new ResizeObserver(measure);
+    for (const { el } of panels) if (el) ro.observe(el);
     const unsub = subscribeWalk(apply);
     apply(walk.d);
-    const onChange = () => apply(last);
+    const onChange = () => {
+      current = null;
+      apply(last);
+    };
     wide.addEventListener('change', onChange);
+    window.addEventListener('resize', measure);
     return () => {
       unsub();
+      ro.disconnect();
       wide.removeEventListener('change', onChange);
+      window.removeEventListener('resize', measure);
+      root?.classList.remove('walk-live');
+      walk.viewBottom = 1;
       for (const { el } of panels) if (el) delete el.dataset.shown;
     };
   }, []);

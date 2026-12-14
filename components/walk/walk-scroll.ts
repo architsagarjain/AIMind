@@ -11,7 +11,15 @@ import { ROUTE_LENGTH, STOPS } from '@/content/walk';
  * frame (a plain object, not React state, so scrolling re-renders nothing);
  * the HUD subscribes through useWalkDistance at a coarser rate.
  */
-export const walk = { d: 0, lastMove: 0 };
+export const walk = {
+  d: 0,
+  lastMove: 0,
+  /**
+   * Phones: the share of the screen's height, from the top, left clear of the
+   * text card (1 = the whole screen). The camera frames the world in it.
+   */
+  viewBottom: 1,
+};
 
 type Listener = (d: number) => void;
 const listeners = new Set<Listener>();

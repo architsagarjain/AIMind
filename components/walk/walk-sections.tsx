@@ -25,7 +25,7 @@ function Panel({ stop, index, children }: { stop: Stop; index: number; children:
     <section id={stop.id} aria-labelledby={`${stop.id}-title`} className="relative sm:pointer-events-none" style={{ height: `${stop.vh}svh` }}>
       <div
         className={cn(
-          'sticky top-0 flex h-svh items-end px-4 pb-6 sm:px-10 lg:px-16',
+          'walk-stick sticky top-0 flex h-svh items-end px-4 pb-6 sm:px-10 lg:px-16',
           stop.low ? 'sm:pb-14' : 'sm:items-center sm:pb-0',
           stop.panel === 'right' ? 'sm:justify-end' : 'sm:justify-start',
         )}
@@ -46,9 +46,14 @@ const pill =
 const pillDark =
   'inline-flex items-center gap-1.5 rounded-full bg-[var(--walk-ink)] px-4 py-2 text-[13px] font-semibold text-[var(--walk-paper)] transition-colors hover:bg-[var(--walk-accent)]';
 
+/** Phones: a list becomes a row of cards that swipes sideways, bleeding to the card's edges. */
+const swipeRow =
+  'max-sm:-mx-5 max-sm:mt-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:gap-2 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+const swipeCard = 'max-sm:h-full max-sm:rounded-2xl max-sm:bg-white/60 max-sm:p-3.5 max-sm:shadow-[inset_0_0_0_1px_rgba(18,22,28,0.07)]';
+
 function Title({ id, a, b }: { id: string; a: string; b?: string }) {
   return (
-    <h2 id={`${id}-title`} className="walk-title mt-3 text-[2.1rem] leading-[1.02] sm:text-[3rem]">
+    <h2 id={`${id}-title`} className="walk-title mt-2.5 text-[1.8rem] leading-[1.02] sm:mt-3 sm:text-[3rem]">
       {a}
       {/* The space keeps the two lines apart for crawlers and screen readers. */}
       {b && ' '}
@@ -67,14 +72,14 @@ export function WalkSections() {
     <div className="relative z-10 sm:pointer-events-none">
       <Panel stop={home} index={0}>
         {/* Compact, so it sits under the giant letters rather than over them. */}
-        <h1 className="walk-title mt-3 text-[2.4rem] leading-[1] sm:text-[3.2rem]">
+        <h1 className="walk-title mt-2.5 text-[2.05rem] leading-[1] sm:mt-3 sm:text-[3.2rem]">
           {profile.name}{' '}
-          <span className="mt-1.5 block text-[1.2rem] leading-tight tracking-[-0.02em] text-[var(--walk-faint)] sm:text-[1.55rem]">
+          <span className="mt-1.5 block text-[1.1rem] leading-tight tracking-[-0.02em] text-[var(--walk-faint)] sm:text-[1.55rem]">
             {positioning.headline}.
           </span>
         </h1>
-        <p className="mt-4 text-[15px] leading-relaxed text-[var(--walk-muted)] sm:text-[16px]">{profile.summary}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-2">
+        <p className="mt-3 text-[14px] leading-[1.55] text-[var(--walk-muted)] sm:mt-4 sm:text-[16px] sm:leading-relaxed">{profile.summary}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5">
           <Link href="/ask" className={pillDark}>
             Talk to Archit <ArrowRight className="h-4 w-4" />
           </Link>
@@ -87,12 +92,13 @@ export function WalkSections() {
 
       <Panel stop={proof} index={1}>
         <Title id="proof" a="Consulting structure." b="Operator speed." />
-        <p className="mt-5 text-[15.5px] leading-relaxed text-[var(--walk-muted)] sm:text-[17px]">{positioning.difference}</p>
-        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[var(--walk-line)] pt-5">
+        {/* Phones show the numbers only; the paragraph stays in the page for search and screen readers. */}
+        <p className="mt-5 text-[15.5px] leading-relaxed text-[var(--walk-muted)] max-sm:sr-only sm:text-[17px]">{positioning.difference}</p>
+        <dl className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3.5 border-t border-[var(--walk-line)] pt-4 sm:mt-6 sm:gap-x-6 sm:gap-y-4 sm:pt-5">
           {heroStats.map((s) => (
             <div key={s.label}>
-              <dd className="walk-title text-[1.8rem] leading-none">{s.value}</dd>
-              <dt className="mt-1.5 text-[12.5px] text-[var(--walk-muted)]">{s.label}</dt>
+              <dd className="walk-title text-[1.5rem] leading-none sm:text-[1.8rem]">{s.value}</dd>
+              <dt className="mt-1 text-[12px] text-[var(--walk-muted)] sm:mt-1.5 sm:text-[12.5px]">{s.label}</dt>
             </div>
           ))}
         </dl>
@@ -100,39 +106,50 @@ export function WalkSections() {
 
       <Panel stop={journey} index={2}>
         <Title id="journey" a="From Jammu" b="to the founding team." />
-        <h3 className="walk-mono mt-6 text-[11px] tracking-[0.08em] text-[var(--walk-muted)] uppercase">Now</h3>
-        <ul className="mt-2 space-y-2.5">
+        <h3 className="walk-mono mt-4 text-[11px] tracking-[0.08em] text-[var(--walk-muted)] uppercase sm:mt-6">Now</h3>
+        <ul className="mt-2 space-y-1.5 sm:space-y-2.5">
           {now.map((e) => (
-            <li key={e.org + e.role} className="text-[15px] leading-snug">
+            <li key={e.org + e.role} className="text-[14px] leading-snug sm:text-[15px]">
               <span className="font-semibold text-[var(--walk-ink)]">{e.org}</span>
               <span className="text-[var(--walk-muted)]"> · {e.role}</span>
             </li>
           ))}
         </ul>
-        <h3 className="walk-mono mt-5 text-[11px] tracking-[0.08em] text-[var(--walk-muted)] uppercase">Before</h3>
-        <ul className="mt-2 space-y-1.5">
+        <h3 className="walk-mono mt-4 text-[11px] tracking-[0.08em] text-[var(--walk-muted)] uppercase sm:mt-5">Before</h3>
+        {/* Phones: the companies as a row of chips (roles stay in the page for search). */}
+        <ul className="mt-2 space-y-1.5 max-sm:flex max-sm:flex-wrap max-sm:gap-1.5 max-sm:space-y-0">
           {before.slice(0, 5).map((e) => (
-            <li key={e.org + e.role} className="text-[14.5px] leading-snug text-[var(--walk-muted)]">
-              <span className="font-semibold text-[var(--walk-ink)]">{e.org}</span> · {e.role}
+            <li
+              key={e.org + e.role}
+              className="text-[14.5px] leading-snug text-[var(--walk-muted)] max-sm:rounded-full max-sm:border max-sm:border-[var(--walk-line-strong)] max-sm:px-2.5 max-sm:py-1 max-sm:text-[12.5px]"
+            >
+              <span className="font-semibold text-[var(--walk-ink)] max-sm:font-medium">{e.org}</span>
+              <span className="max-sm:sr-only"> · {e.role}</span>
             </li>
           ))}
         </ul>
-        <Link href="/about" className={cn(pill, 'mt-6')}>
+        <Link href="/about" className={cn(pill, 'mt-4 sm:mt-6')}>
           Full profile <ArrowUpRight className="h-4 w-4" />
         </Link>
       </Panel>
 
       <Panel stop={work} index={3}>
         <Title id="work" a="Work," b="with the numbers." />
-        <ul className="mt-6 divide-y divide-[var(--walk-line)] border-y border-[var(--walk-line)]">
+        {/* Desktop: a ruled list. Phones: a row of cards to swipe through. */}
+        <ul className={cn('mt-6 sm:divide-y sm:divide-[var(--walk-line)] sm:border-y sm:border-[var(--walk-line)]', swipeRow)}>
           {projects.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/about#${p.slug}`} className="group flex items-baseline justify-between gap-4 py-2.5">
+            <li key={p.slug} className="max-sm:w-[64%] max-sm:shrink-0 max-sm:snap-start">
+              <Link
+                href={`/about#${p.slug}`}
+                className={cn('group flex items-baseline justify-between gap-4 py-2.5', swipeCard, 'max-sm:flex-col-reverse max-sm:justify-end max-sm:gap-1.5')}
+              >
                 <span>
-                  <span className="text-[15.5px] font-semibold text-[var(--walk-ink)]">{p.name}</span>
-                  <span className="ml-2 text-[13px] text-[var(--walk-muted)]">{p.subtitle}</span>
+                  <span className="text-[15.5px] font-semibold text-[var(--walk-ink)] max-sm:text-[15px]">{p.name}</span>
+                  <span className="ml-2 text-[13px] text-[var(--walk-muted)] max-sm:mt-0.5 max-sm:ml-0 max-sm:line-clamp-2 max-sm:block max-sm:text-[12.5px] max-sm:leading-snug">
+                    {p.subtitle}
+                  </span>
                 </span>
-                <span className="walk-mono shrink-0 text-[12px] text-[var(--walk-muted)] group-hover:text-[var(--walk-accent)]">
+                <span className="walk-mono shrink-0 text-[12px] text-[var(--walk-muted)] group-hover:text-[var(--walk-accent)] max-sm:text-[13px] max-sm:text-[var(--walk-accent)]">
                   {p.metrics[0]?.value}
                 </span>
               </Link>
@@ -143,36 +160,43 @@ export function WalkSections() {
 
       <Panel stop={writing} index={4}>
         <Title id="writing" a="How I think" b="about businesses." />
-        <ul className="mt-6 space-y-3">
+        <ul className={cn('mt-6 space-y-3 max-sm:space-y-0', swipeRow)}>
           {articles.map((a) => (
-            <li key={a.slug}>
-              <Link href={`/articles/${a.slug}`} className="group block">
+            <li key={a.slug} className="max-sm:w-[76%] max-sm:shrink-0 max-sm:snap-start">
+              <Link href={`/articles/${a.slug}`} className={cn('group block', swipeCard)}>
                 <span className="walk-mono text-[10.5px] tracking-[0.08em] text-[var(--walk-faint)] uppercase">{a.category}</span>
-                <span className="block text-[15px] leading-snug font-semibold text-[var(--walk-ink)] group-hover:text-[var(--walk-accent)]">
+                <span className="block text-[15px] leading-snug font-semibold text-[var(--walk-ink)] group-hover:text-[var(--walk-accent)] max-sm:mt-1 max-sm:line-clamp-3 max-sm:text-[14.5px]">
                   {plain(a.title)}
+                </span>
+                <span className="mt-2 hidden text-[12.5px] font-semibold text-[var(--walk-accent)] max-sm:inline-flex max-sm:items-center max-sm:gap-1">
+                  Read <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
             </li>
           ))}
         </ul>
-        <Link href="/articles" className={cn(pill, 'mt-6')}>
+        <Link href="/articles" className={cn(pill, 'mt-4 sm:mt-6')}>
           All articles <ArrowRight className="h-4 w-4" />
         </Link>
       </Panel>
 
       <Panel stop={hire} index={5}>
         <Title id="hire" a="Two doors." b="Hire me, or bring me in." />
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-2 gap-4 sm:mt-6">
           <div>
-            <h3 className="text-[15px] font-semibold text-[var(--walk-ink)]">Full-time</h3>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--walk-muted)]">{roles.map((r) => r.title).join(' · ')}</p>
+            <h3 className="text-[14px] font-semibold text-[var(--walk-ink)] sm:text-[15px]">Full-time</h3>
+            <p className="mt-1 text-[12.5px] leading-snug text-[var(--walk-muted)] max-sm:line-clamp-4 sm:text-[13.5px] sm:leading-relaxed">
+              {roles.map((r) => r.title).join(' · ')}
+            </p>
           </div>
           <div>
-            <h3 className="text-[15px] font-semibold text-[var(--walk-ink)]">Consulting</h3>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--walk-muted)]">{offers.map((o) => o.title).join(' · ')}</p>
+            <h3 className="text-[14px] font-semibold text-[var(--walk-ink)] sm:text-[15px]">Consulting</h3>
+            <p className="mt-1 text-[12.5px] leading-snug text-[var(--walk-muted)] max-sm:line-clamp-4 sm:text-[13.5px] sm:leading-relaxed">
+              {offers.map((o) => o.title).join(' · ')}
+            </p>
           </div>
         </div>
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2 sm:mt-6">
           <Link href="/work-with-me" className={pillDark}>
             Work with me <ArrowRight className="h-4 w-4" />
           </Link>
@@ -184,8 +208,8 @@ export function WalkSections() {
 
       <Panel stop={office} index={6}>
         <Title id="office" a="My desk." b="Ask my AI anything." />
-        <p className="mt-5 text-[15.5px] leading-relaxed text-[var(--walk-muted)] sm:text-[17px]">{profile.altTagline}</p>
-        <div className="mt-6 flex flex-wrap gap-2">
+        <p className="mt-3 text-[15px] leading-relaxed text-[var(--walk-muted)] sm:mt-5 sm:text-[17px]">{profile.altTagline}</p>
+        <div className="mt-4 flex flex-wrap gap-2 sm:mt-6">
           <Link href="/ask" className={pillDark}>
             Talk to Archit <ArrowRight className="h-4 w-4" />
           </Link>
