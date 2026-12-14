@@ -170,10 +170,29 @@ class Ambient {
     }
   };
 
-  async start() {
-    if (this.playing) return;
+  private starting: Promise<void> | null = null;
+
+  /** True while sound is actually coming out (the browser may still be blocking it). */
+  get audible() {
+    return this.playing && this.ctx?.state === 'running';
+  }
+
+  start() {
     if (!this.ctx) this.build();
     const ctx = this.ctx!;
+    // Resuming must happen inside the tap that allows sound, even if a start is already waiting.
+    if (this.playing || this.starting) {
+      if (ctx.state !== 'running') void ctx.resume().catch(() => {});
+      return this.starting ?? Promise.resolve();
+    }
+    this.starting = this.begin(ctx).finally(() => {
+      this.starting = null;
+    });
+    return this.starting;
+  }
+
+  private async begin(ctx: AudioContext) {
+    ctx.onstatechange = () => notifyAudible();
     await ctx.resume();
     this.playing = true;
     const now = ctx.currentTime;
@@ -185,6 +204,7 @@ class Ambient {
     this.tick();
     window.clearInterval(this.timer);
     this.timer = window.setInterval(this.tick, 500);
+    notifyAudible();
   }
 
   stop() {
@@ -192,6 +212,7 @@ class Ambient {
     if (!ctx || !this.playing) return;
     this.playing = false;
     window.clearInterval(this.timer);
+    notifyAudible();
     const now = ctx.currentTime;
     this.master.gain.cancelScheduledValues(now);
     this.master.gain.setValueAtTime(this.master.gain.value, now);
@@ -215,9 +236,25 @@ let held = false;
 /** Set by the first tap, click or key press: before that, browsers block sound. */
 let unlocked = false;
 
+const audibleListeners = new Set<Listener>();
+function notifyAudible() {
+  const a = soundAudible();
+  audibleListeners.forEach((l) => l(a));
+}
+/** Whether music is actually playing right now (on, and not blocked by the browser). */
+export function soundAudible() {
+  return !!engine?.audible;
+}
+export function subscribeAudible(l: Listener) {
+  audibleListeners.add(l);
+  return () => {
+    audibleListeners.delete(l);
+  };
+}
+
 function sync() {
   if (typeof window === 'undefined') return;
-  const play = wanted && unlocked && !held && !document.hidden;
+  const play = wanted && (unlocked || !!engine) && !held && !document.hidden;
   if (play) {
     engine ??= new Ambient();
     void engine.start().catch(() => {});
@@ -265,6 +302,13 @@ export function initSound() {
   if (saved) {
     wanted = true;
     listeners.forEach((l) => l(true));
+    // Some browsers let a site play straight away (for example once a visitor
+    // has listened here before). Try now; if it's blocked, the start waits and
+    // the first tap below lets it through.
+    if (!document.hidden) {
+      engine ??= new Ambient();
+      void engine.start().catch(() => {});
+    }
   }
   const onVisibility = () => sync();
   document.addEventListener('visibilitychange', onVisibility);

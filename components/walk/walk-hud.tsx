@@ -6,7 +6,7 @@ import { ArrowUpRight, Menu, VolumeX, X } from 'lucide-react';
 import { NAV_STOPS, ROUTE_LENGTH, stopAt } from '@/content/walk';
 import { cn } from '@/lib/utils';
 import { goToStop, useWalkDistance } from './walk-scroll';
-import { setSound, soundOn, subscribeSound } from './ambient';
+import { setSound, soundAudible, soundOn, subscribeAudible, subscribeSound } from './ambient';
 
 /**
  * The chrome over the world: a name pill, the stops as a numbered pill bar
@@ -140,22 +140,32 @@ export function WalkHud() {
 /** Music on or off: four small bars that move while it plays. */
 function SoundToggle() {
   const [on, setOn] = useState(false);
+  const [audible, setAudible] = useState(false);
   useEffect(() => {
     setOn(soundOn());
-    return subscribeSound(setOn);
+    setAudible(soundAudible());
+    const a = subscribeSound(setOn);
+    const b = subscribeAudible(setAudible);
+    return () => {
+      a();
+      b();
+    };
   }, []);
+  // On but not yet allowed to play (the browser waits for a tap): the button
+  // invites that tap instead of pretending music is playing.
+  const waiting = on && !audible;
   return (
     <button
       type="button"
       data-sound-toggle
-      onClick={() => setSound(!on)}
-      aria-pressed={on}
-      aria-label={on ? 'Turn music off' : 'Turn music on'}
-      title={on ? 'Music on' : 'Music off'}
-      className="walk-glass flex h-11 items-center gap-2 rounded-full px-3.5 text-[var(--walk-ink)]"
+      onClick={() => setSound(waiting ? true : !on)}
+      aria-pressed={on && !waiting}
+      aria-label={waiting ? 'Play music' : on ? 'Turn music off' : 'Turn music on'}
+      title={waiting ? 'Tap to play music' : on ? 'Music on' : 'Music off'}
+      className={`walk-glass flex h-11 items-center gap-2 rounded-full px-3.5 text-[var(--walk-ink)] ${waiting ? 'walk-sound-wait' : ''}`}
     >
       {on ? (
-        <span className="walk-bars walk-bars-on" aria-hidden>
+        <span className={`walk-bars ${waiting ? '' : 'walk-bars-on'}`} aria-hidden>
           <i />
           <i />
           <i />
@@ -164,7 +174,7 @@ function SoundToggle() {
       ) : (
         <VolumeX className="h-4 w-4" aria-hidden />
       )}
-      <span className="walk-mono hidden text-[11px] tracking-[0.06em] uppercase sm:inline">{on ? 'Music on' : 'Music'}</span>
+      <span className="walk-mono hidden text-[11px] tracking-[0.06em] uppercase sm:inline">{waiting ? 'Tap for music' : on ? 'Music on' : 'Music'}</span>
     </button>
   );
 }
