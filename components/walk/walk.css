@@ -331,3 +331,34 @@ html:has(.walk-root) body {
     animation: none;
   }
 }
+
+/* The opening: paper, one word, growing dots; then the blue dot opens like a
+   window onto the hallway (a circular hole grows from it in the mask). */
+.walk-intro {
+  --hole: 0px;
+  background: var(--walk-paper, #eceae5);
+  color: var(--walk-ink, #12161c);
+  -webkit-mask-image: radial-gradient(circle at var(--hx, 50%) var(--hy, 50%), transparent var(--hole), #000 calc(var(--hole) + 1px));
+  mask-image: radial-gradient(circle at var(--hx, 50%) var(--hy, 50%), transparent var(--hole), #000 calc(var(--hole) + 1px));
+  /* If JavaScript never runs, it still gets out of the way. */
+  animation: walk-intro-failsafe 0s linear 9s forwards;
+}
+@property --hole {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.walk-intro-open {
+  --hole: 150vmax;
+  transition: --hole var(--open-ms, 950ms) cubic-bezier(0.7, 0, 0.2, 1);
+}
+.walk-intro-word {
+  font-family: var(--font-inter-tight), Inter, system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+@keyframes walk-intro-failsafe {
+  to {
+    visibility: hidden;
+  }
+}

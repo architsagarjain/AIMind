@@ -10,6 +10,7 @@ import { useCanRender3D } from '@/lib/hooks/use-preferences';
 import { SmoothScroll } from '@/components/motion/smooth-scroll';
 import { subscribeWalk, TRAVEL_EVENT, useWalkDistance, useWalkScroll, walk } from './walk-scroll';
 import { WalkGuide } from './walk-guide';
+import { WalkIntro } from './walk-intro';
 import { getLenis } from '@/components/motion/smooth-scroll';
 import { WalkHud } from './walk-hud';
 import { holdSound, initSound } from './ambient';
@@ -28,41 +29,6 @@ const WalkCanvas = dynamic(() => import('./walk-canvas'), { ssr: false, loading:
 const WalkBoot = dynamic(() => import('./walk-boot').then((m) => m.WalkBoot), { ssr: false });
 const Desktop = dynamic(() => import('@/components/desktop/desktop').then((m) => m.Desktop), { ssr: false });
 
-/** A count from 000 to 100 while the world loads; never longer than a few seconds. */
-function Loader({ done }: { done: boolean }) {
-  const [n, setN] = useState(0);
-  const [gone, setGone] = useState(false);
-  useEffect(() => {
-    if (done) {
-      setN(100);
-      const t = setTimeout(() => setGone(true), 650);
-      return () => clearTimeout(t);
-    }
-    const started = performance.now();
-    const id = setInterval(() => {
-      const s = (performance.now() - started) / 1000;
-      // Eases toward 90 while waiting; the last stretch is the real "ready".
-      setN(Math.min(90, Math.round(90 * (1 - Math.exp(-s / 1.4)))));
-      if (s > 5) setGone(true);
-    }, 50);
-    return () => clearInterval(id);
-  }, [done]);
-  if (gone) return null;
-  return (
-    <div
-      aria-hidden
-      className="walk-loader fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--walk-paper)] transition-opacity duration-500"
-      style={{ opacity: done && n === 100 ? 0 : 1 }}
-    >
-      <span className="walk-title text-[22vw] leading-none tabular-nums sm:text-[9rem]">{String(n).padStart(3, '0')}</span>
-      <span className="mt-4 block h-px w-56 bg-[var(--walk-line)]">
-        <span className="block h-px bg-[var(--walk-ink)] transition-[width] duration-200" style={{ width: `${n}%` }} />
-      </span>
-      <span className="walk-mono mt-3 text-[11px] tracking-[0.08em] text-[var(--walk-muted)] uppercase">{n === 100 ? 'Ready' : 'Building the corridor'}</span>
-    </div>
-  );
-}
-
 type Phase = 'walk' | 'booting' | 'desktop';
 
 export function WalkClient() {
@@ -71,6 +37,15 @@ export function WalkClient() {
   const [ready, setReady] = useState(false);
   const [checked, setChecked] = useState(false);
   const [phase, setPhase] = useState<Phase>('walk');
+  const [introDone, setIntroDone] = useState(false);
+  // Arriving straight for the AI (/?talk=1) skips the opening.
+  const [skipIntro, setSkipIntro] = useState(false);
+  useEffect(() => {
+    if (new URLSearchParams(location.search).has('talk')) {
+      setSkipIntro(true);
+      setIntroDone(true);
+    }
+  }, []);
   const armed = useRef(true);
   const warmed = useRef(false);
   const closeAll = useWindows((s) => s.closeAll);
@@ -232,10 +207,10 @@ export function WalkClient() {
         )}
         <HazeBank />
       </div>
-      {checked && can3D && <Loader done={ready} />}
+      {!skipIntro && <WalkIntro ready={!checked ? false : can3D ? ready : true} onDone={() => setIntroDone(true)} />}
       <PanelTiming />
       <WalkHud />
-      {phase === 'walk' && <WalkGuide ready={!can3D ? checked : ready} />}
+      {phase === 'walk' && <WalkGuide ready={introDone && (!can3D ? checked : ready)} />}
 
       <AnimatePresence>
         {phase === 'booting' && (
