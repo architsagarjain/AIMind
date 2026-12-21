@@ -35,6 +35,10 @@ export const walkCopy = {
  * and excerpt.
  */
 export const articleCards: Record<string, { line: string; note: string }> = {
+  'ai-personal-agents-trust': {
+    line: 'Cute face, master keys',
+    note: 'AI agents cut my admin by 40%. Before they get your inbox and payments, ask four questions.',
+  },
   'push-and-absorb-framework': {
     line: 'Push and Absorb',
     note: 'One method for the changes you start, and a mirrored one for the changes that arrive.',

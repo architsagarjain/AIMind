@@ -33,6 +33,7 @@ import {
   vcFunding2025,
 } from './theses';
 import {
+  agentTrust,
   agencyInCollege,
   buildingTheClone,
   leavingBigFour,
@@ -76,6 +77,7 @@ export const articles: Article[] = [
   vocLoops,
   monthlyUpdate,
   numbersICanDefend,
+  agentTrust,
 ];
 
 export { RETIRED_SLUGS } from './retired';

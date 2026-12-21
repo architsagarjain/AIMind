@@ -476,3 +476,128 @@ export const numbersICanDefend: Article = {
     { q: 'Where do the figures on this site come from?', a: "Figures about Archit's work come from his CV, stored in one set of content files used by the site, resume and AI clone. Industry figures are cited with sources in each article, and derived numbers show their working." },
   ],
 };
+
+export const agentTrust: Article = {
+  slug: 'ai-personal-agents-trust',
+  title: 'Cute face, master keys: why AI personal agents need more than charm',
+  seoTitle: 'Cute Face, Master Keys: Why AI Agents Need More Than Charm',
+  description:
+    'AI personal agents cut my admin work by at least 40%. To do more they want your inbox, calendar and payments. Four questions that should decide that trust.',
+  excerpt: `AI personal agents have cut my admin work by at least 40%. To do more, they want access to your core accounts, and a friendly mascot should not be what decides that.`,
+  category: 'Thought Piece',
+  keywords: [
+    'AI personal agents',
+    'AI agent permissions',
+    'Meta Muse',
+    'OpenAI Dots',
+    'AI agent mascots',
+    'trusting AI agents',
+    'AI agent security',
+  ],
+  published: '2026-12-21',
+  blocks: [
+    {
+      type: 'p',
+      text: `AI personal agents have cut my admin work by at least 40%. I have used both Instinct and Meta’s Muse, and both have worked great for me. Sending mails is one of those jobs that no longer eats into my day in the same way.`,
+    },
+    {
+      type: 'p',
+      text: `That kind of saving is easy to like. Admin rarely feels important, yet it takes up the hours meant for thinking, selling and building. Hand some of it to an agent, and the benefit shows up almost immediately.`,
+    },
+    {
+      type: 'p',
+      text: `Then comes the big ask. To do more, these agents want to get closer to your core accounts. They ask for passwords, payment access and permission to act on your behalf. At that point, the question changes from “Can it do the task?” to “Do I trust it with this?”`,
+    },
+
+    { type: 'h2', text: 'Why agents arrive with a cute face' },
+    {
+      type: 'p',
+      text: `Meta’s Muse comes with Jolly, a fuzzy, customisable mascot with rosy cheeks. OpenAI’s Dots offers optional colourful characters with berets, bow ties and glasses. OpenAI says names and looks help people tell agents apart, and animations show when one is working ([Fortune](https://fortune.com/2026/10/02/meta-openai-ai-agent-mascots-jolly-dots-trust/)).`,
+    },
+    {
+      type: 'p',
+      text: `Those are useful jobs. But a character does something else too. “Autonomous software with access to your accounts” sounds like a risk to be assessed. A little guy with pink cheeks sounds like help.`,
+    },
+    {
+      type: 'p',
+      text: `That shift in feeling matters when a product is new. Most of us have no habit yet for deciding what an agent should be allowed to do. A friendly face gives us something familiar to respond to, and makes the first yes feel smaller than it is.`,
+    },
+    {
+      type: 'p',
+      text: `The mascot alone does not explain adoption. Muse reached about 43 million downloads worldwide between 8 September and 14 December, on Sensor Tower’s estimates ([PPC Land](https://ppc.land/metas-muse-leans-on-paid-ads-for-64-of-downloads-as-growth-slows/)). Meta also put heavy advertising behind it. No figure here separates what the character did from what reach and usefulness did.`,
+    },
+
+    { type: 'h2', text: 'What you are really handing over' },
+    {
+      type: 'p',
+      text: `A chatbot needs a question. An agent needs access. To send your mail, it has to get into your inbox. To book and buy, it has to get near your calendar and your money.`,
+    },
+    {
+      type: 'p',
+      text: `Each permission may look reasonable on its own. Together they add up to something close to a master key. Your email alone can reset the passwords to many other accounts, so it deserves more caution than a single app login.`,
+    },
+    {
+      type: 'p',
+      text: `Researchers writing in [The Conversation](https://theconversation.com/ai-agents-with-friendly-faces-and-adorable-bodies-can-distract-you-from-serious-risks-294339) warn that cuteness can lower our guard. In their view, people become likelier to grant broad permissions and less likely to read the fine print. They may also share more about their routines and relationships, and grow attached enough to find leaving harder.`,
+    },
+    {
+      type: 'p',
+      text: `This does not make a friendly design sinister. A product that feels approachable can help people try something genuinely useful. The problem starts when the warmth of the interface stands in for a clear answer about access.`,
+    },
+
+    { type: 'h2', text: 'What actually earns trust' },
+    {
+      type: 'p',
+      text: `Trust in an agent should rest on things you can check. Four questions are a good place to start.`,
+    },
+    {
+      type: 'ol',
+      items: [
+        `**What can it access?** You should be able to choose each account, and disconnect it just as easily.`,
+        `**What can it do without approval?** Drafting a mail is different from sending it. Filling a cart is different from paying.`,
+        `**Can you see what it did?** A clear activity log lets you catch a mistake before it grows.`,
+        `**Can you stop it?** Switching it off should be obvious, and it should take effect at once.`,
+      ],
+    },
+    {
+      type: 'p',
+      text: `The companies have started to speak to some of this. Meta says Muse users choose which apps it connects to and can disconnect them, and that it shows the total for approval before paying. OpenAI says an Activity View lets people follow a Dot’s progress, and it advises reviewing consequential work ([Fortune](https://fortune.com/2026/10/02/meta-openai-ai-agent-mascots-jolly-dots-trust/)).`,
+    },
+    {
+      type: 'p',
+      text: `These are the companies’ own descriptions, so test them in use. Fortune also noted a reported flaw that could have let attackers take over a Muse account, which Meta said it had fixed.`,
+    },
+    {
+      type: 'p',
+      text: `A sensible approach is to widen access in steps. Start with low-risk admin, such as drafts and reminders. Check the results for a few weeks. Add sending, and later payments, only when the earlier work has held up. Keep approval switched on for anything that costs money or cannot be undone.`,
+    },
+
+    { type: 'h2', text: 'Charm opens the door' },
+    {
+      type: 'p',
+      text: `The time saved is real, and I would not want to give it back. So is the risk of handing over the keys.`,
+    },
+    {
+      type: 'p',
+      text: `Cute design can get an agent through the door. Trust should decide which rooms it gets into. That trust has to be earned through clear permissions, visible actions and one correct task after another.`,
+    },
+    {
+      type: 'p',
+      text: `For AI personal agents, this is the product. The face is only where it starts.`,
+    },
+    {
+      type: 'p',
+      text: `Which account would you still keep to yourself?`,
+    },
+  ],
+  faq: [
+    {
+      q: 'Why do AI personal agents come with mascots?',
+      a: 'Companies say names and looks help people tell agents apart, and animations show when one is working. A friendly character also makes granting access feel smaller than it is, which is why it should not be what decides trust.',
+    },
+    {
+      q: 'How should you decide what an AI agent can access?',
+      a: 'Check what it can access, what it can do without approval, whether you can see what it did, and whether you can stop it at once. Widen access in steps: drafts and reminders first, then sending, and payments last, with approval kept on for anything that costs money or cannot be undone.',
+    },
+  ],
+};
