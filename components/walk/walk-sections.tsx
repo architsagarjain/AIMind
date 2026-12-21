@@ -205,30 +205,35 @@ export function WalkSections() {
 
       <Panel stop={hire} index={5}>
         <Title id="hire" a="Two doors." b="Hire me, or bring me in." />
-        <div className="mt-4 grid grid-cols-2 gap-4 sm:mt-6 sm:gap-6">
-          <div>
-            <h3 className="text-[14px] font-semibold text-[var(--walk-ink)] sm:text-[15.5px]">{walkCopy.hire.fullTime}</h3>
-            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-snug text-[var(--walk-muted)] sm:mt-2 sm:space-y-1.5 sm:text-[14px]">
-              {roles.map((r) => (
-                <li key={r.title}>{r.label}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-[14px] font-semibold text-[var(--walk-ink)] sm:text-[15.5px]">{walkCopy.hire.consulting}</h3>
-            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-snug text-[var(--walk-muted)] sm:mt-2 sm:space-y-1.5 sm:text-[14px]">
-              {offers.map((o) => (
-                <li key={o.id}>{o.label}</li>
-              ))}
-            </ul>
-          </div>
+        {/* The two doors in the hallway, as two links: each opens its part of /work-with-me. */}
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-3">
+          {[
+            { href: '/work-with-me#roles', head: walkCopy.hire.fullTime, cta: 'Hire me', items: roles.map((r) => r.label), dark: true },
+            { href: '/work-with-me#consulting', head: walkCopy.hire.consulting, cta: 'Bring me in', items: offers.map((o) => o.label), dark: false },
+          ].map((d) => (
+            <Link
+              key={d.href}
+              href={d.href}
+              className={cn(
+                'walk-door group pointer-events-auto flex flex-col rounded-2xl p-3.5 transition-transform hover:-translate-y-0.5 sm:p-4',
+                d.dark ? 'bg-[var(--walk-ink)] text-white' : 'walk-glass text-[var(--walk-ink)]',
+              )}
+            >
+              <h3 className="text-[14px] font-semibold sm:text-[15.5px]">{d.head}</h3>
+              <ul className={cn('mt-1.5 flex-1 space-y-1 text-[12px] leading-snug sm:mt-2 sm:text-[13.5px]', d.dark ? 'text-white/70' : 'text-[var(--walk-muted)]')}>
+                {d.items.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              <span className="mt-3 inline-flex items-center gap-1 text-[12.5px] font-semibold sm:text-[13.5px]">
+                {d.cta} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
         </div>
-        <div className="mt-4 flex flex-wrap gap-2 sm:mt-6">
-          <Link href="/work-with-me" className={pillDark}>
-            Work with me <ArrowRight className="h-4 w-4" />
-          </Link>
+        <div className="mt-3 flex flex-wrap gap-2 sm:mt-4">
           <a href={`mailto:${profile.links.email}`} className={pill}>
-            Email
+            Email me
           </a>
         </div>
       </Panel>

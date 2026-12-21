@@ -1,0 +1,65 @@
+/* Work with me: the room behind the walk's two doors. Shares the paper theme
+   and pills from app/articles/articles.css; these are its own pieces. */
+
+.wwm-title {
+  font-family: var(--font-inter-tight), Inter, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+/* A door: a warm light line glows along its foot, brighter on hover. */
+.wwm-door {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+.wwm-door:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px -30px rgba(18, 22, 28, 0.45);
+}
+.wwm-door-light {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #f9c08e 20%, #f09a66 50%, #f9c08e 80%, transparent);
+  opacity: 0.55;
+  transition:
+    opacity 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.wwm-door:hover .wwm-door-light,
+.wwm-door:focus-visible .wwm-door-light {
+  opacity: 1;
+  box-shadow: 0 -6px 24px 2px rgba(240, 154, 102, 0.55);
+}
+
+/* Arriving through a door (/work-with-me#roles or #consulting): the room
+   you walked into glows briefly so it is clear where you landed. */
+.wwm-room:target {
+  animation: wwm-arrive 2.2s ease-out 0.2s both;
+  border-radius: 2rem;
+}
+@keyframes wwm-arrive {
+  0% {
+    box-shadow: 0 0 0 0 rgba(240, 154, 102, 0);
+    background: transparent;
+  }
+  25% {
+    box-shadow: 0 0 0 14px rgba(240, 154, 102, 0.14);
+    background: rgba(249, 192, 142, 0.12);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(240, 154, 102, 0);
+    background: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wwm-door,
+  .wwm-door-light {
+    transition: none;
+  }
+  .wwm-room:target {
+    animation: none;
+  }
+}

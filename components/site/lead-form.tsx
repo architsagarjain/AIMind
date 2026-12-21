@@ -42,10 +42,20 @@ export function LeadForm({ email }: { email: string }) {
   useEffect(() => {
     const preset = new URLSearchParams(window.location.search).get('intent');
     if (preset === 'hiring' || preset === 'consulting' || preset === 'other') setIntent(preset);
+    // Arriving through one of the walk's two doors (#roles or #consulting) picks that intent too.
+    const fromDoor = () => {
+      if (window.location.hash === '#roles') setIntent('hiring');
+      else if (window.location.hash === '#consulting') setIntent('consulting');
+    };
+    if (!preset) fromDoor();
     // Buttons elsewhere on the page pick the intent before scrolling here.
     const onPick = (e: Event) => setIntent((e as CustomEvent<Intent>).detail);
     window.addEventListener(INTENT_EVENT, onPick);
-    return () => window.removeEventListener(INTENT_EVENT, onPick);
+    window.addEventListener('hashchange', fromDoor);
+    return () => {
+      window.removeEventListener(INTENT_EVENT, onPick);
+      window.removeEventListener('hashchange', fromDoor);
+    };
   }, []);
 
   if (state === 'sent') {

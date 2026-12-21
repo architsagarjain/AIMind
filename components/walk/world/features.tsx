@@ -332,7 +332,7 @@ function DoorWall({ m }: { m: Materials }) {
 }
 
 /** A door: drawn in code for the greybox; over the Blender wall (`ghost`), only its click area, hover light and sign. */
-function Door({ m, x, title, sub, href, ghost = false }: { m: Materials; x: number; title: string; sub: string; href: string; ghost?: boolean }) {
+function Door({ m, x, title, sub, href, prompt, ghost = false }: { m: Materials; x: number; title: string; sub: string; href: string; prompt: string; ghost?: boolean }) {
   const [hover, setHover] = useState(false);
   useCursor(hover);
   return (
@@ -352,6 +352,20 @@ function Door({ m, x, title, sub, href, ghost = false }: { m: Materials; x: numb
         <boxGeometry args={[1.6, 3.0, 0.06]} />
         {ghost ? <meshBasicMaterial colorWrite={false} depthWrite={false} /> : <meshStandardMaterial color={hover ? '#2A3442' : '#222A35'} roughness={0.6} />}
       </mesh>
+      {/* On hover, the same blue prompt the article boards use. */}
+      <group visible={hover} position={[0, 1.55, 0.13]}>
+        <Card
+          position={[0, 0, 0]}
+          spec={{
+            w: 1.3,
+            h: 0.26,
+            bg: ACCENT,
+            pad: 0.06,
+            middle: true,
+            lines: [{ text: prompt, size: 0.085, weight: 600, family: 'body', color: '#ffffff', align: 'center', fit: true }],
+          }}
+        />
+      </group>
       {/* Light under the door, brighter on hover. */}
       {(!ghost || hover) && (
         <mesh position={[0, 0.03, 0.12]} userData={{ noShadow: true }}>
@@ -380,8 +394,8 @@ function Doors({ m, model = false }: { m: Materials; model?: boolean }) {
   return (
     <>
       {model ? <DoorWallModel m={m} /> : <DoorWall m={m} />}
-      <Door m={m} ghost={model} x={1.2} title="Hiring?" sub="Founder's Office · Chief of Staff · Strategy" href="/work-with-me#roles" />
-      <Door m={m} ghost={model} x={3.6} title="Consulting?" sub="GTM · Pricing · Unit economics" href="/work-with-me#consulting" />
+      <Door m={m} ghost={model} x={1.2} title="Hiring?" sub="Founder's Office · Chief of Staff · Strategy" href="/work-with-me#roles" prompt="Hire me →" />
+      <Door m={m} ghost={model} x={3.6} title="Consulting?" sub="GTM · Pricing · Unit economics" href="/work-with-me#consulting" prompt="Bring me in →" />
     </>
   );
 }

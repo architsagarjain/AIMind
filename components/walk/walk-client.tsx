@@ -31,6 +31,14 @@ const Desktop = dynamic(() => import('@/components/desktop/desktop').then((m) =>
 
 type Phase = 'walk' | 'booting' | 'desktop';
 
+/**
+ * Set when the browser's Back/Forward lands here inside the app (a client-side
+ * navigation, so the page's own navigation type stays "navigate"). Kept at
+ * module level because the walk component itself is unmounted while away.
+ */
+let poppedAt = 0;
+if (typeof window !== 'undefined') window.addEventListener('popstate', () => (poppedAt = Date.now()));
+
 export function WalkClient() {
   useWalkScroll();
   const can3D = useCanRender3D();
@@ -158,11 +166,43 @@ export function WalkClient() {
     };
   }, [phase]);
 
-  // Every visit starts at the plaza, so the guide greets on a reload too.
+  // Every visit and reload starts at the plaza, so the guide greets each time.
+  // Coming Back from a page the walk led to (a door, an article), the visitor
+  // returns to the spot they left, without the opening again.
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    if (!location.hash) window.scrollTo(0, 0);
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    let back: number | null = null;
+    try {
+      const saved = sessionStorage.getItem('walk-left-at');
+      if (saved && (nav?.type === 'back_forward' || Date.now() - poppedAt < 1500)) back = Number(saved);
+    } catch {}
+    if (back !== null && back > 0) {
+      setSkipIntro(true);
+      setIntroDone(true);
+      const y = back;
+      requestAnimationFrame(() => {
+        getLenis()?.scrollTo(y, { immediate: true, force: true });
+        window.scrollTo(0, y);
+      });
+    } else if (!location.hash) window.scrollTo(0, 0);
+    // Track the spot as the visitor walks: by the time an in-app link unmounts
+    // the walk, the router may already have scrolled the window.
+    let lastY = back ?? 0;
+    const track = () => (lastY = window.scrollY);
+    const remember = () => {
+      try {
+        sessionStorage.setItem('walk-left-at', String(Math.round(lastY)));
+      } catch {}
+    };
+    window.addEventListener('scroll', track, { passive: true });
+    window.addEventListener('pagehide', remember);
     if ((history.state as { archit?: string } | null)?.archit === 'os') history.replaceState(null, '');
+    return () => {
+      window.removeEventListener('scroll', track);
+      window.removeEventListener('pagehide', remember);
+      remember(); // leaving by an in-app link: keep the spot for Back
+    };
   }, []);
 
   // Leaving ARCHIT.OS puts you back in the office, standing at the desk.
