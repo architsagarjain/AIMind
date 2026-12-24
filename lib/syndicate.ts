@@ -1,4 +1,4 @@
-import { headingId, plain } from '@/content/articles';
+import { articleFaq, getAnswer, headingId, plain } from '@/content/articles';
 import { profile } from '@/content/profile';
 import { positioning } from '@/content/positioning';
 import { absolute } from '@/lib/seo';
@@ -53,6 +53,8 @@ const tags = (a: Article) =>
 /** Markdown with front matter Dev.to and Hashnode read, including canonical_url. */
 export function articleMarkdown(a: Article): string {
   const url = articleUrl(a);
+  const answer = getAnswer(a.slug);
+  const faq = articleFaq(a);
   return [
     '---',
     `title: ${JSON.stringify(plain(a.title))}`,
@@ -63,9 +65,10 @@ export function articleMarkdown(a: Article): string {
     '',
     `*Originally published at [architsagarjain.com](${url}).*`,
     '',
+    ...(answer ? [`**${answer.question}** ${answer.answer}`, '', ...answer.points.map((p) => `- ${p}`), ''] : []),
     ...a.blocks.map((b) => block(b, url)).flatMap((t) => [t, '']),
-    ...(a.faq?.length
-      ? ['## Frequently asked questions', '', ...a.faq.flatMap((f) => [`**${plain(f.q)}**`, '', absoluteLinks(f.a), ''])]
+    ...(faq.length
+      ? ['## Frequently asked questions', '', ...faq.flatMap((f) => [`**${plain(f.q)}**`, '', absoluteLinks(f.a), ''])]
       : []),
     '---',
     '',

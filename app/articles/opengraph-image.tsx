@@ -9,6 +9,6 @@ export default function Image() {
   return ogCard({
     kicker: 'Writing',
     title: 'How Indian businesses actually work, from someone running them',
-    footer: `By ${profile.name}`,
+    footer: 'architsagarjain.com/articles',
   });
 }

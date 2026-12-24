@@ -22,7 +22,7 @@ export const weeklyOperatingReview: Article = {
     'startup KPIs',
   ],
   published: '2026-09-25',
-  updated: '2026-10-18',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -39,7 +39,7 @@ export const weeklyOperatingReview: Article = {
       text: `A dashboard shows information to whoever opens it. A weekly review guarantees that somebody looks, on a fixed day, and that a red number leaves the room with an owner and a date. Without the review, a problem surfaces when it can no longer be ignored. With it, the longest any number can drift unnoticed is a week.`,
     },
 
-    { type: 'h2', text: 'Pick the number the business runs on' },
+    { type: 'h2', text: 'Pick the one number the business runs on' },
     {
       type: 'p',
       text: `Every review needs one number at the top that the others explain, and choosing it is a strategic decision. At ZenCabs the obvious candidate was ride count. We chose utilisation, because on an owned electric fleet every idle car is capital sitting still, and revenue per car is what compounds. Ride count can grow while utilisation falls, if cars are added faster than demand.`,
@@ -49,7 +49,7 @@ export const weeklyOperatingReview: Article = {
       text: `The test I use: if this number rises and nothing else changes, is the business clearly better off? If the answer needs a caveat, the number belongs lower in the tree.`,
     },
 
-    { type: 'h2', text: 'Build the tree underneath it' },
+    { type: 'h2', text: 'Build a KPI tree underneath it' },
     {
       type: 'p',
       text: `Break the top number into what drives it, break those down once more, and stop when every number has one obvious owner.`,
@@ -69,7 +69,7 @@ export const weeklyOperatingReview: Article = {
       text: `Guardrails are the row most teams leave out. A team judged on completed rides can push that number up in ways that hurt the business, by overworking drivers or cutting corners with riders, and the guardrails are how you notice before the damage shows up in revenue.`,
     },
 
-    { type: 'h2', text: 'Give every number a threshold' },
+    { type: 'h2', text: 'Give every KPI a threshold and an owner' },
     {
       type: 'p',
       text: `A measure with no number next to it is decoration. For each metric, write down the level that counts as on track and the level that forces a conversation, so the meeting can skip everything that is fine.`,
@@ -112,7 +112,7 @@ export const weeklyOperatingReview: Article = {
       text: `Actions without owners kill reviews slowly. "We should look into this" has no name and no date attached, so nothing happens and the same item returns next week. Skipping the review in good weeks does similar damage, because good weeks are when slow problems grow. And a review that turns into people presenting what they did has become a status meeting, which is a different and much less useful thing.`,
     },
 
-    { type: 'h2', text: 'Who should run it' },
+    { type: 'h2', text: 'Who should run the weekly review?' },
     {
       type: 'p',
       text: `In an early startup, the natural chair is the person who sits closest to the founder without owning a single number of their own: a Founder's Office or Chief of Staff hire, or a strategy role like mine at ZenCabs. That person touches every function and has the founder's time, and having no number to defend makes them the most neutral person in the room.`,
@@ -155,6 +155,7 @@ export const marginLeaks: Article = {
     'risk consulting',
   ],
   published: '2026-09-25',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -178,7 +179,7 @@ export const marginLeaks: Article = {
       text: `At PwC I designed delegation of authority matrices and approval workflows for CXOs, and decision turnaround fell by 30%+. A delegation of authority matrix is a table that sets, for each type of decision and each amount, who can approve it and who has to be informed. It is dull to build and among the cheapest changes a company can make, because it costs nothing except agreement.`,
     },
 
-    { type: 'h2', text: 'Procurement' },
+    { type: 'h2', text: 'Where does procurement leak money?' },
     {
       type: 'p',
       text: `Procurement leaks are well known and still everywhere. The usual places to look are purchases made outside negotiated contracts, the same item bought from several vendors at different prices, contracts that renew without anyone checking the price against the market, and payment terms that give away working capital for no discount. None of these shows up as one large number, which is why they last.`,
@@ -204,7 +205,7 @@ export const marginLeaks: Article = {
       ],
     },
 
-    { type: 'h2', text: 'Size every finding' },
+    { type: 'h2', text: 'Put a rupee figure on every finding' },
     {
       type: 'p',
       text: `A finding without a number attached does not get prioritised, and it does not get funded. Every observation in a diagnostic should carry an estimate of what it costs each year, even a rough one, with the working shown so the client's finance team can check it.`,
@@ -214,7 +215,7 @@ export const marginLeaks: Article = {
       text: `Sizing also sets the order of work. Through opportunity assessments I prioritised 8+ initiatives, which won ₹80L in additional business. With a number on every option, the options could be compared directly.`,
     },
 
-    { type: 'h2', text: 'Getting a recommendation approved' },
+    { type: 'h2', text: 'How to get a cost recommendation approved' },
     {
       type: 'p',
       text: `Savings only happen once someone senior agrees to the change. I ran structured leadership reporting and business reviews on my engagements, and secured CXO buy-in on 20+ recommendations. A recommendation that arrives with its number, an owner and a first step is easier to approve, because the conversation can move straight to when to start.`,
@@ -241,6 +242,10 @@ export const marginLeaks: Article = {
       q: 'How do you prioritise cost reduction opportunities?',
       a: 'Put an annual rupee estimate on every finding, with the working shown, then rank by size and ease. A recommendation with a number, an owner and a first step is far easier for leadership to approve.',
     },
+    {
+      q: 'What is the first number to check for procurement savings?',
+      a: 'The share of spend outside negotiated contracts. Then look at the same item bought at different prices, and at contracts that renewed without anyone checking the market price.',
+    },
   ],
 };
 
@@ -261,6 +266,7 @@ export const citySizing: Article = {
     'founder office case study',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -271,7 +277,7 @@ export const citySizing: Article = {
       text: `The question: how many app-booked cab trips could Jammu support in a month? I build it from three pools of demand, give each a low, base and high case, and then compare the result with what ZenCabs actually did.`,
     },
 
-    { type: 'h2', text: 'The public inputs' },
+    { type: 'h2', text: 'The public data to start from' },
     {
       type: 'table',
       head: ['Input', 'Figure', 'Source'],
@@ -287,28 +293,28 @@ export const citySizing: Article = {
       text: `The Census is fifteen years old, so the first assumption is growth. At about 1.4% a year the 2011 urban agglomeration becomes roughly 8 lakh people in 2026. I use 8 lakh throughout. It matters less than the behavioural assumptions that follow.`,
     },
 
-    { type: 'h2', text: 'Pool one: residents' },
+    { type: 'h2', text: 'Demand pool one: residents' },
     {
       type: 'p',
       text: `Most residents will never book a cab through an app in a given month. They own a two-wheeler or a car, take an auto, or do not travel far. So the model starts from an addressable share: people with a smartphone, a reason to travel across the city and the income to pay a cab fare. My base case is 10% of 8 lakh, or 80,000 people, taking two app-booked trips a month each.`,
     },
     { type: 'p', text: `Base case: 80,000 people × 2 trips = 1,60,000 trips a month.` },
 
-    { type: 'h2', text: 'Pool two: the airport' },
+    { type: 'h2', text: 'Demand pool two: airport passengers' },
     {
       type: 'p',
       text: `The airport handled 1.61 million passengers in 2024-25, which counts arrivals and departures separately, so each passenger movement is one ground trip to or from the airport. That is about 1,34,000 a month. Many are collected by family or drive themselves; my base case is that 30% take a cab.`,
     },
     { type: 'p', text: `Base case: 1,34,000 × 30% = about 40,000 trips a month.` },
 
-    { type: 'h2', text: 'Pool three: pilgrims' },
+    { type: 'h2', text: 'Demand pool three: pilgrims' },
     {
       type: 'p',
       text: `94.8 lakh pilgrims visited the Vaishno Devi shrine in 2024, about 7.9 lakh a month, and Katra, the base town, is a road journey from Jammu. Many pilgrims take the train straight to Katra, travel by bus, or come in their own vehicles, so my base case is that 10% take a cab between Jammu and Katra. Pilgrims usually travel in groups, so I divide by an average of three people per cab.`,
     },
     { type: 'p', text: `Base case: 7.9 lakh × 10% ÷ 3 = about 26,000 trips a month.` },
 
-    { type: 'h2', text: 'The total, and how wrong it could be' },
+    { type: 'h2', text: 'How big is Jammu’s cab market, and how wrong could that be?' },
     {
       type: 'table',
       head: ['Pool', 'Low', 'Base', 'High'],
@@ -325,7 +331,7 @@ export const citySizing: Article = {
       text: `The range is wide, more than five times from low to high, and almost all of the width comes from one line: how many residents book cabs and how often. The airport and pilgrim pools together are between 40,000 and 93,000 trips a month in every case. That tells me where to spend research effort. A week of surveying residents would narrow the estimate more than a year of refining the airport numbers.`,
     },
 
-    { type: 'h2', text: 'Checking it against reality' },
+    { type: 'h2', text: 'Checking the market size against real rides' },
     {
       type: 'p',
       text: `Six months in, ZenCabs ran 10,000+ rides a month at a ₹331 average order value. That is about 4.4% of the base case, 12.5% of the low case and about 2.2% of the high case. Even on the pessimistic view, the service had reached a small share of the market, which is what justified adding cars.`,
@@ -345,7 +351,7 @@ export const citySizing: Article = {
       text: `The pace of adding cars should be set by utilisation. Each new batch is justified when the existing fleet is running near its target and cancellations from no car being available start to rise. If utilisation falls after a batch arrives, the next batch waits. That rule is a stop rule in the sense of my [Push and Absorb framework](/articles/push-and-absorb-framework): the condition for stopping is decided before the money is spent.`,
     },
 
-    { type: 'h2', text: 'What would change the answer' },
+    { type: 'h2', text: 'What would change the estimate' },
     {
       type: 'ul',
       items: [
@@ -392,8 +398,8 @@ export const pricingPlaybook: Article = {
   title: 'Pricing is the fastest lever in a services business, and the one founders avoid',
   seoTitle: 'Pricing Strategy for Services Businesses: A Playbook',
   description:
-    "How pricing restructures moved conversion from 1.4% to 4% at a matrimony platform and lifted a magazine's monthly sales 3.5x, and how to change prices safely.",
-  excerpt: `Two pricing restructures, one matrimony platform and one magazine, moved more revenue than any campaign I have run. How to change prices without losing the customers you have.`,
+    'How a pricing and sales restructure took conversion from 1.4% to 4% at a matrimony platform, and how a services business can change prices without guessing.',
+  excerpt: `Restructuring pricing and sales at a matrimony platform took conversion from 1.4% to 4%. How to change prices without losing the customers you have.`,
   category: 'Operating Playbook',
   keywords: [
     'pricing strategy services business',
@@ -404,14 +410,15 @@ export const pricingPlaybook: Article = {
     'price testing',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
-      text: `Two of the largest revenue moves I have been part of started with pricing. At Shaadi Mangalam, a matrimony platform, restructuring pricing and the sales process took conversion from 1.4% to 4% while monthly leads tripled from 1,000 to 3,000, and monthly revenue grew from ₹2L to ₹8L. Through Cairros, a redesign, SEO and distribution overhaul took a magazine client from ₹2L to ₹7L of sales a month over six months.`,
+      text: `One of the largest revenue moves I have been part of started with pricing. At Shaadi Mangalam, a matrimony platform, restructuring pricing and the sales process took conversion from 1.4% to 4% while monthly leads tripled from 1,000 to 3,000, and monthly revenue grew from ₹2L to ₹8L.`,
     },
     {
       type: 'p',
-      text: `Founders are more reluctant to touch pricing than almost anything else, usually because they fear losing customers they already have. These are the patterns that made those changes work, and how to change a price without taking that risk blind.`,
+      text: `Founders are more reluctant to touch pricing than almost anything else, usually because they fear losing customers they already have. These are the patterns that made that change work, and how to change a price without taking that risk blind.`,
     },
 
     { type: 'h2', text: 'Why pricing moves faster than anything else' },
@@ -421,7 +428,7 @@ export const pricingPlaybook: Article = {
     },
     {
       type: 'p',
-      text: `The magazine numbers show how fast that compounds. ₹2L to ₹7L is 3.5 times, and at the 23% monthly growth it ran at, six months of compounding comes to about 3.46 times. No single launch produced it; it came month by month from the new structure.`,
+      text: `Marketing can still compound, and it takes longer. A magazine client at Cairros, my agency, went from ₹2L to ₹7L of sales a month through a redesign, SEO and distribution, growing about 23% a month for six months. That gain had to be earned one month at a time. A price change applies to the next sale.`,
     },
 
     { type: 'h2', text: 'Pattern one: start the conversation from value' },
@@ -495,11 +502,12 @@ export const vocLoops: Article = {
   title: 'Voice-of-customer loops: how 27% of our users became monthly riders',
   seoTitle: 'Voice of Customer Loops That Improve Retention',
   description:
-    'How to run a voice-of-customer loop that changes decisions: collecting feedback, tagging it, owning each cause and closing the loop, from retention work at ZenCabs.',
+    'How to run a voice-of-customer loop that changes decisions: collect feedback, tag it by cause, give each cause an owner and tell customers what changed.',
   excerpt: `At ZenCabs, voice-of-customer loops and retention plays turned 27% of the user base into 8,100 monthly active riders. A loop only works if the feedback reaches a decision. How to build one that does.`,
   category: 'Operating Playbook',
   keywords: ['voice of customer', 'customer feedback loop', 'customer retention strategy', 'churn reduction', 'retention playbook', 'customer research'],
   published: '2026-09-27',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -530,7 +538,7 @@ export const vocLoops: Article = {
       type: 'p',
       text: `Tell the people who complained what changed. A customer who sees their complaint turn into a fix has a reason to stay that a customer who heard nothing back does not, and that is a retention play in itself. It also keeps feedback coming, because people keep telling you things when they see it matters.`,
     },
-    { type: 'h2', text: 'What makes a loop fail' },
+    { type: 'h2', text: 'Why do voice-of-customer loops fail?' },
     {
       type: 'ul',
       items: [
@@ -548,6 +556,10 @@ export const vocLoops: Article = {
   faq: [
     { q: 'What is a voice-of-customer loop?', a: 'A process that collects feedback at the moments that matter, tags each item by cause, counts causes weekly, assigns each top cause an owner and a fix, and tells customers what changed.' },
     { q: 'How do voice-of-customer loops improve retention?', a: 'They find the few causes behind most complaints and get them fixed. At ZenCabs, voice-of-customer loops and retention plays turned 27% of the user base into 8,100 monthly active riders.' },
+    {
+      q: 'When should you ask customers for feedback?',
+      a: 'At the moments something went wrong or nearly did: a cancellation, a complaint, a low rating, or a customer who stopped using the service. One short question at that moment beats a survey sent at a random time.',
+    },
   ],
 };
 
@@ -556,17 +568,18 @@ export const monthlyUpdate: Article = {
   title: 'The one-page monthly update for a founder, board or investors',
   seoTitle: 'How to Write a Monthly Investor or Board Update',
   description:
-    'A template for a one-page monthly update to a founder, board or investors: numbers against plan, what went wrong, decisions needed and asks, with the reasoning behind each part.',
+    'A template for a one-page monthly update to investors, a board or a founder: numbers against plan, what went wrong, decisions needed and asks.',
   excerpt: `The most useful document a Chief of Staff or strategy lead writes is short. A one-page monthly update, in the same shape every month, with the bad news near the top.`,
   category: 'Operating Playbook',
   keywords: ['monthly investor update template', 'board update', 'startup reporting', 'chief of staff', 'founder office', 'leadership reporting'],
   published: '2026-09-27',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `At PwC India I ran structured leadership reporting and business reviews and secured CXO buy-in on 20+ recommendations. At ZenCabs the equivalent was a weekly KPI review with the founder. Both taught me that a short document with a fixed shape does more work than a long one. This is the monthly version, for a founder, a board or investors.`,
     },
-    { type: 'h2', text: 'The template' },
+    { type: 'h2', text: 'The one-page monthly update template' },
     {
       type: 'ol',
       items: [
@@ -594,7 +607,7 @@ export const monthlyUpdate: Article = {
       type: 'p',
       text: `An update that only reports is read and filed. One that asks for a decision, with a recommendation and a deadline, gets a response. A recommendation that arrives with a number, an owner and a first step is easier to approve, because the conversation can be about when to start.`,
     },
-    { type: 'h2', text: 'What to leave out' },
+    { type: 'h2', text: 'What should you leave out of a monthly update?' },
     {
       type: 'ul',
       items: [
@@ -612,5 +625,13 @@ export const monthlyUpdate: Article = {
   faq: [
     { q: 'What should a monthly investor update include?', a: 'A one-line headline, the main numbers against plan, what went wrong and what is being done, what went well, decisions needed with a recommendation, specific asks, and the plan for next month.' },
     { q: 'How long should a board update be?', a: 'One page, in the same shape every month, with the detail linked elsewhere. Consistency lets the reader compare months and see what changed.' },
+    {
+      q: 'Where should bad news go in a board update?',
+      a: 'Near the top, before the good news, with the cause and the plan. A reader who finds a problem buried on page three stops trusting the rest.',
+    },
+    {
+      q: 'How do you get investors to respond to an update?',
+      a: 'Ask for something specific. A decision with a recommendation and a deadline gets a response, and so does a clear request for an introduction, a hire or a customer.',
+    },
   ],
 };

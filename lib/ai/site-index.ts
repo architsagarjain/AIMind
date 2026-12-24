@@ -1,4 +1,4 @@
-import { articles, headingId, plain } from '@/content/articles';
+import { articleFaq, articles, getAnswer, headingId, plain } from '@/content/articles';
 import { projects } from '@/content/projects';
 import { timeline } from '@/content/timeline';
 import { experience } from '@/content/resume';
@@ -55,6 +55,14 @@ function clip(text: string): string {
 function articlePassages(article: Article): Passage[] {
   const base = `/articles/${article.slug}`;
   const out: Passage[] = [];
+  const answer = getAnswer(article.slug);
+  if (answer) {
+    out.push({
+      source: `Article "${article.title}", short answer`,
+      path: base,
+      text: clip([answer.question, answer.answer, ...answer.points.map((p) => `- ${p}`)].join('\n')),
+    });
+  }
   let heading: string | null = null;
   let body: string[] = [`${article.excerpt}`];
 
@@ -80,7 +88,7 @@ function articlePassages(article: Article): Passage[] {
   }
   flush();
 
-  for (const f of article.faq ?? []) {
+  for (const f of articleFaq(article)) {
     out.push({ source: `Article "${article.title}", FAQ`, path: base, text: `${plain(f.q)}\n${plain(f.a)}` });
   }
   return out;

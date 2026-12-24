@@ -1,4 +1,5 @@
-import type { Article, ArticleBlock } from '@/types';
+import type { Article, ArticleAnswer, ArticleBlock, ArticleFaq } from '@/types';
+import { answers } from './answers';
 import { pushAndAbsorb } from './push-and-absorb';
 import {
   aiInInternalAudit,
@@ -86,6 +87,15 @@ export { CATEGORIES } from './categories';
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
 
+/** The short answer shown at the top of the article. */
+export const getAnswer = (slug: string): ArticleAnswer | undefined => answers[slug];
+
+/** The FAQ without the question the short answer has already covered. */
+export function articleFaq(article: Article): ArticleFaq[] {
+  const covered = getAnswer(article.slug)?.question;
+  return (article.faq ?? []).filter((f) => f.q !== covered);
+}
+
 /** Strips the two inline marks, for meta text, word counts and the AI clone. */
 export const plain = (text: string) =>
   text.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
@@ -105,7 +115,12 @@ function blockText(block: ArticleBlock): string {
 }
 
 export function wordCount(article: Article): number {
-  const text = [...article.blocks.map(blockText), ...(article.faq ?? []).flatMap((f) => [f.q, f.a])]
+  const answer = getAnswer(article.slug);
+  const text = [
+    ...(answer ? [answer.question, answer.answer, ...answer.points] : []),
+    ...article.blocks.map(blockText),
+    ...articleFaq(article).flatMap((f) => [f.q, f.a]),
+  ]
     .map(plain)
     .join(' ');
   return text.split(/\s+/).filter(Boolean).length;

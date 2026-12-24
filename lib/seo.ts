@@ -1,6 +1,6 @@
 import { profile } from '@/content/profile';
 import { pressByPriority } from '@/content/press';
-import { plain } from '@/content/articles';
+import { articleFaq, getAnswer, plain } from '@/content/articles';
 import { articleImage, articleImageSrc } from '@/content/articles/images';
 import { SITE_URL } from '@/lib/site';
 import { positioning } from '@/content/positioning';
@@ -104,8 +104,20 @@ function articleImages(slug: string, url: string) {
   ];
 }
 
+/** The outside sources an article links to, as schema.org citations. */
+function citations(article: Article) {
+  const text = JSON.stringify([article.blocks, article.faq ?? []]);
+  const found = new Map<string, string>();
+  for (const [, label, url] of text.matchAll(/\[([^[\]]+)\]\((https?:\/\/[^)\s]+)\)/g)) {
+    if (!url!.startsWith(SITE_URL) && !found.has(url!)) found.set(url!, label!);
+  }
+  return [...found].map(([url, name]) => ({ '@type': 'CreativeWork', name, url }));
+}
+
 export function articleSchema(article: Article, wordCount: number) {
   const url = articleUrl(article.slug);
+  const answer = getAnswer(article.slug);
+  const sources = citations(article);
   return {
     '@type': 'BlogPosting',
     '@id': `${url}#article`,
@@ -116,9 +128,17 @@ export function articleSchema(article: Article, wordCount: number) {
     image: articleImages(article.slug, url),
     datePublished: article.published,
     dateModified: article.updated ?? article.published,
-    author: { '@id': PERSON_ID },
+    author: { '@type': 'Person', '@id': PERSON_ID, name: profile.name, url: absolute('/about') },
     publisher: { '@id': PERSON_ID },
     isPartOf: { '@id': WEBSITE_ID },
+    ...(answer
+      ? {
+          abstract: answer.answer,
+          // The passage a voice assistant should read out.
+          speakable: { '@type': 'SpeakableSpecification', cssSelector: ['#short-answer'] },
+        }
+      : {}),
+    ...(sources.length ? { citation: sources } : {}),
     articleSection: article.category,
     keywords: article.keywords.join(', '),
     wordCount,
@@ -139,10 +159,13 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
 }
 
 export function faqSchema(article: Article) {
-  if (!article.faq?.length) return null;
+  const answer = getAnswer(article.slug);
+  // Everything here is also visible on the page, which search engines require.
+  const items = [...(answer ? [{ q: answer.question, a: answer.answer }] : []), ...articleFaq(article)];
+  if (!items.length) return null;
   return {
     '@type': 'FAQPage',
-    mainEntity: article.faq.map((f) => ({
+    mainEntity: items.map((f) => ({
       '@type': 'Question',
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },

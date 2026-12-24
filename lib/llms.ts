@@ -1,4 +1,4 @@
-import { articlesByDate, plain } from '@/content/articles';
+import { articlesByDate, getAnswer, plain } from '@/content/articles';
 import { profile } from '@/content/profile';
 import { projects } from '@/content/projects';
 import { experience } from '@/content/resume';
@@ -54,7 +54,9 @@ export function llmsArticleList(): string[] {
     '## Articles',
     '',
     ...articlesByDate().map(
-      (a) => `- [${plain(a.title)}](${absolute(`/articles/${a.slug}`)}): ${plain(a.excerpt)} ([Markdown](${absolute(`/articles/${a.slug}/markdown`)}))`,
+      // The short answer over the excerpt: it is the part worth quoting.
+      (a) =>
+        `- [${plain(a.title)}](${absolute(`/articles/${a.slug}`)}): ${getAnswer(a.slug)?.answer ?? plain(a.excerpt)} ([Markdown](${absolute(`/articles/${a.slug}/markdown`)}))`,
     ),
   ];
 }

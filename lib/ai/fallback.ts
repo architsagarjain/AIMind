@@ -1,5 +1,5 @@
 import { profile } from '@/content/profile';
-import { getArticle, plain } from '@/content/articles';
+import { getAnswer, getArticle, plain } from '@/content/articles';
 import { offersSentence, rolesSentence } from '@/content/services';
 import { searchPortfolio } from './site-index';
 
@@ -199,14 +199,14 @@ const OFFLINE_NOTE: Record<OfflineReason, string> = {
 };
 
 /**
- * With no pre-written answer, the best matching article: its opening lines
+ * With no pre-written answer, the best matching article: its short answer
  * and the link, so the visitor still gets something real to read.
  */
 function fromArticles(question: string): string | null {
   const hit = searchPortfolio(question, { limit: 3 }).find((p) => p.path.startsWith('/articles/'));
   const article = hit && getArticle(hit.path.slice('/articles/'.length).split('#')[0]!);
   if (!article) return null;
-  return `I've written about this in "${article.title}". ${plain(article.excerpt)}\n\nThe full piece is at /articles/${article.slug}`;
+  return `I've written about this in "${article.title}". ${getAnswer(article.slug)?.answer ?? plain(article.excerpt)}\n\nThe full piece is at /articles/${article.slug}`;
 }
 
 export function fallbackAnswer(question: string, reason: OfflineReason = 'unconfigured'): string {

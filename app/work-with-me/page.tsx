@@ -7,6 +7,7 @@ import { faq, howItStarts, industries, offers, roles } from '@/content/services'
 import { JsonLd } from '@/components/seo/json-ld';
 import { IntentButton, LeadForm } from '@/components/site/lead-form';
 import { SiteHeader } from '@/components/articles/site-header';
+import { Label, SiteFooter, Title, pillDark, pillLight } from '@/components/site/paper';
 import { mono } from '@/lib/fonts';
 import { cn } from '@/lib/utils';
 import { breadcrumbSchema, graph, servicesFaqSchema } from '@/lib/seo';
@@ -38,23 +39,6 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#f3f1ec', colorScheme: 'light' };
 
-const pillDark =
-  'inline-flex h-11 items-center gap-2 rounded-full bg-[#12161c] px-5 text-[14px] font-semibold text-white transition-transform hover:-translate-y-0.5';
-const pillLight = 'paper-pill inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-ink transition-transform hover:-translate-y-0.5';
-
-/** The walk's two-tone heading: a statement, then a softer second line. */
-function Title({ id, a, b, as: Tag = 'h2', className }: { id?: string; a: string; b: string; as?: 'h1' | 'h2'; className?: string }) {
-  return (
-    <Tag id={id} className={cn('wwm-title text-ink', className)}>
-      {a}
-      <span className="block text-[#66707c]">{b}</span>
-    </Tag>
-  );
-}
-
-function Label({ children }: { children: React.ReactNode }) {
-  return <p className="text-[11px] tracking-[0.1em] text-muted uppercase">{children}</p>;
-}
 
 export default function WorkWithMePage() {
   return (
@@ -229,24 +213,7 @@ export default function WorkWithMePage() {
           </div>
         </section>
       </main>
-      <footer className="relative z-10 border-t border-hairline">
-        <div className="mx-auto flex max-w-[1120px] flex-col gap-3 px-4 py-8 text-[13px] text-faint sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>
-            © {new Date().getFullYear()} {profile.name}
-          </p>
-          <div className="flex gap-5">
-            <Link href="/" className="hover:text-ink">
-              Walk the portfolio
-            </Link>
-            <Link href="/articles" className="hover:text-ink">
-              Articles
-            </Link>
-            <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
-              LinkedIn
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

@@ -19,7 +19,16 @@ export function ArticlePhoto({
   className?: string;
 }) {
   const image = articleImage(slug);
-  if (!image) return null;
+  if (!image) {
+    // No photo yet: the walk's evening sky, so a card is never an empty box.
+    return (
+      <div
+        aria-hidden
+        className={cn('aspect-video w-full bg-cover bg-[center_30%]', className)}
+        style={{ backgroundImage: 'url(/walk/sky-evening.jpg)' }}
+      />
+    );
+  }
   const src = articleImageSrc(slug);
   return (
     // eslint-disable-next-line @next/next/no-img-element

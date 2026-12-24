@@ -1,158 +1,156 @@
 import { Suspense } from 'react';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, Printer } from 'lucide-react';
+import { ArrowRight, Linkedin, Mail, Printer } from 'lucide-react';
 import { certifications, education, experience, leadership, skills } from '@/content/resume';
 import { projects } from '@/content/projects';
 import { profile } from '@/content/profile';
+import { positioning } from '@/content/positioning';
+import { PaperPage, Title, pillDark, pillLight } from '@/components/site/paper';
 import { AutoPrint } from './auto-print';
 import './print.css';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/resume' },
   title: 'Resume',
-  description: `Resume of ${profile.name}: ${profile.roles.join(', ')}.`,
+  description: `Resume of ${profile.name}, ${positioning.headline}: ZenCabs, PwC India, Shaadi Mangalam and Cairros, with results for each role.`,
 };
 
+export const viewport: Viewport = { themeColor: '#f3f1ec', colorScheme: 'light' };
+
+/** One resume section: its label in the margin, its content beside it. */
+function Section({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="resume-section border-t border-hairline-strong py-8 lg:grid lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-10 lg:py-10">
+      <h2 id={id} className="text-[11px] tracking-[0.1em] text-muted uppercase">
+        {label}
+      </h2>
+      <div className="mt-5 lg:mt-0">{children}</div>
+    </section>
+  );
+}
+
 /**
- * Print-optimised resume.
- *
- * Renders as a normal dark page on screen and as a clean black-on-white A4
- * document when printed (see `print.css`). `?print=1` opens the dialog directly,
- * which is what the desktop's Download PDF button links to.
+ * The resume, on screen in the walk's look and as a clean black-on-white A4
+ * document when printed (see `print.css`). `?print=1` opens the dialog
+ * directly, which is what the desktop's Download PDF button links to.
  */
 export default function ResumePage() {
   return (
-    <main className="resume-page mx-auto min-h-dvh max-w-3xl bg-void px-6 py-12 md:px-10 md:py-16">
+    <PaperPage className="resume-page">
       <Suspense fallback={null}>
         <AutoPrint />
       </Suspense>
 
-      {/* Screen-only controls */}
-      <div className="no-print mb-10 flex items-center justify-between">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-muted uppercase transition-colors hover:text-accent"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          ARCHIT.AI
-        </Link>
-        <a
-          href="?print=1"
-          className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[11px] font-bold tracking-[0.14em] text-void uppercase transition-colors hover:bg-accent"
-        >
-          <Printer className="h-3.5 w-3.5" />
-          Save as PDF
-        </a>
-      </div>
-
-      {/* ---------------------------------------------------------- header */}
-      <header className="border-b border-hairline pb-6">
-        <h1 className="font-display text-4xl font-extrabold text-ink">{profile.name}</h1>
-        <p className="mt-2 text-sm text-muted">{profile.roles.join(' · ')}</p>
-        <p className="mt-2 text-xs text-faint">
-          {profile.hometown} · {profile.links.email} · {profile.links.linkedin}
+      <header className="pt-10 pb-10 sm:pt-20 sm:pb-14">
+        <Title as="h1" a={profile.name} b={positioning.headline} className="text-[2.4rem] sm:text-[4rem]" />
+        <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-muted sm:text-[18px]">{profile.description}</p>
+        {/* The printed copy carries the contact details as text. */}
+        <p className="print-only text-[12px]">
+          {positioning.location} · {profile.links.email} · {profile.links.linkedin.replace(/^https?:\/\/(www\.)?|\/$/g, '')} · architsagarjain.com
         </p>
-        <p className="mt-4 max-w-2xl text-[13px] leading-relaxed text-muted">
-          {profile.description}
-        </p>
+        <div className="no-print mt-7 flex flex-wrap gap-2.5">
+          <a href="?print=1" className={pillDark}>
+            <Printer className="h-4 w-4" /> Save as PDF
+          </a>
+          <Link href="/work-with-me#roles" className={pillLight}>
+            Hire me <ArrowRight className="h-4 w-4" />
+          </Link>
+          <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className={pillLight}>
+            <Linkedin className="h-4 w-4" /> LinkedIn
+          </a>
+          <a href={`mailto:${profile.links.email}`} className={pillLight}>
+            <Mail className="h-4 w-4" /> Email
+          </a>
+        </div>
       </header>
 
-      {/* ------------------------------------------------------ experience */}
-      <section className="mt-9">
-        <h2 className="text-[11px] font-bold tracking-[0.24em] text-accent uppercase">Experience</h2>
-        <div className="mt-5 space-y-6">
+      <Section id="experience" label="Experience">
+        <div className="space-y-10">
           {experience.map((role) => (
-            <article key={`${role.org}-${role.role}`} className="break-inside-avoid">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-base font-bold text-ink">
-                  {role.role}, {role.org}
+            <article key={`${role.org}-${role.role}`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="font-display text-[1.25rem] leading-snug text-ink sm:text-[1.4rem]">
+                  {role.org}
+                  <span className="block text-[15px] font-medium tracking-normal text-muted">{role.role}</span>
                 </h3>
-                <p className="text-[11px] text-faint">
+                <p className="text-[13px] text-faint">
                   {role.period} · {role.location}
                 </p>
               </div>
-              <ul className="mt-2 space-y-1">
-                {role.bullets.map((bullet, i) => (
-                  <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-muted">
-                    <span className="mt-[0.5rem] h-1 w-1 shrink-0 rounded-full bg-white/30" />
-                    {bullet}
+              <ul className="mt-3 space-y-2">
+                {role.bullets.map((bullet) => (
+                  <li key={bullet} className="flex gap-3 text-[15px] leading-relaxed text-ink/85">
+                    <span aria-hidden className="resume-dot mt-[0.62rem] h-1 w-1 shrink-0 rounded-full bg-[#2f5bff]" />
+                    <span>{bullet}</span>
                   </li>
                 ))}
               </ul>
             </article>
           ))}
         </div>
-      </section>
+      </Section>
 
-      {/* ------------------------------------------------------- education */}
-      <section className="mt-9">
-        <h2 className="text-[11px] font-bold tracking-[0.24em] text-accent uppercase">Education</h2>
-        <div className="mt-5 space-y-3">
+      <Section id="education" label="Education">
+        <div className="space-y-4">
           {education.map((entry) => (
-            <div key={entry.school} className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="text-sm font-semibold text-ink">
+            <div key={entry.school} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <p className="text-[15.5px] font-semibold text-ink">
                 {entry.degree}, {entry.school}
               </p>
-              <p className="text-[11px] text-faint">
+              <p className="text-[13px] text-faint">
                 {entry.period} · {entry.location}
               </p>
             </div>
           ))}
         </div>
-      </section>
+      </Section>
 
-      {/* ---------------------------------------------------------- skills */}
-      <section className="mt-9">
-        <h2 className="text-[11px] font-bold tracking-[0.24em] text-accent uppercase">Skills</h2>
-        <div className="mt-5 space-y-2.5">
+      <Section id="skills" label="Skills">
+        <div className="space-y-3">
           {skills.map((group) => (
-            <p key={group.group} className="text-[13px] leading-relaxed">
+            <p key={group.group} className="text-[15px] leading-relaxed">
               <span className="font-semibold text-ink">{group.group}: </span>
               <span className="text-muted">{group.items.join(' · ')}</span>
             </p>
           ))}
         </div>
-      </section>
+      </Section>
 
-      {/* ------------------------------------------- leadership and certs */}
-      <section className="mt-9 grid gap-8 sm:grid-cols-2">
-        <div>
-          <h2 className="text-[11px] font-bold tracking-[0.24em] text-accent uppercase">Leadership & Impact</h2>
-          <ul className="mt-4 space-y-2 text-[13px] leading-relaxed text-muted">
-            {leadership.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-[11px] font-bold tracking-[0.24em] text-accent uppercase">Certifications</h2>
-          <ul className="mt-4 space-y-2 text-[13px] leading-relaxed text-muted">
-            {certifications.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Section id="leadership" label="Leadership & impact">
+        <ul className="space-y-2 text-[15px] leading-relaxed text-ink/85">
+          {leadership.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </Section>
 
-      {/* -------------------------------------------------------- projects */}
-      <section className="mt-9">
-        <h2 className="text-[11px] font-bold tracking-[0.24em] text-accent uppercase">Projects</h2>
-        <div className="mt-5 space-y-4">
+      <Section id="certifications" label="Certifications">
+        <ul className="space-y-2 text-[15px] leading-relaxed text-ink/85">
+          {certifications.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="projects" label="Projects">
+        <div className="space-y-6">
           {projects.map((project) => (
-            <article key={project.slug} className="break-inside-avoid">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-sm font-bold text-ink">
-                  {project.name}: {project.subtitle}
+            <article key={project.slug}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-[15.5px] font-semibold text-ink">
+                  {/* A plain link on screen; print.css drops the styling. */}
+                  <Link href={`/about#${project.slug}`} className="hover:text-accent">
+                    {project.name}: {project.subtitle}
+                  </Link>
                 </h3>
-                <p className="text-[11px] text-faint">{project.role}</p>
+                <p className="text-[13px] text-faint">{project.role}</p>
               </div>
-              <p className="mt-1 text-[13px] leading-relaxed text-muted">{project.summary}</p>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{project.summary}</p>
             </article>
           ))}
         </div>
-      </section>
-
-    </main>
+      </Section>
+    </PaperPage>
   );
 }

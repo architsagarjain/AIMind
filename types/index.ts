@@ -115,6 +115,15 @@ export interface ArticleFaq {
   a: string;
 }
 
+/** The short answer that opens an article (content/articles/answers.ts). */
+export interface ArticleAnswer {
+  question: string;
+  /** 35 to 70 words that make sense on their own, quoted away from the page. */
+  answer: string;
+  /** Three facts worth quoting. */
+  points: string[];
+}
+
 export interface Article {
   slug: string;
   /** The on-page headline. */

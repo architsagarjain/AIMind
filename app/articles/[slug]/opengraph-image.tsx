@@ -15,6 +15,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return ogCard({
     kicker: article?.category ?? 'Articles',
     title: article?.title ?? profile.name,
-    footer: `By ${profile.name}`,
+    footer: 'architsagarjain.com/articles',
   });
 }

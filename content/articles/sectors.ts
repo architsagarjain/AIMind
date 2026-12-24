@@ -29,7 +29,7 @@ export const evCabEconomics: Article = {
     'ZenCabs',
   ],
   published: '2026-09-25',
-  updated: '2026-10-18',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -40,7 +40,7 @@ export const evCabEconomics: Article = {
       text: `This piece walks through how the model works in numbers. Everything about ZenCabs comes from our own reporting. Everything about the wider sector is linked to its source at the end.`,
     },
 
-    { type: 'h2', text: 'The operating numbers' },
+    { type: 'h2', text: 'What are the unit economics of an electric cab fleet?' },
     {
       type: 'table',
       head: ['Metric', 'Where it stands'],
@@ -68,7 +68,7 @@ export const evCabEconomics: Article = {
       text: `Per car, 10,000 rides across 40 cars is 250 rides a month. That is about eight rides a day, worth roughly ₹2,700 in fares.`,
     },
 
-    { type: 'h2', text: 'Utilisation decides everything else' },
+    { type: 'h2', text: 'Why utilisation decides whether a cab fleet makes money' },
     {
       type: 'p',
       text: `An owned fleet has costs that barely change with how much the cars move. Financing, insurance, parking and upkeep arrive every month. Revenue only arrives when a car is carrying someone. The distance between those two lines depends on the share of the day each car spends earning.`,
@@ -150,7 +150,7 @@ export const evCabEconomics: Article = {
       text: `The region shapes demand too. ZenCabs offers airport transfers and trips to Katra, the base town for the Vaishno Devi pilgrimage, alongside city rides. A long trip like that raises the value of a single booking and takes a car out of the city for hours, which the dispatch plan has to allow for.`,
     },
 
-    { type: 'h2', text: 'What I would ask any fleet operator' },
+    { type: 'h2', text: 'What to ask an electric fleet operator' },
     {
       type: 'ul',
       items: [
@@ -193,6 +193,10 @@ export const evCabEconomics: Article = {
       q: 'What is the zero-commission model in ride-hailing?',
       a: 'Drivers pay the platform a flat daily or monthly subscription and keep the fare, where before they paid a percentage of each ride. Rapido introduced it for cabs in December 2023, Uber adopted it for autos in February 2025, and Ola rolled it out nationally in June 2025.',
     },
+    {
+      q: 'How much revenue does an electric cab make a month?',
+      a: 'At ZenCabs in Jammu, revenue per car reached ₹83K a month across 40 cars, after utilisation rose from 40% to 75%. That is revenue before financing, insurance, upkeep and driver incentives.',
+    },
   ],
 };
 
@@ -201,7 +205,7 @@ export const weddingIndustry: Article = {
   title: 'The Indian wedding economy: enormous spend, one-time buyers and leaky funnels',
   seoTitle: 'Indian Wedding Industry Breakdown: Size, Segments, Funnels',
   description:
-    "A breakdown of India's wedding economy: its size, how spending splits by budget, why it resists repeat business, and what makes a wedding or matrimony funnel convert.",
+    'How big the Indian wedding industry is, how spending splits by budget, why families rarely buy twice, and what makes a wedding or matrimony funnel convert.',
   excerpt: `India spends around ₹6 lakh crore on weddings in a single season, and almost none of those customers will buy again. That one fact explains why most wedding businesses get growth wrong.`,
   category: 'Sector Breakdown',
   keywords: [
@@ -213,7 +217,7 @@ export const weddingIndustry: Article = {
     'Shaadi Mangalam',
   ],
   published: '2026-09-25',
-  updated: '2026-10-18',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -224,7 +228,7 @@ export const weddingIndustry: Article = {
       text: `Matchmaking is the first purchase in a family's wedding journey, and it shares the economics of everything that follows. Working inside it changed how I read the whole category. This is the market as the public numbers describe it, and the structural facts that should decide how a wedding or matrimony business grows.`,
     },
 
-    { type: 'h2', text: 'How big the market is' },
+    { type: 'h2', text: 'How big is the Indian wedding market?' },
     {
       type: 'p',
       text: `The Confederation of All India Traders (CAIT) estimates that the 2025 wedding season will see about 46 lakh weddings and ₹6.5 lakh crore of spending. Its estimate for the 2024 season was 48 lakh weddings and close to ₹6 lakh crore, up 41% on the ₹4.25 lakh crore it recorded for 35 lakh weddings in 2023. A Jefferies report put the Indian wedding industry at about $130 billion a year, second only to food and grocery among consumption categories.`,
@@ -234,7 +238,7 @@ export const weddingIndustry: Article = {
       text: `These are estimates from a trade body and a broker, built on spending surveys, and the season totals rise and fall with the number of auspicious dates in the calendar. They are still the best public view of scale, and they agree on its shape: very large and very seasonal.`,
     },
 
-    { type: 'h2', text: 'Where the money sits' },
+    { type: 'h2', text: 'How is wedding spending split by budget?' },
     {
       type: 'p',
       text: `CAIT's 2024 estimate also split weddings by budget. For anyone building a business, that split says more than the headline.`,
@@ -262,7 +266,7 @@ export const weddingIndustry: Article = {
       text: `That makes the category two markets sharing a name. The mass middle is most of the volume and over half the money, bought by families comparing prices across many local vendors. The premium end is a small number of weddings with planners, destination venues and large budgets. A business that tries to serve both with one brand, one price list and one sales script tends to convert neither well.`,
     },
 
-    { type: 'h2', text: 'What makes the category hard' },
+    { type: 'h2', text: 'Why is growth hard for wedding businesses?' },
     { type: 'h3', text: 'Customers almost never come back' },
     {
       type: 'p',
@@ -353,13 +357,14 @@ export const constructionEquipment: Article = {
     'Equip9',
   ],
   published: '2026-09-25',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `I spent close to two years on growth at Equip9, a marketplace for construction equipment, and later nine months on a business transformation at MCCS Infra, an infrastructure and construction company. One job sold to the sector and the other worked inside it. Between them they showed me how differently construction buys from the rest of the economy.`,
     },
 
-    { type: 'h2', text: 'The size of the machine market' },
+    { type: 'h2', text: 'How big is India’s construction equipment market?' },
     {
       type: 'p',
       text: `The Indian Construction Equipment Manufacturers Association (ICEMA) reported sales of 1,40,191 machines in FY25, up 3% from 1,35,650 in FY24. Domestic sales grew only 2.7%, and exports, up about 10%, carried the year. ICEMA describes India as the world's third largest construction equipment market.`,
@@ -383,7 +388,7 @@ export const constructionEquipment: Article = {
       text: `Earthmoving is 71% of all units, and the backhoe loader alone is 38%. It is a general purpose machine that one owner can keep busy across very different sites, which makes it the natural unit of a small rental business.`,
     },
 
-    { type: 'h2', text: 'Who owns the machines' },
+    { type: 'h2', text: 'Who owns and rents out construction equipment in India?' },
     {
       type: 'p',
       text: `Most machines are not bought by the contractor that ends up using them. Off-Highway Research data, reported by International Rental News, puts about two thirds of Indian construction equipment sales into the rental channel. The rental side is fragmented, made up of small private and regional owners, with no large national chain.`,
@@ -476,13 +481,14 @@ export const aiInInternalAudit: Article = {
     'internal audit tools',
   ],
   published: '2026-09-25',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `I spent fifteen months in risk consulting at PwC India, and part of that time went into co-developing an internal audit AI tool. It saved more than 10,000 consulting hours across 200+ consultants. Getting it used was harder than building it. I led firm-level training across 10 pilot engagements, and the tool reached 50% adoption within six months.`,
     },
 
-    { type: 'h2', text: 'Where the profession is' },
+    { type: 'h2', text: 'How many internal auditors use AI today?' },
     {
       type: 'p',
       text: `The large firms are spending heavily. PwC US announced in April 2023 that it would invest $1 billion over three years in generative AI and train its 65,000 people to use it. Use on the ground has moved more slowly. In a 2024 study by Wolters Kluwer and the Internal Audit Foundation, about half of internal audit leaders said their organisations were fully or partially implementing generative AI, while only about 26% of auditors said they were using it in their audit work. 76% of the leaders rated their own generative AI skills as novice or beginner.`,
@@ -492,7 +498,7 @@ export const aiInInternalAudit: Article = {
       text: `That distance between investment and use is where I think most of the value of the next few years sits. The models can already do a lot of audit work. What holds adoption back is fitting a tool into how auditors actually work, and giving them reasons to trust what it produces.`,
     },
 
-    { type: 'h2', text: 'Where the hours go in an audit' },
+    { type: 'h2', text: 'Which audit tasks can AI speed up?' },
     {
       type: 'p',
       text: `An internal audit engagement spends much of its time on repetitive, document heavy work: reading policies and process notes, comparing what the documents say with what people actually do, building control matrices, sampling transactions and writing findings up in the firm's format. The judgement sits elsewhere, in scoping the audit, deciding whether a control gap matters and talking it through with the client.`,
@@ -502,7 +508,7 @@ export const aiInInternalAudit: Article = {
       text: `The first kind of work is where a tool can take hours out. The second is what clients pay auditors for, and the hours a tool saves go back into it.`,
     },
 
-    { type: 'h2', text: 'What made adoption work' },
+    { type: 'h2', text: 'What made auditors adopt the AI tool' },
     {
       type: 'p',
       text: `In a consulting firm nobody changes how they work because a new tool exists. Consultants are measured on client delivery, and a tool that slows them down in the first week gets dropped. We ran the training inside live pilot engagements, so people learned the tool on their own client work, and the 50% adoption we reached in six months came from that training far more than from any feature.`,
@@ -561,6 +567,10 @@ export const aiInInternalAudit: Article = {
       q: 'What makes AI adoption work in an audit team?',
       a: 'Training on live engagements, so people learn the tool on their own client work and can check its output before relying on it. At PwC India, training across 10 pilot engagements took an internal audit AI tool to 50% adoption in six months.',
     },
+    {
+      q: 'Will AI replace internal auditors?',
+      a: 'Nothing in my experience suggests that. AI takes hours out of reading, comparing, sampling and drafting. Scoping the audit, judging the evidence and standing behind the finding stay with the auditor.',
+    },
   ],
 };
 
@@ -581,13 +591,14 @@ export const restaurantEconomics: Article = {
     'restaurant unit economics',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `Through Cairros, the consulting and marketing agency I ran at college, I worked with three restaurant clients whose revenue grew 30%, compounding at 7% a month. The work was menu reengineering and table-turnaround operations. This is the sector those restaurants operate in, and the arithmetic behind why that kind of work moves revenue faster than most marketing does.`,
     },
 
-    { type: 'h2', text: 'The size of the market' },
+    { type: 'h2', text: 'How big is the Indian restaurant market?' },
     {
       type: 'p',
       text: `The National Restaurant Association of India (NRAI) values Indian food services at ₹5,69,487 crore in FY24 and expects ₹7,76,511 crore by FY28, growth of about 8.1% a year. The organised part, restaurants with the scale and systems of a proper business, was ₹2,49,649 crore or 43.8% of the total, and NRAI expects it to grow at 13.2% a year to 52.9% of the market by 2028. The sector employs about 85.5 lakh people.`,
@@ -597,7 +608,7 @@ export const restaurantEconomics: Article = {
       text: `The number to take from that is the gap between 8% and 13%. The market as a whole grows steadily, and the organised players take share from the unorganised ones. A restaurant grows faster than its market by taking share on its own street, and that comes down to how it runs.`,
     },
 
-    { type: 'h2', text: 'What delivery apps do to the margin' },
+    { type: 'h2', text: 'What do delivery app commissions do to restaurant margins?' },
     {
       type: 'p',
       text: `Delivery is the obvious growth channel, and it carries a cost that dine-in does not. NRAI has described aggregator commissions of 20% to 30% of order value as unviable, and its complaint led the Competition Commission of India to order an investigation into Zomato and Swiggy in 2022. The CCI's investigation report, reported in 2024, found that the platforms had violated competition law.`,
@@ -607,7 +618,7 @@ export const restaurantEconomics: Article = {
       text: `Take a round-number order of ₹400. At a 25% commission the restaurant keeps ₹300, before food cost, packaging and any discount it funds. The same dish sold at a table carries none of that commission. So for a restaurant with empty tables at peak hours, filling them is usually the better margin than chasing delivery volume, and a restaurant that is already full at peak has a capacity problem that no delivery app solves.`,
     },
 
-    { type: 'h2', text: 'The two levers inside the building' },
+    { type: 'h2', text: 'Two levers inside the building: table turns and the menu' },
     { type: 'p', text: `Restaurant revenue breaks into a simple product: seats, times turns, times the average bill.` },
     {
       type: 'table',
@@ -704,13 +715,14 @@ export const evAdoption: Article = {
     'EV subsidy India',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `At ZenCabs I run strategy and growth for an electric cab fleet in Jammu, so I watch EV adoption from the side of someone who has to make the numbers work on every car. The national data says something that surprises people who follow the car market: India's transition to electric is being led by the vehicles that work hardest.`,
     },
 
-    { type: 'h2', text: 'Where adoption actually is' },
+    { type: 'h2', text: 'What share of vehicles sold in India is electric?' },
     {
       type: 'p',
       text: `The Federation of Automobile Dealers Associations (FADA) reported that electric three-wheelers rose from 54.2% to 57.3% of three-wheeler retail sales in FY25. Electric two-wheelers rose from 5.4% to 6.1%, in a two-wheeler market of 1,88,77,812 units that year. Electric cars remain a small single-digit share of car sales. Momentum has continued since: FADA reported record electric vehicle retail of 2.98 lakh units in August 2026, 12.3% of everything sold that month.`,
@@ -726,7 +738,7 @@ export const evAdoption: Article = {
       caption: 'Shares from FADA retail data for FY25.',
     },
 
-    { type: 'h2', text: 'Why the hardest-working vehicles switch first' },
+    { type: 'h2', text: 'Why do three-wheelers switch to electric first?' },
     {
       type: 'p',
       text: `An electric vehicle usually costs more to buy and less to run per kilometre. The saving only pays back the higher price if the vehicle covers enough distance. A three-wheeler carrying passengers or goods all day covers that distance quickly, and its owner buys on running cost because the vehicle is a livelihood. A private car that sits parked most of the day may never cover enough kilometres for the saving to matter to its owner.`,
@@ -788,6 +800,10 @@ export const evAdoption: Article = {
       q: 'Why are electric three-wheelers more popular than electric cars in India?',
       a: 'Three-wheelers are mostly commercial and drive long distances every day, so the lower running cost of an electric vehicle pays back its higher price quickly. Private cars drive less, so the saving takes much longer to matter.',
     },
+    {
+      q: 'Do electric cars get a subsidy under PM E-DRIVE?',
+      a: 'No. PM E-DRIVE pays demand incentives on electric two-wheelers, three-wheelers, trucks and ambulances, and funds buses and public charging. Electric cars get no demand incentive under it.',
+    },
   ],
 };
 
@@ -796,7 +812,7 @@ export const quickCommerce: Article = {
   title: 'Quick commerce in India: the economics of the ten-minute promise',
   seoTitle: 'Quick Commerce in India: Unit Economics and Density',
   description:
-    "Blinkit's margin on ₹14,386 crore of orders was about a quarter of one percent. What dark-store density, order value and losses say about quick commerce in India.",
+    'Blinkit earned about 0.26% on ₹14,386 crore of orders. What dark-store density, order value and losses say about whether quick commerce in India is profitable.',
   excerpt: `Blinkit reached adjusted EBITDA profit on ₹14,386 crore of quarterly orders with a margin of about a quarter of one percent. Quick commerce works, and it works on a knife edge that depends on density.`,
   category: 'Sector Breakdown',
   keywords: [
@@ -808,13 +824,14 @@ export const quickCommerce: Article = {
     'Instamart',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `Quick commerce is the category most investors in India have an opinion on, and the one where the published numbers are most useful for testing that opinion. I have not worked in it. I have run a business whose economics depend on the same variable, the density of demand around a fixed asset, so this is how I read it.`,
     },
 
-    { type: 'h2', text: 'What the numbers say' },
+    { type: 'h2', text: 'Is quick commerce profitable? What Blinkit and Zepto report' },
     {
       type: 'p',
       text: `Eternal, Zomato's parent, reported that Blinkit ended the March 2026 quarter with 2,243 dark stores and adjusted EBITDA of ₹37 crore on net order value of ₹14,386 crore, after reaching adjusted EBITDA profit for the first time in the preceding quarter. The shareholder letter reported about 27.2 million monthly transacting users, an average order value of ₹525 and roughly 274 million orders in the quarter.`,
@@ -824,7 +841,7 @@ export const quickCommerce: Article = {
       text: `Zepto, its nearest rival, reported FY25 turnover of ₹11,110 crore, about 2.5 times the ₹4,454 crore of FY24, with a net loss of ₹3,367 crore, up from about ₹1,215 crore.`,
     },
 
-    { type: 'h2', text: 'The numbers underneath the numbers' },
+    { type: 'h2', text: 'What does Blinkit earn per order?' },
     {
       type: 'table',
       head: ['Derived figure', 'Working', 'Result'],
@@ -840,7 +857,7 @@ export const quickCommerce: Article = {
       text: `A business making about ₹1.35 per order has almost no room for error. A small rise in delivery cost per order, a slight fall in order value or a few hundred fewer orders per store per day would put it back into loss. The profitability is real, and it is a thin line that holds only at very high density.`,
     },
 
-    { type: 'h2', text: 'Density is the business' },
+    { type: 'h2', text: 'Why order density decides quick commerce profit' },
     {
       type: 'p',
       text: `A dark store is a fixed asset with rent, staff and inventory that cost the same whether it serves 300 orders a day or 1,500. Each extra order within delivery range spreads that cost further and makes the rider's route shorter. This is the same logic as utilisation in an electric cab fleet, where a car's fixed cost only pays back if it is busy. At about 1,350 orders per store per day, Blinkit's network is dense enough to work. A new store in a thin neighbourhood starts far below that and loses money until it fills up.`,
@@ -893,6 +910,10 @@ export const quickCommerce: Article = {
       q: 'Why does density matter so much in quick commerce?',
       a: "A dark store's rent, staff and inventory are largely fixed, so each extra order within range spreads those costs further and shortens delivery routes. At Blinkit's reported volumes, stores average roughly 1,350 orders a day.",
     },
+    {
+      q: 'Is Zepto profitable?',
+      a: 'No. Zepto reported a net loss of ₹3,367 crore in FY25 on turnover of ₹11,110 crore, up from a loss of about ₹1,215 crore the year before.',
+    },
   ],
 };
 
@@ -913,13 +934,14 @@ export const religiousTourism: Article = {
     'Katra',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `ZenCabs runs airport transfers and trips to Katra, the base town for the Vaishno Devi shrine, alongside city rides in Jammu. Pilgrim traffic is one of the three demand pools in [my sizing of the Jammu cab market](/articles/sizing-cab-market-tier-2-city). Working with it made me look at religious travel as an economy of its own, and the public numbers are larger than most people expect.`,
     },
 
-    { type: 'h2', text: 'The scale' },
+    { type: 'h2', text: 'How many people travel for religion in India?' },
     {
       type: 'p',
       text: `The Ministry of Tourism recorded 2,509.63 million domestic tourist visits in 2023, up from 1,731.01 million in 2022 and about 120 crore in 2014. A large part of that is religious travel. In Uttar Pradesh alone, the state tourism department counted 10.99 crore visitors to Ayodhya and 4.61 crore to Varanasi in the first six months of 2024, out of 33 crore across the state. Ayodhya's full-year count rose from 16.44 crore in 2024 to 29.95 crore in 2025.`,
@@ -940,7 +962,7 @@ export const religiousTourism: Article = {
       text: `Vaishno Devi is smaller than the Uttar Pradesh cities and steadier. The Shri Mata Vaishno Devi Shrine Board recorded 94.8 lakh pilgrims in 2024, 95.22 lakh in 2023 and 91.25 lakh in 2022, against an all-time high of 1.04 crore in 2012. That is an average of about 26,000 pilgrims a day, each of whom needs to get there, sleep somewhere and eat.`,
     },
 
-    { type: 'h2', text: 'The economy around a shrine' },
+    { type: 'h2', text: 'Who earns from pilgrims? The economy around a shrine' },
     {
       type: 'p',
       text: `The spend around a pilgrimage runs through transport, accommodation, food, offerings and guided services, and most of it goes to small local operators: taxi drivers, guest houses, dhabas and shops. Demand is heavy and predictable in aggregate, and it peaks sharply around festivals, when the Shrine Board prepares for Navratri crowds. The businesses serving it face a capacity problem at peak and idle assets between peaks, the same shape as the wedding calendar in [my breakdown of the wedding economy](/articles/indian-wedding-industry-breakdown).`,
@@ -950,7 +972,7 @@ export const religiousTourism: Article = {
       text: `Very little of this is organised. A pilgrim arriving in Jammu often finds transport through a taxi stand, a hotel desk or a number from a relative. That is a gap an organised operator can close with reliability and prices published in advance.`,
     },
 
-    { type: 'h2', text: 'The risks, read as forces' },
+    { type: 'h2', text: 'What are the risks for businesses that serve pilgrims?' },
     {
       type: 'p',
       text: `Pilgrim traffic is exposed to forces nobody in the local economy controls, and my [Push and Absorb framework](/articles/push-and-absorb-framework) is useful for sorting them. Reporting on the 2024 figures linked that year's dip to the Lok Sabha and Assembly elections and to the attack on a bus carrying pilgrims to Shiv Khori in June. Those are fast shocks, and a business with reserves can take the hit until numbers recover, as they did.`,
@@ -998,6 +1020,10 @@ export const religiousTourism: Article = {
       q: 'What are the main risks for businesses that serve pilgrims?',
       a: 'Short shocks such as elections or security incidents, which recover, and slow permanent shifts such as new direct rail links that change how pilgrims arrive, which require a business to adapt its routes and demand base.',
     },
+    {
+      q: 'How many people visit Ayodhya every year?',
+      a: 'The Uttar Pradesh tourism department counted 16.44 crore visitors to Ayodhya in 2024 and 29.95 crore in 2025.',
+    },
   ],
 };
 
@@ -1011,12 +1037,13 @@ export const upiPayments: Article = {
   category: 'Sector Breakdown',
   keywords: ['UPI transactions 2025', 'UPI statistics', 'digital payments India', 'NPCI', 'fintech business model India', 'merchant payments'],
   published: '2026-09-27',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `Almost every business in India now takes money through UPI, and the numbers have become so large that it is easy to stop noticing them. They are worth reading closely, because they explain why payments stopped being a business model in India and became a feature.`,
     },
-    { type: 'h2', text: 'The scale' },
+    { type: 'h2', text: 'How big is UPI? Transactions and value in 2025' },
     {
       type: 'p',
       text: `UPI processed 228.3 billion transactions worth ₹299.7 lakh crore in 2025, up from 172.2 billion in 2024. Volume grew 29% and value 20%. December 2025 was the largest month on record, at 21.63 billion transactions worth ₹27.97 lakh crore.`,
@@ -1036,7 +1063,7 @@ export const upiPayments: Article = {
       type: 'p',
       text: `Value growing more slowly than volume means the average payment is getting smaller. UPI is moving from bills and transfers into everyday spending: tea, groceries, auto fares. That is what full penetration looks like.`,
     },
-    { type: 'h2', text: 'Why it earns so little directly' },
+    { type: 'h2', text: 'How do UPI apps make money?' },
     {
       type: 'p',
       text: `Most UPI payments carry no merchant fee, so a payment company that only moves money earns almost nothing on the transaction itself. The apps with the most UPI volume make their money elsewhere: lending, merchant services such as soundboxes and point-of-sale devices, insurance and distribution. Payments became the way to acquire a customer cheaply, and the money comes from what is sold to that customer next.`,
@@ -1045,7 +1072,7 @@ export const upiPayments: Article = {
       type: 'p',
       text: `This is the same shift I describe in ride-hailing, where zero-commission apps turned a percentage fee into a subscription, in [open networks worked first in mobility](/articles/open-networks-mobility-namma-yatri). When a public rail makes the core transaction free, value moves to the services around it.`,
     },
-    { type: 'h2', text: 'What it changed for small businesses' },
+    { type: 'h2', text: 'What UPI changed for small businesses' },
     {
       type: 'p',
       text: `For a small merchant, UPI removed the cost and delay of cash handling and card fees at once, and it created a transaction record where there was none. That record is what lenders use to underwrite credit for businesses that never had a formal financial history. For operators, it means a new business can accept payment from day one with nothing more than a QR code, which lowers the cost of starting almost anything.`,
@@ -1073,6 +1100,14 @@ export const upiPayments: Article = {
   faq: [
     { q: 'How many UPI transactions happened in 2025?', a: 'About 228.3 billion transactions worth ₹299.7 lakh crore, up from 172.2 billion in 2024. December 2025 was the record month, with 21.63 billion transactions.' },
     { q: 'How do UPI apps make money?', a: 'Most UPI payments carry no merchant fee, so the apps earn from what they sell alongside payments: lending, merchant devices and services, insurance and distribution.' },
+    {
+      q: 'What is the average UPI payment?',
+      a: 'About ₹1,313 in 2025, from ₹299.7 lakh crore across 228.3 billion payments. It is getting smaller, because UPI is moving into everyday spending such as tea, groceries and auto fares.',
+    },
+    {
+      q: 'How does UPI help small businesses get loans?',
+      a: 'UPI gives a small merchant a record of transactions where there was none. Lenders use that record to underwrite credit for businesses with no formal financial history.',
+    },
   ],
 };
 
@@ -1081,17 +1116,18 @@ export const logisticsCost: Article = {
   title: "India's logistics cost is 7.97% of GDP. The old 14% figure was wrong",
   seoTitle: 'India Logistics Cost as a Share of GDP: What It Means',
   description:
-    "The DPIIT-NCAER study put India's logistics cost at 7.97% of GDP in FY24, in line with advanced economies. What the number hides, and where the opportunity sits.",
+    'India’s logistics cost is 7.97% of GDP, by the DPIIT-NCAER study, close to the US and Germany. What the average hides and where the opportunity sits now.',
   excerpt: `For years the accepted figure was that logistics cost India 13% to 14% of GDP. A government-commissioned study now puts it at 7.97%, close to the US and Germany. The average hides where the real costs are.`,
   category: 'Sector Breakdown',
   keywords: ['logistics cost India GDP', 'NCAER logistics report', 'DPIIT logistics', 'supply chain India', 'freight cost', 'logistics startups India'],
   published: '2026-09-27',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `Pitches for logistics startups in India have long opened with the same line: logistics costs the country 13% to 14% of GDP, twice what developed economies pay. The official number has since changed, and it changes the argument.`,
     },
-    { type: 'h2', text: 'What the study found' },
+    { type: 'h2', text: 'What is India’s logistics cost, by the DPIIT-NCAER study?' },
     {
       type: 'p',
       text: `A study by NCAER for the Department for Promotion of Industry and Internal Trade estimated India's logistics cost in FY24 at 7.97% of GDP, or ₹24.01 lakh crore. It combined secondary data with surveys of more than 500 industry users and 3,000 service providers. An earlier NCAER estimate for FY22 was 7.8% to 8.9%. For comparison the study cites the US at 8.8%, Germany at 8% and Australia at 8.6%.`,
@@ -1100,7 +1136,7 @@ export const logisticsCost: Article = {
       type: 'p',
       text: `The 13% to 14% figure was never measured this way, and the new estimate puts India in the same range as advanced economies. For anyone building or investing in logistics, the story of a country paying double is gone.`,
     },
-    { type: 'h2', text: 'What the average hides' },
+    { type: 'h2', text: 'Where are logistics costs highest?' },
     {
       type: 'p',
       text: `A national average across every industry says little about any single one. Heavy, low-value goods such as cement, sand and steel spend a far larger share of their value on moving them than electronics or pharmaceuticals do. Construction, the sector I worked in at MCCS Infra and sold to at Equip9, sits at the expensive end, because freight is a large share of the value of what it moves.`,
@@ -1109,7 +1145,7 @@ export const logisticsCost: Article = {
       type: 'p',
       text: `The same is true by geography. A corridor between two large cities with good roads and full return loads is cheap per tonne-kilometre. A route into a smaller city, where trucks come back empty, is not.`,
     },
-    { type: 'h2', text: 'Where the opportunity moved' },
+    { type: 'h2', text: 'Where is the opportunity for logistics startups now?' },
     {
       type: 'p',
       text: `If the national number is already reasonable, the opportunity is in specific segments and specific frictions: empty return trips, waiting time at loading points, fragmented truck ownership, and the coordination between the owner of a load and the owner of a vehicle. Those are marketplace and utilisation problems, the same kind I describe in [construction equipment rental](/articles/construction-equipment-rental-india) and in [the unit economics of an electric cab fleet](/articles/ev-cab-fleet-unit-economics-tier-2-india).`,
@@ -1137,6 +1173,14 @@ export const logisticsCost: Article = {
   faq: [
     { q: "What is India's logistics cost as a share of GDP?", a: 'A DPIIT-NCAER study estimated it at 7.97% of GDP in FY24, or ₹24.01 lakh crore, close to the US at 8.8% and Germany at 8%. The widely quoted 13% to 14% figure was not based on this kind of measurement.' },
     { q: 'Where are logistics costs highest in India?', a: 'For heavy, low-value goods such as construction materials, and on routes where trucks return empty. The national average hides large differences by industry and corridor.' },
+    {
+      q: 'Is India’s logistics cost really 13% to 14% of GDP?',
+      a: 'No. That figure was repeated for years but was never measured this way. The DPIIT-NCAER study, which surveyed more than 500 industry users and 3,000 service providers, puts it at 7.97% for FY24.',
+    },
+    {
+      q: 'How does India’s logistics cost compare with other countries?',
+      a: 'At 7.97% of GDP it is in the same range as the figures the study cites for the US (8.8%), Australia (8.6%) and Germany (8%).',
+    },
   ],
 };
 
@@ -1145,17 +1189,18 @@ export const gccIndia: Article = {
   title: 'Global capability centres are now where multinationals run strategy in India',
   seoTitle: 'Global Capability Centres in India: Scale and What They Do',
   description:
-    'India hosts over 2,100 global capability centres employing about 2.36 million people. How GCCs moved from back office to strategy and AI, and what it means for talent.',
+    'India has 2,117 global capability centres employing about 2.36 million people. How GCCs moved from back office to strategy and AI, and what it means for talent.',
   excerpt: `India hosts more than 2,100 global capability centres employing about 2.36 million people. They started as back offices. Many now run strategy, analytics and AI for their parent companies, and they compete for the same talent as startups.`,
   category: 'Sector Breakdown',
   keywords: ['global capability centres India', 'GCC India', 'Zinnov nasscom GCC report', 'GCC jobs', 'captive centres', 'India talent market'],
   published: '2026-09-27',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `Most discussion of careers in Indian business still centres on Indian companies and startups. A fast-growing part of the market for strategy and operations talent is the Indian arms of global companies, and the numbers show how large it has become.`,
     },
-    { type: 'h2', text: 'The scale' },
+    { type: 'h2', text: 'How many GCCs are there in India?' },
     {
       type: 'p',
       text: `Zinnov and nasscom counted more than 1,700 GCCs in India in FY24, generating about $64.6 billion in revenue and employing more than 1.9 million people. Their FY26 count is 2,117 GCCs across 3,728 units, employing about 2.36 million people, with the number of GCCs up 32% since FY21. About 506 of the Forbes Global 2000 companies now run operations from India. Mid-market firms account for a growing share: more than 480 centres with over 210,000 professionals, 27% of all GCCs in India.`,
@@ -1171,12 +1216,12 @@ export const gccIndia: Article = {
         ['Growth in number of GCCs since FY21', '32%'],
       ],
     },
-    { type: 'h2', text: 'From back office to strategy' },
+    { type: 'h2', text: 'What do GCCs do? From back office to strategy' },
     {
       type: 'p',
       text: `The early centres handled processing, support and maintenance work that was cheaper to do in India. Zinnov and nasscom now describe Indian GCCs as increasingly leading AI mandates for their parent companies. The work has moved up to product, analytics, risk and strategy, which means these centres hire the same people startups and consulting firms want: people who can frame a problem, size it and make something happen across teams.`,
     },
-    { type: 'h2', text: 'What it means for startups and consulting' },
+    { type: 'h2', text: 'What GCCs mean for startups and consulting firms' },
     {
       type: 'p',
       text: `For startups, GCCs are both a competitor for talent and a customer. They pay well and offer stability, which raises the bar a startup's offer has to clear. They also buy software and services, and an Indian startup that sells into GCCs gets a buyer that already works in the Indian context.`,
@@ -1208,6 +1253,14 @@ export const gccIndia: Article = {
   faq: [
     { q: 'How many global capability centres are there in India?', a: 'Zinnov and nasscom counted 2,117 GCCs across 3,728 units in FY26, employing about 2.36 million people, up from more than 1,700 GCCs and 1.9 million people in FY24.' },
     { q: 'What do GCCs in India do?', a: 'They began with processing and support work and now increasingly run product, analytics, risk, strategy and AI work for their parent companies.' },
+    {
+      q: 'How much revenue do GCCs in India generate?',
+      a: 'About $64.6 billion in FY24, according to Zinnov and nasscom.',
+    },
+    {
+      q: 'How do GCCs affect Indian startups?',
+      a: 'They compete for the same strategy, product and operations people, with better pay and stability. They are also customers: an Indian startup that sells to GCCs gets a buyer that already works in the Indian context.',
+    },
   ],
 };
 
@@ -1221,12 +1274,13 @@ export const bikeTaxis: Article = {
   category: 'Sector Breakdown',
   keywords: ['bike taxi ban Karnataka', 'bike taxi India', 'Rapido bike taxi', 'mobility regulation India', 'regulatory risk startups', 'Motor Vehicles Act'],
   published: '2026-09-27',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `Running strategy for a cab service means paying attention to regulation as closely as to competitors, because a rule can remove a product overnight. The Karnataka bike-taxi case is the clearest recent example in Indian mobility.`,
     },
-    { type: 'h2', text: 'What happened' },
+    { type: 'h2', text: 'What happened to bike taxis in Karnataka? A timeline' },
     {
       type: 'table',
       head: ['Date', 'Event'],
@@ -1237,7 +1291,7 @@ export const bikeTaxis: Article = {
         ['January 2026', 'A division bench lifts the ban and asks operators to apply to register two-wheelers as transport vehicles'],
       ],
     },
-    { type: 'h2', text: 'Why bike taxis exist at all' },
+    { type: 'h2', text: 'Why do bike taxis exist?' },
     {
       type: 'p',
       text: `A bike taxi is the cheapest motorised way to move one person through a congested city, and it gives two-wheeler owners a way to earn from a vehicle they already have. For platforms it adds supply quickly without anyone buying a car. Those are strong economics, and they are exactly why the category draws pushback from the taxi and auto trades it competes with.`,
@@ -1279,6 +1333,14 @@ export const bikeTaxis: Article = {
   faq: [
     { q: 'Are bike taxis legal in Karnataka?', a: 'A single bench of the Karnataka High Court stopped bike taxis from 16 June 2025. In January 2026 a division bench lifted the ban and asked operators to apply to register two-wheelers as transport vehicles.' },
     { q: 'How should startups handle regulatory risk?', a: 'Know the legal basis of each product, model a ban as a scenario with a written response, keep an alternative use for the same supply, and invest in the compliance that makes a product durable.' },
+    {
+      q: 'Why were bike taxis banned in Karnataka?',
+      a: 'On 2 April 2025 the High Court ruled that Rapido, Ola and Uber could not run bike taxis until the state notified guidelines and framed rules under the Motor Vehicles Act. The ban took effect on 16 June 2025.',
+    },
+    {
+      q: 'What did the platforms do during the ban?',
+      a: 'Some offered bike parcel or courier services with the same riders and bikes while they appealed.',
+    },
   ],
 };
 
@@ -1287,17 +1349,18 @@ export const evCharging: Article = {
   title: 'India has 29,000 public EV chargers. The question is where they are',
   seoTitle: 'EV Charging Infrastructure in India: Numbers and Gaps',
   description:
-    'Public EV charging in India grew from 5,151 stations in 2022 to about 29,300 in 2025. Why location and utilisation matter more than the count, especially for fleets.',
+    'India’s public EV charging network grew from 5,151 stations in 2022 to about 29,300 in 2025. Why location matters more than the count, especially for fleets.',
   excerpt: `Public EV charging stations in India grew more than fivefold in under three years, to about 29,300. For fleets, the count matters less than where the chargers sit and how busy they are.`,
   category: 'Sector Breakdown',
   keywords: ['EV charging stations India', 'public charging infrastructure', 'charge point operators India', 'EV fleet charging', 'PM E-DRIVE charging', 'BEE'],
   published: '2026-09-27',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `For an electric fleet, charging sits behind every expansion decision. The national numbers have grown fast, and they still leave the questions a fleet operator actually has to answer.`,
     },
-    { type: 'h2', text: 'The numbers' },
+    { type: 'h2', text: 'How many public EV chargers does India have?' },
     {
       type: 'p',
       text: `The Ministry of Power reported 29,277 public charging stations run by 83 charge point operators as of 2025. The count grew from 5,151 in December 2022 to 25,202 in December 2024 and about 29,300 by August 2025. The PM E-DRIVE scheme set aside ₹2,000 crore for public charging, and the Bureau of Energy Efficiency is the central agency for the rollout.`,
@@ -1306,7 +1369,7 @@ export const evCharging: Article = {
       type: 'p',
       text: `That is more than five times as many stations in under three years. Set against India's EV sales, which I cover in [India's EV transition is running on three wheels](/articles/india-ev-adoption-two-three-wheelers), it is still a thin network, and most electric two- and three-wheelers charge at home or at the owner's base.`,
     },
-    { type: 'h2', text: 'Why location beats count' },
+    { type: 'h2', text: 'Why charger location matters more than the count' },
     {
       type: 'p',
       text: `A commercial vehicle charges where it rests: at a depot, a driver's home or a stand between shifts. A public charger on a highway or in a mall car park helps a private car on a long trip and does little for a cab that needs to charge between rides in the city. For fleets, the useful network is the one near where the vehicles already stop.`,
@@ -1315,7 +1378,7 @@ export const evCharging: Article = {
       type: 'p',
       text: `Chargers also have their own utilisation problem. A charger is a fixed asset that earns only when a vehicle is plugged in, the same economics as a dark store or a cab. A charger in the wrong place stays idle and loses money, which is why operators cluster them where demand already exists.`,
     },
-    { type: 'h2', text: 'What it means for an electric fleet' },
+    { type: 'h2', text: 'How should an electric fleet plan its charging?' },
     {
       type: 'ul',
       items: [
@@ -1338,5 +1401,13 @@ export const evCharging: Article = {
   faq: [
     { q: 'How many public EV charging stations are there in India?', a: 'About 29,300 as of August 2025, run by 83 charge point operators according to the Ministry of Power, up from 5,151 in December 2022.' },
     { q: 'How should an EV fleet plan charging?', a: 'Around where the vehicles rest, such as depots and driver homes, with public charging as backup, and with charging time counted as lost earning time in the utilisation model.' },
+    {
+      q: 'Is India’s public charging network big enough for its EVs?',
+      a: 'It is still thin against the number of EVs being sold. Most electric two- and three-wheelers charge at home or at the owner’s base, so public stations matter most for cars on long trips and as backup for fleets.',
+    },
+    {
+      q: 'Why do some EV charging stations lose money?',
+      a: 'A charger is a fixed asset that earns only when a vehicle is plugged in. One in the wrong place stays idle, which is why operators cluster them where demand already exists.',
+    },
   ],
 };

@@ -4,7 +4,9 @@ import { Spotlight } from '@/components/motion/spotlight';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Clock, MessagesSquare, Plus } from 'lucide-react';
 import {
+  articleFaq,
   articles,
+  getAnswer,
   getArticle,
   headingId,
   plain,
@@ -15,6 +17,9 @@ import {
 import { profile } from '@/content/profile';
 import { ArticleBody, Inline } from '@/components/articles/article-body';
 import { ArticlePhoto, PhotoCredit } from '@/components/articles/article-photo';
+import { ShortAnswer } from '@/components/articles/short-answer';
+import { assertArticleStandards } from '@/lib/article-standards';
+import { articleImage } from '@/content/articles/images';
 import { JsonLd } from '@/components/seo/json-ld';
 import { articleSchema, articleUrl, breadcrumbSchema, faqSchema, graph } from '@/lib/seo';
 import { INITIALS } from '@/lib/boot-content';
@@ -26,6 +31,7 @@ import { TocRail } from '@/components/articles/toc-rail';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  assertArticleStandards();
   return articles.map((a) => ({ slug: a.slug }));
 }
 
@@ -41,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: article.seoTitle ?? article.title },
     description: article.description,
     keywords: article.keywords,
-    authors: [{ name: profile.name, url: '/' }],
+    authors: [{ name: profile.name, url: '/about' }],
     alternates: { canonical: path },
     openGraph: {
       type: 'article',
@@ -73,6 +79,8 @@ export default async function ArticlePage({ params }: Props) {
   const words = wordCount(article);
   const sections = article.blocks.filter((b) => b.type === 'h2');
   const related = relatedArticles(article);
+  const answer = getAnswer(article.slug);
+  const faq = articleFaq(article);
 
   return (
     <article className="pb-8">
@@ -121,7 +129,7 @@ export default async function ArticlePage({ params }: Props) {
         </p>
 
         <div className="article-rise article-rise-4 mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[13px] text-faint">
-          <Link href="/" rel="author" className="group flex items-center gap-2.5">
+          <Link href="/about" rel="author" className="group flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--color-accent),var(--color-accent-2))] font-display text-[11px] font-bold text-white">
               {INITIALS}
             </span>
@@ -147,6 +155,7 @@ export default async function ArticlePage({ params }: Props) {
       </header>
 
       {/* -------------------------------------------------------------- hero */}
+      {articleImage(article.slug) && (
       <figure className="mx-auto mt-10 max-w-[1120px] px-4 sm:px-6 md:mt-14">
         <div className="article-hero overflow-hidden rounded-[22px] bg-[var(--tint-2)] shadow-[0_40px_80px_-40px_#1b171073]">
           <ArticlePhoto
@@ -160,6 +169,7 @@ export default async function ArticlePage({ params }: Props) {
           <PhotoCredit slug={article.slug} />
         </figcaption>
       </figure>
+      )}
 
       {/* -------------------------------------------------------------- body */}
       <div className="mx-auto mt-12 max-w-[1120px] px-4 sm:px-6 md:mt-16 lg:grid lg:grid-cols-[200px_minmax(0,700px)_200px] lg:justify-between lg:gap-10">
@@ -172,6 +182,8 @@ export default async function ArticlePage({ params }: Props) {
         </aside>
 
         <div className="mx-auto w-full max-w-[700px] min-w-0">
+          {answer && <ShortAnswer answer={answer} />}
+
           {/* Phones and tablets: the contents as a list above the text. */}
           {sections.length >= 5 && (
             <nav
@@ -201,13 +213,13 @@ export default async function ArticlePage({ params }: Props) {
           <ShareBar url={articleUrl(article.slug)} title={article.title} className="mt-12 lg:hidden" />
 
           {/* ------------------------------------------------------------- FAQ */}
-          {article.faq && article.faq.length > 0 && (
+          {faq.length > 0 && (
             <section className="mt-16" aria-labelledby="faq">
               <h2 id="faq" className="font-display text-[1.7rem] font-extrabold tracking-tight text-ink">
                 Frequently asked questions
               </h2>
               <div className="mt-6 space-y-3">
-                {article.faq.map((f) => (
+                {faq.map((f) => (
                   <details
                     key={f.q}
                     className="group rounded-2xl border border-hairline bg-surface px-5 py-4 transition-colors open:border-accent/25 open:shadow-[var(--shadow-glow-sm)]"
@@ -236,13 +248,17 @@ export default async function ArticlePage({ params }: Props) {
               </span>
               <div>
                 <p className="text-[10.5px] font-bold tracking-[0.2em] text-faint uppercase">Written by</p>
-                <p className="mt-1 font-display text-xl font-extrabold text-ink">{profile.name}</p>
+                <p className="mt-1 font-display text-xl font-extrabold text-ink">
+                  <Link href="/about" className="hover:text-accent">
+                    {profile.name}
+                  </Link>
+                </p>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{profile.description}</p>
               </div>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
-                href="/ask"
+                href="/?talk=1"
                 className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[11px] font-bold tracking-[0.14em] text-void uppercase transition-colors hover:bg-accent"
               >
                 <MessagesSquare className="h-3.5 w-3.5" />

@@ -11,7 +11,7 @@ export const zeroCommissionChairs: Article = {
   title: 'The zero-commission shift, seen from every chair',
   seoTitle: 'Zero-Commission Ride-Hailing Through Push and Absorb',
   description:
-    'Indian ride-hailing moved from commissions to driver subscriptions. The same change run through the Push and Absorb framework from four chairs: Rapido, Uber, drivers, fleets.',
+    'Why Indian ride-hailing moved from commissions to driver subscriptions, and what zero commission means for Rapido, Uber, Ola, drivers and owned fleets.',
   excerpt: `One change, four positions. Rapido made it, Uber and Ola absorbed it, drivers gained from it, and owned fleets had to answer it. Running my own framework on a real industry event from each chair.`,
   category: 'Thought Piece',
   keywords: [
@@ -23,6 +23,7 @@ export const zeroCommissionChairs: Article = {
     'competitive response',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -102,6 +103,14 @@ export const zeroCommissionChairs: Article = {
       q: 'Why did Uber and Ola move to zero commission?',
       a: 'Rapido moved drivers to flat subscriptions from December 2023. Uber followed for autos in February 2025, saying it wanted to avoid a competitive disadvantage, and Ola launched a national version in June 2025.',
     },
+    {
+      q: 'Is zero commission good for cab drivers?',
+      a: 'For now, yes. Drivers keep the whole fare and can run several apps at once. The number to watch is the subscription price, because that is the lever the platforms now hold.',
+    },
+    {
+      q: 'How should an owned cab fleet respond to zero commission?',
+      a: 'Offer drivers something aggregators do not: a car they do not have to buy and steady bookings. That makes utilisation the number that matters most, as I explain in [the unit economics of an electric cab fleet](/articles/ev-cab-fleet-unit-economics-tier-2-india).',
+    },
   ],
 };
 
@@ -122,6 +131,7 @@ export const buildingTheClone: Article = {
     'OpenRouter',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -144,13 +154,13 @@ export const buildingTheClone: Article = {
       text: `The fixes were structural. The response now starts immediately and every model is tried inside a fixed time budget. The first 80 characters of each answer are held back and checked, and a model whose opening reads like reasoning is dropped for the next one before the visitor sees a word. Reasoning models moved to the back of the queue.`,
     },
 
-    { type: 'h2', text: 'Then it was slow' },
+    { type: 'h2', text: 'How the clone got faster' },
     {
       type: 'p',
       text: `The next complaint was lag in both chat and voice. Voice was waiting for the whole answer to be turned into audio before playing anything, so it now speaks sentence by sentence and fetches the next sentence while the first plays. Chat was waiting up to 15 seconds on a slow model before trying another, so it now starts a second model after 4 seconds and keeps whichever produces a clean answer first. The knowledge base was trimmed by about a fifth, removing lines the case studies already covered.`,
     },
 
-    { type: 'h2', text: 'Then answers were cut off' },
+    { type: 'h2', text: 'Why answers were cut off, and the fix' },
     {
       type: 'p',
       text: `Answers started losing their last word. The filter that removes hidden reasoning tags held back the last few characters in case they were the start of a tag, and once an answer was showing, it never released them. Every test I had run checked how answers began, and none checked how they ended. The lesson I took is to test the way a person reads, all the way to the last line.`,
@@ -162,7 +172,7 @@ export const buildingTheClone: Article = {
       text: `A clone that writes like a chatbot undermines the point of the site. The model is instructed to write plain sentences without dashes or stock phrasing, and because free models ignore instructions some of the time, dashes are also normalised as the answer streams. The pre-written fallback answers were rewritten in the same style.`,
     },
 
-    { type: 'h2', text: 'What I took from it' },
+    { type: 'h2', text: 'What building it taught me about AI products' },
     {
       type: 'p',
       text: `Getting a model to produce a good answer once was the easy part. Nearly all the work went into what happens when it fails, stalls, leaks or drifts: the fallbacks, the time budget, the checks on the opening, the test on the ending. That matches what I saw with the internal audit AI tool at PwC India, where adoption and reliability took more effort than the model did, and it is why my [thesis on applied AI](/articles/applied-ai-indian-businesses-thesis) puts reliability and adoption at the centre.`,
@@ -180,6 +190,14 @@ export const buildingTheClone: Article = {
     {
       q: 'What is the hardest part of shipping an AI product?',
       a: 'Handling failure: slow models, leaked reasoning, timeouts and truncated answers. Getting a good answer once is easy; making every answer reliable takes most of the work.',
+    },
+    {
+      q: 'How do you stop an AI chatbot making up facts?',
+      a: 'Limit it to a verified knowledge base, tell it to say when it does not know, and check its replies before people see them. This clone may only state figures that appear in the same content files the site is built from.',
+    },
+    {
+      q: 'Can you run an AI chatbot on free models?',
+      a: 'Yes, if you plan for failure. Free models are rate-limited and come and go, so this clone moves from one to the next, starts a second model after 4 seconds, and has pre-written answers if all of them fail.',
     },
   ],
 };
@@ -201,6 +219,7 @@ export const leavingBigFour: Article = {
     'founder office',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -217,7 +236,7 @@ export const leavingBigFour: Article = {
       text: `It also gave me results I am proud of: ₹6+ Cr in annual client cost savings, engagements worth ₹12 Cr+ for clients including Cars24, Stryker India and PIF, and an internal audit AI tool that saved 10,000+ consulting hours. I wrote about the cost work in [where margin leaks in Indian companies](/articles/where-margin-leaks-indian-companies) and the tool in [AI in internal audit](/articles/ai-in-internal-audit).`,
     },
 
-    { type: 'h2', text: 'Why I left' },
+    { type: 'h2', text: 'Why I left the Big 4' },
     {
       type: 'p',
       text: `Consulting showed me in detail how large organisations make decisions: slowly, through layers of approval, with the adviser some distance from the outcome. I had already run Cairros, my agency, through college, so I knew what it was like to own a result end to end, and I wanted that ownership again. ZenCabs sat at the far end of the spectrum from a Big 4 firm: a new venture, a small team and a number that moved every week.`,
@@ -227,7 +246,7 @@ export const leavingBigFour: Article = {
       text: `Jammu mattered too. I come from a fourth-generation business family there, and the city was a market the national aggregators had never prioritised, which made it a real gap to build into.`,
     },
 
-    { type: 'h2', text: 'What carried over' },
+    { type: 'h2', text: 'Which consulting skills carried over' },
     {
       type: 'ul',
       items: [
@@ -248,7 +267,7 @@ export const leavingBigFour: Article = {
       text: `The feedback loop changed most. At PwC an engagement took months to show a result. At ZenCabs the weekly review showed within days whether a change was working, and over the first six months the service went from launch to 30,000+ users and a ₹4 Cr annualised run-rate.`,
     },
 
-    { type: 'h2', text: 'What it cost' },
+    { type: 'h2', text: 'What leaving cost' },
     {
       type: 'p',
       text: `A startup has less structure, less certainty and a smaller brand behind it, and there is nobody to escalate to when a problem is yours. I chose that knowingly, and I am now adding the technology layer on top at Masters' Union, so the next thing I build I can also build the product for.`,
@@ -263,6 +282,14 @@ export const leavingBigFour: Article = {
       q: 'What skills transfer from consulting to a startup?',
       a: 'Sizing problems, structuring vague questions, designing decision rights and running structured reviews with leadership. What needs unlearning is treating the recommendation as the finish line and waiting for complete data.',
     },
+    {
+      q: 'What do you give up when you leave the Big 4?',
+      a: 'Structure, certainty and a well-known brand, and there is nobody to escalate to when a problem is yours. In return you own the result and see within days whether a change is working.',
+    },
+    {
+      q: 'How is work at a startup different from consulting?',
+      a: 'In consulting a well-supported recommendation is a finished piece of work. In a startup it is the start. Decisions that are cheap to undo are usually worth taking this week, before the data is complete.',
+    },
   ],
 };
 
@@ -271,7 +298,7 @@ export const agencyInCollege: Article = {
   title: 'What running an agency in college taught me about selling and delivering',
   seoTitle: 'Running an Agency in College: Lessons From Cairros',
   description:
-    'Lessons from building Cairros to seven-figure revenue while at Symbiosis: diagnosing before prescribing, pricing, saying no, and making each engagement sell the next.',
+    'Lessons from building Cairros to seven-figure revenue while at Symbiosis: diagnose before prescribing, say no, and make each engagement sell the next.',
   excerpt: `I started Cairros in my second year of college with no brand and no balance sheet, and scaled it to seven-figure annual revenue in two years. Every engagement had to sell the next one, which taught me more than any course did.`,
   category: 'Thought Piece',
   keywords: [
@@ -283,6 +310,7 @@ export const agencyInCollege: Article = {
     'Symbiosis',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -295,10 +323,10 @@ export const agencyInCollege: Article = {
       text: `Clients almost always arrived with a solution already in mind, usually "we need more marketing". The presenting problem was rarely the real constraint. For three restaurant clients, the constraint sat inside the building: the menu and how quickly tables turned. Menu reengineering and table-turnaround operations grew their revenue 30%, at about 7% a month. I wrote up the arithmetic in [where a 30% revenue lift comes from](/articles/indian-restaurant-economics).`,
     },
 
-    { type: 'h2', text: 'Pricing is the fastest lever' },
+    { type: 'h2', text: 'Small gains every month compound' },
     {
       type: 'p',
-      text: `A magazine client went from ₹2L to ₹7L of sales a month over six months, growing at about 23% a month, after a pricing and sales restructure. It showed me how much faster a price change moves revenue than a campaign does, and it is why I now look at pricing first in any services business. There is more in [pricing as the fastest lever](/articles/pricing-services-business-playbook).`,
+      text: `A magazine client went from ₹2L to ₹7L of sales a month over six months, growing at about 23% a month, after a redesign, SEO and a distribution overhaul. No single launch did it. The gain came one month at a time. Price is the lever that moves faster, and it is why I now look at pricing first in any services business. There is more in [pricing as the fastest lever](/articles/pricing-services-business-playbook).`,
     },
 
     { type: 'h2', text: 'Small-business founders pay for momentum' },
@@ -338,6 +366,14 @@ export const agencyInCollege: Article = {
       q: 'What is the biggest lesson from running a small agency?',
       a: 'Diagnose before prescribing. The problem a client arrives with is rarely the real constraint, and results in the first few weeks decide whether they stay.',
     },
+    {
+      q: 'Should a new agency turn down clients?',
+      a: 'Yes, when it cannot move the client’s problem or the client wants a deliverable more than a result. With no reputation yet, each result is the marketing for the next sale.',
+    },
+    {
+      q: 'What do small-business clients want from an agency?',
+      a: 'To see something move, week after week. A short list of numbers, reviewed regularly with a clear next step, matters more to them than a long report.',
+    },
   ],
 };
 
@@ -358,13 +394,14 @@ export const reliabilityStrategy: Article = {
     'discounts vs retention',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `In almost every business I have worked in, the most effective growth work was making something happen every time it was supposed to. It is also the work that gets the least budget, because its effect shows up slowly. This is the case for treating reliability as the strategy.`,
     },
 
-    { type: 'h2', text: 'The evidence from my own work' },
+    { type: 'h2', text: 'What reliability was worth in four businesses' },
     {
       type: 'table',
       head: ['Business', 'The reliability problem', 'What it was worth'],
@@ -380,7 +417,7 @@ export const reliabilityStrategy: Article = {
       text: `The ZenCabs row is the clearest. In Jammu the alternative to an app is a phone call to a driver you already know, so a rider let down twice goes back to making that call. Bringing driver-side cancellations down with 10+ standard procedures across onboarding and dispatch removed a reason people were leaving, which no discount addresses.`,
     },
 
-    { type: 'h2', text: 'Why it gets underpriced' },
+    { type: 'h2', text: 'Why companies underinvest in reliability' },
     {
       type: 'p',
       text: `A discount is easy to measure: it goes out on Monday and bookings rise by Friday. Reliability work shows up as customers who did not leave, which appears weeks later in a retention chart that few people watch. So budgets flow to what shows up fastest, and the business ends up paying to acquire customers it keeps losing to its own failures.`,
@@ -406,7 +443,7 @@ export const reliabilityStrategy: Article = {
       text: `The weekly review I describe in [the weekly review that took driver-side cancellations from 40% to 6%](/articles/weekly-operating-review-kpi-cadence) is where most of this happened at ZenCabs.`,
     },
 
-    { type: 'h2', text: 'Where it matters most' },
+    { type: 'h2', text: 'Where does reliability matter most?' },
     {
       type: 'p',
       text: `Reliability pays most where customers have a familiar fallback, where a single failure is costly, or where the purchase depends on trust. That describes most services outside India's largest cities, which is part of [my thesis on building beyond the metros](/articles/tier-2-india-investment-thesis). It also describes AI products, where one visible failure can undo a month of good answers, which I learned building [the AI clone on this site](/articles/building-an-ai-clone-of-myself).`,
@@ -421,6 +458,14 @@ export const reliabilityStrategy: Article = {
       q: 'How do you measure service reliability?',
       a: "Define a failure in the customer's terms, measure its rate every week split by cause, give each cause an owner and a standard procedure, and review it alongside growth metrics.",
     },
+    {
+      q: 'Is reliability better than discounts for growth?',
+      a: 'For retention, yes in my experience. Discounts show results in days and teach customers to wait for the next one. Reliability shows up weeks later in retention, and teaches customers to stop checking alternatives.',
+    },
+    {
+      q: 'Which businesses benefit most from reliability?',
+      a: 'Those where customers have a familiar fallback, where a single failure is costly, or where the purchase depends on trust. That covers most services outside India’s largest cities, and AI products too.',
+    },
   ],
 };
 
@@ -429,12 +474,12 @@ export const numbersICanDefend: Article = {
   title: 'Why every number on this site is one I can defend',
   seoTitle: 'Credible Numbers: How This Portfolio Handles Every Figure',
   description:
-    'The rules behind every figure on this site: one verified file for numbers about my work, sources for every industry figure, working shown for derived numbers, and a clone that cannot invent.',
+    'How to tell if the numbers on a CV or portfolio are credible: ask for the source, the method and the comparison. The rules behind every figure on this site.',
   excerpt: `A portfolio full of numbers is only useful if the reader can trust each one. The rules I hold every figure on this site to, and why a recruiter should expect them from anyone.`,
   category: 'Thought Piece',
   keywords: ['portfolio credibility', 'resume metrics', 'personal website numbers', 'hiring due diligence', 'honest metrics', 'AI clone accuracy'],
   published: '2026-09-27',
-  updated: '2026-10-18',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -474,13 +519,21 @@ export const numbersICanDefend: Article = {
   faq: [
     { q: 'How can you tell if metrics on a CV are credible?', a: 'Ask where each number comes from, how it was measured and what it was compared against. People who did the work answer quickly and usually volunteer the caveats.' },
     { q: 'Where do the figures on this site come from?', a: "Figures about Archit's work come from his CV, stored in one set of content files used by the site, resume and AI clone. Industry figures are cited with sources in each article, and derived numbers show their working." },
+    {
+      q: 'What is an annualised run-rate?',
+      a: 'One month’s figure multiplied by twelve. ZenCabs’ ₹4 Cr run-rate comes from 10,000 rides at ₹331, about ₹33L a month. It is a fair measure of momentum only when that month is typical, so ask to see the months behind it.',
+    },
+    {
+      q: 'Can the AI clone on this site invent numbers?',
+      a: 'It is built not to. It may only state figures in its knowledge base, and it is told to say it does not know when a question goes beyond them. How that works is in [building an AI clone of myself](/articles/building-an-ai-clone-of-myself).',
+    },
   ],
 };
 
 export const agentTrust: Article = {
   slug: 'ai-personal-agents-trust',
   title: 'Cute face, master keys: why AI personal agents need more than charm',
-  seoTitle: 'Cute Face, Master Keys: Why AI Agents Need More Than Charm',
+  seoTitle: 'AI Personal Agents: Can You Trust Them With Your Accounts?',
   description:
     'AI personal agents cut my admin work by at least 40%. To do more they want your inbox, calendar and payments. Four questions that should decide that trust.',
   excerpt: `AI personal agents have cut my admin work by at least 40%. To do more, they want access to your core accounts, and a friendly mascot should not be what decides that.`,
@@ -495,6 +548,7 @@ export const agentTrust: Article = {
     'AI agent security',
   ],
   published: '2026-12-21',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -598,6 +652,14 @@ export const agentTrust: Article = {
     {
       q: 'How should you decide what an AI agent can access?',
       a: 'Check what it can access, what it can do without approval, whether you can see what it did, and whether you can stop it at once. Widen access in steps: drafts and reminders first, then sending, and payments last, with approval kept on for anything that costs money or cannot be undone.',
+    },
+    {
+      q: 'Is it safe to give an AI agent access to your email?',
+      a: 'Treat email as a master key, because an inbox can reset the passwords to many other accounts. Let the agent draft before it sends, check the activity log, and add sending only once the drafts have held up.',
+    },
+    {
+      q: 'Which tasks should you give an AI agent first?',
+      a: 'Low-risk admin such as drafts and reminders. Check the results for a few weeks before you add sending, and leave payments until last. It is the same logic as making a small, reversible change first in the [Push and Absorb framework](/articles/push-and-absorb-framework).',
     },
   ],
 };

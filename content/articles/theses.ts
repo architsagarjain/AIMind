@@ -10,7 +10,7 @@ export const tier2Thesis: Article = {
   title: "Building for India beyond the metros: an operator's investment thesis",
   seoTitle: "Tier-2 India Investment Thesis: An Operator's View",
   description:
-    'An investment thesis for tier-2 India from an operator: where demand is growing, why reliability beats price, why supply is the moat, and what would prove it wrong.',
+    'Why invest in tier-2 India: where demand is growing, why reliability beats price, why supply is the moat, and what would prove an operator’s thesis wrong.',
   excerpt: `Outside the metros the competitor is usually a phone number and a relationship. What mobility in Jammu, matrimony and construction equipment taught me about building against that.`,
   category: 'Investment Thesis',
   keywords: [
@@ -22,13 +22,14 @@ export const tier2Thesis: Article = {
     'operator investor',
   ],
   published: '2026-09-25',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `Much of my operating work has been in markets the large platforms underserve: an electric cab service in Jammu, a matrimony platform, a construction equipment marketplace, and restaurants and a magazine through my agency Cairros. The businesses had little in common. The markets they sold into behaved alike, and this is my attempt to write that behaviour down as a thesis I would invest against.`,
     },
 
-    { type: 'h2', text: 'Where the demand is coming from' },
+    { type: 'h2', text: 'Where is tier-2 demand coming from?' },
     {
       type: 'p',
       text: `A report covered by The Week in February 2025 expects shoppers from tier-2 and tier-3 markets to drive a fourfold growth in Indian e-commerce by 2035. Redseer found that about 65% of users on Indian short-video platforms come from tier-2 cities and beyond. More of the new demand for consumer businesses is coming from smaller cities, and a lot of it is already online.`,
@@ -74,7 +75,7 @@ export const tier2Thesis: Article = {
       text: `In smaller cities and close communities, people ask each other before they try something new, so the quality of delivery becomes the main acquisition channel. At Shaadi Mangalam, where a family buys a matrimony package once, referral is effectively the only repeat business there is. At Cairros, a reputation in one sector was what got me into the next, and the agency grew across four sectors that way.`,
     },
 
-    { type: 'h2', text: 'What it means for unit economics' },
+    { type: 'h2', text: 'What tier-2 cities do to unit economics' },
     {
       type: 'p',
       text: `Prices are lower outside the metros and so are many costs, but density is lower as well. Fewer customers per square kilometre means a cab drives further empty between rides and a vendor serves fewer customers a week. The businesses that work here tend to combine a high value per transaction with high use of an expensive asset. ZenCabs earns ₹83K per car per month at 75% utilisation, and long trips to the airport or to Katra raise the value of a single booking. I broke those numbers down in [the unit economics of an electric cab fleet](/articles/ev-cab-fleet-unit-economics-tier-2-india).`,
@@ -132,6 +133,10 @@ export const tier2Thesis: Article = {
       q: 'What are the risks of building in tier-2 India?',
       a: 'Lower density limits utilisation, large platforms may eventually reach reliable local supply, and asset-heavy models carry financing risk, as the collapse of BluSmart in 2025 showed.',
     },
+    {
+      q: 'Who are the competitors in tier-2 markets?',
+      a: 'Usually a relationship: a driver’s saved phone number, a family contact or a machine owner the site manager already knows. It costs nothing and comes with trust, so a new business has to win on reliability.',
+    },
   ],
 };
 
@@ -152,6 +157,7 @@ export const marketplaceMetrics: Article = {
     'take rate',
   ],
   published: '2026-09-25',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -212,7 +218,7 @@ export const marketplaceMetrics: Article = {
       text: `Take rates deserve extra scrutiny in categories where competitors are changing the model. Indian ride-hailing moved toward flat driver subscriptions in 2024 and 2025, which turns a percentage commission into a software fee. I cover that shift in [the unit economics of an electric cab fleet](/articles/ev-cab-fleet-unit-economics-tier-2-india).`,
     },
 
-    { type: 'h2', text: 'The numbers most often dressed up' },
+    { type: 'h2', text: 'Which marketplace numbers are most often inflated?' },
     {
       type: 'ul',
       items: [
@@ -257,6 +263,10 @@ export const marketplaceMetrics: Article = {
       q: 'How do you spot inflated marketplace numbers?',
       a: 'Ask for active users and suppliers, GMV with and without discounts, retention by monthly cohort, and the months either side of any run-rate figure.',
     },
+    {
+      q: 'What is a good way to check a marketplace’s run-rate?',
+      a: 'Ask for the months either side of the one it is based on, and the transactions behind it. ZenCabs’ ₹4 Cr annualised run-rate, for example, rests on ₹33L+ of monthly GMV and 10,000+ rides.',
+    },
   ],
 };
 
@@ -277,6 +287,7 @@ export const appliedAiThesis: Article = {
     'AI in services businesses',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -375,12 +386,16 @@ export const appliedAiThesis: Article = {
       a: "In Deloitte's 2026 State of AI in the Enterprise survey, 40% of Indian respondents reported significant or full AI use, against about 28% globally. Deployment at scale was strongest in product development, strategy and operations, marketing and sales, and supply chain.",
     },
     {
-      q: 'Where does applied AI create the most value?',
+      q: 'Where does applied AI create the most value in Indian businesses?',
       a: 'In specific workflows where hours are the cost, such as professional services, marketing and sales operations, and coordination work in fragmented sectors, and where the product can show the hours or rupees it saves.',
     },
     {
       q: 'What is the hardest part of deploying AI in a business?',
       a: 'Adoption. At PwC India, an internal audit AI tool reached 50% adoption in six months because people were trained on it inside live client engagements. A tool that slows people down in its first week tends to be dropped.',
+    },
+    {
+      q: 'How should you evaluate an applied AI company?',
+      a: 'Ask which workflow it changes and how many hours or rupees it saves per customer, what adoption looks like after six months, what happens when the model is wrong, and how much of the product survives if a better model becomes free.',
     },
   ],
 };
@@ -402,13 +417,14 @@ export const vcFunding2025: Article = {
     'startup IPOs India',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `Funding totals get reported as a single headline every year, and the headline usually hides the interesting part. Tracxn's annual report on Indian tech is detailed enough to read past it, so these are the figures I think matter and what I take from them as an operator who wants to back companies.`,
     },
 
-    { type: 'h2', text: 'The year in numbers' },
+    { type: 'h2', text: 'Indian startup funding in 2025, by stage and sector' },
     {
       type: 'table',
       head: ['Measure', '2025', 'Change on 2024'],
@@ -430,7 +446,7 @@ export const vcFunding2025: Article = {
       text: `Subtracting early and late stage from the total leaves about $1.1 billion for seed. The whole decline, and more, came from late stage: it fell by about $2 billion while early stage grew.`,
     },
 
-    { type: 'h2', text: 'What I take from it' },
+    { type: 'h2', text: 'What the 2025 funding numbers show' },
     { type: 'h3', text: 'Investors are paying for proof earlier' },
     {
       type: 'p',
@@ -487,6 +503,10 @@ export const vcFunding2025: Article = {
       q: 'Which sectors got the most funding in India in 2025?',
       a: 'Enterprise applications raised about $2.6 billion and fintech about $2.4 billion. AI funding grew fastest, by about 58%, to around $1.22 billion.',
     },
+    {
+      q: 'How many Indian startups went public in 2025?',
+      a: 'Tracxn counted 42 IPOs in Indian tech in 2025, along with 136 acquisitions and 5 new unicorns.',
+    },
   ],
 };
 
@@ -495,7 +515,7 @@ export const openNetworks: Article = {
   title: 'Open networks worked first in mobility. Namma Yatri shows why',
   seoTitle: 'ONDC and Namma Yatri: Open Networks in Mobility',
   description:
-    'Namma Yatri passed 100 million zero-commission rides while ONDC retail shrank as subsidies ended. Why open networks took hold in mobility first, and what follows.',
+    'Namma Yatri passed 100 million zero-commission rides while ONDC retail shrank. Why open networks worked in mobility first, and where they can win next.',
   excerpt: `Namma Yatri passed 100 million rides and ₹1,600 crore in driver earnings without taking a commission. On ONDC, mobility grew while retail shrank as subsidies ended. The difference says a lot about where open networks can win.`,
   category: 'Investment Thesis',
   keywords: [
@@ -507,13 +527,14 @@ export const openNetworks: Article = {
     'ride hailing India',
   ],
   published: '2026-09-26',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `Running strategy and growth for a cab service in Jammu means I pay close attention to how the national players price their drivers. The biggest change of the last two years did not come from Uber or Ola. It came from an open-network app in Bengaluru that refused to take a commission, and the rest of the industry followed.`,
     },
 
-    { type: 'h2', text: 'The numbers' },
+    { type: 'h2', text: 'How big are Namma Yatri and ONDC mobility?' },
     {
       type: 'p',
       text: `Namma Yatri, which runs on India's Open Network for Digital Commerce (ONDC) with open data and open-source code, passed 100 million rides in 2025 and says it enabled more than ₹1,600 crore of earnings for over 6 lakh drivers. Bengaluru accounted for nearly 85 million of those trips and Kolkata about 10 million. It launched zero-commission cabs in Bengaluru in April 2024, after starting with autos.`,
@@ -544,13 +565,13 @@ export const openNetworks: Article = {
       text: `The concentration is the caveat. With about 85% of Namma Yatri's rides in Bengaluru, the model is proven in one city with a strong local community of drivers, and the question for anyone investing is how well it travels.`,
     },
 
-    { type: 'h2', text: 'What it did to the incumbents' },
+    { type: 'h2', text: 'How Uber, Ola and Rapido responded' },
     {
       type: 'p',
       text: `Rapido moved drivers to flat subscriptions from December 2023, Uber followed for autos in February 2025, saying it wanted to avoid a competitive disadvantage, and Ola rolled out a national version in June 2025. A zero-commission open network changed what drivers expect to keep, and the commission-based platforms adapted. I run that change through my framework, from each party's chair, in [the zero-commission shift, seen from every chair](/articles/zero-commission-shift-push-and-absorb).`,
     },
 
-    { type: 'h2', text: 'The thesis' },
+    { type: 'h2', text: 'Where will open networks win next?' },
     {
       type: 'p',
       text: `Open networks win first where the supply side gains the most from removing the platform's cut and the transaction is simple enough to run across apps without subsidy. That points to mobility, local services and some kinds of logistics before complex retail. For investors, the value moves away from the commission and toward what sits around the transaction: driver financing, vehicle leasing, insurance, fleet software and reliability that an open network does not guarantee on its own.`,
@@ -594,6 +615,10 @@ export const openNetworks: Article = {
       q: 'Why did open networks work in mobility first?',
       a: 'A ride is a simple transaction between two parties, and drivers gain the most from removing the commission, so supply joins without a subsidy. Retail needs catalogues, inventory, payments and returns to work across apps, and much of its early use depended on incentives.',
     },
+    {
+      q: 'Does Namma Yatri work outside Bengaluru?',
+      a: 'So far it is concentrated there. Bengaluru accounted for nearly 85 million of its first 100 million rides, and Kolkata for about 10 million, so how well the model travels is still the open question.',
+    },
   ],
 };
 
@@ -602,17 +627,18 @@ export const byjusLessons: Article = {
   title: "What Byju's teaches about backing a fast grower",
   seoTitle: "Byju's Collapse: Lessons for Investors and Operators",
   description:
-    "Byju's went from a $22 billion valuation to a rights issue at about $225 million. The warning signs, read through a diligence checklist and the Push and Absorb framework.",
+    'Byju’s went from a $22 billion valuation to a rights issue at about $225 million. What happened, and the warning signs to check in any fast-growing startup.',
   excerpt: `Byju's was valued at $22 billion in 2022 and raised money at about $225 million two years later. The warning signs were visible well before the collapse, and they are the same ones I look for in any fast-growing company.`,
   category: 'Investment Thesis',
   keywords: ["Byju's collapse", 'edtech India', 'startup due diligence', 'governance red flags', 'venture capital lessons', 'startup insolvency'],
   published: '2026-09-27',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
       text: `Every generation of investors gets one company that teaches the whole market what to check. For Indian venture capital, Byju's is that company. The story has been told many times; this is the checklist I take from it.`,
     },
-    { type: 'h2', text: 'What happened, briefly' },
+    { type: 'h2', text: 'What happened to Byju’s? A short timeline' },
     {
       type: 'table',
       head: ['When', 'What'],
@@ -652,7 +678,7 @@ export const byjusLessons: Article = {
       type: 'p',
       text: `None of these proves wrongdoing on its own. Together they are the pattern, and BluSmart, which I cover in [the unit economics of an electric cab fleet](/articles/ev-cab-fleet-unit-economics-tier-2-india), showed a version of it in mobility: borrowed money, related-party structures and an alleged diversion of loans that ended a working service.`,
     },
-    { type: 'h2', text: 'What it means for operators' },
+    { type: 'h2', text: 'What operators can learn from Byju’s' },
     {
       type: 'p',
       text: `The lesson is also for the people running companies. Growth that depends on debt or on a temporary surge needs a written plan for when the surge ends. And the dull disciplines, closing the books on time and reporting bad news early, are what keep a company financeable when things go wrong. I describe the reporting side of that in [the one-page monthly update](/articles/one-page-monthly-update).`,
@@ -671,6 +697,14 @@ export const byjusLessons: Article = {
   faq: [
     { q: "What happened to Byju's?", a: "Byju's reached a valuation of about $22 billion in 2022. After disputes with lenders over a $1.2 billion term loan and missed payments, including about ₹159 crore owed to the BCCI, the NCLT admitted insolvency proceedings in July 2024. A 2024 rights issue valued the company at about $225 million." },
     { q: 'What are red flags in a fast-growing startup?', a: 'Late audited accounts, clusters of senior finance and board departures, growth funded by debt with tight covenants, large annual acquisitions, revenue that differs from cash collected, and a board that cannot say no.' },
+    {
+      q: 'What was the Byju’s term loan dispute about?',
+      a: 'Byju’s raised a $1.2 billion US term loan in 2021. Lenders accused it of breaching covenants, delaying financial disclosures and moving about $533 million of the proceeds beyond their reach.',
+    },
+    {
+      q: 'What can founders learn from Byju’s?',
+      a: 'Do not size a company to a temporary surge. If growth depends on debt or a spike in demand, write down the plan for when it ends, close the books on time and report bad news early.',
+    },
   ],
 };
 
@@ -684,6 +718,7 @@ export const blinkitMemo: Article = {
   category: 'Investment Thesis',
   keywords: ['investment memo example', 'how to write an investment memo', 'Blinkit analysis', 'quick commerce investment', 'venture capital memo', 'equity research India'],
   published: '2026-09-27',
+  updated: '2026-12-24',
   blocks: [
     {
       type: 'p',
@@ -694,7 +729,7 @@ export const blinkitMemo: Article = {
       type: 'p',
       text: `Blinkit delivers groceries and everyday goods in minutes from a network of small urban warehouses, called dark stores, placed close to where customers live.`,
     },
-    { type: 'h2', text: 'The numbers' },
+    { type: 'h2', text: 'Blinkit’s numbers in the March 2026 quarter' },
     {
       type: 'table',
       head: ['Measure', 'Figure', 'Period'],
@@ -712,12 +747,12 @@ export const blinkitMemo: Article = {
       type: 'p',
       text: `Derived: an adjusted EBITDA margin of about 0.26% of order value, about ₹1.35 per order, and roughly 1,350 orders per store per day. The working is in [quick commerce in India](/articles/quick-commerce-india-economics).`,
     },
-    { type: 'h2', text: 'Why now' },
+    { type: 'h2', text: 'Why now for quick commerce' },
     {
       type: 'p',
       text: `The business has just crossed from losses to adjusted profit at a network of over 2,000 stores, which is the first evidence that the model works at scale. Its nearest competitor, Zepto, reported a FY25 loss of ₹3,367 crore, so the leader has reached profitability while a rival is still spending heavily.`,
     },
-    { type: 'h2', text: 'What has to be true' },
+    { type: 'h2', text: 'What has to be true for Blinkit to win' },
     {
       type: 'ol',
       items: [
@@ -728,7 +763,7 @@ export const blinkitMemo: Article = {
         'Delivery cost per order holds or falls as density rises.',
       ],
     },
-    { type: 'h2', text: 'The risks' },
+    { type: 'h2', text: 'The main risks for Blinkit' },
     {
       type: 'ul',
       items: [
@@ -743,7 +778,7 @@ export const blinkitMemo: Article = {
       type: 'p',
       text: `If adjusted EBITDA per order turns negative for two consecutive quarters while order volume keeps growing, the profitability was temporary. If average order value falls, the category is growing by adding small, low-margin orders. Either would change my view, and writing that down before the next results is the investing version of the stop rule in my [Push and Absorb framework](/articles/push-and-absorb-framework).`,
     },
-    { type: 'h2', text: 'The view' },
+    { type: 'h2', text: 'The view on Blinkit' },
     {
       type: 'p',
       text: `The bull case is a dense, profitable network that earns more per order over time from range and advertising. The bear case is a business that is profitable only at its current density, in a category where competitors can buy share. On public numbers the model has proved it can work; it has not yet proved how much it can earn per order.`,
@@ -756,5 +791,13 @@ export const blinkitMemo: Article = {
   faq: [
     { q: 'What should an investment memo include?', a: 'A one-sentence description, the main numbers, why now, what has to be true for the investment to work, the main risks, and the evidence that would make you walk away, written before the next results arrive.' },
     { q: 'Is Blinkit profitable?', a: 'Eternal reported Blinkit at adjusted EBITDA of ₹37 crore on ₹14,386 crore of net order value in the March 2026 quarter, a margin of about 0.26%.' },
+    {
+      q: 'What would make you walk away from an investment like Blinkit?',
+      a: 'Adjusted EBITDA per order turning negative for two quarters in a row while orders keep growing, or a falling average order value. Writing that down before the next results keeps the judgement honest.',
+    },
+    {
+      q: 'What are the main risks in quick commerce?',
+      a: 'Thin margins of about ₹1.35 an order, rivals that keep discounting, new stores in thinner areas, and rules on dark stores, pricing or labour.',
+    },
   ],
 };

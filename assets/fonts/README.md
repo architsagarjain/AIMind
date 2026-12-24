@@ -9,6 +9,7 @@ once failed a production build). Loaded in `lib/fonts.ts` with `next/font/local`
 | `inter-tight-var.woff2` | Inter Tight, variable weight | `ofl/intertight/InterTight[wght].ttf` |
 | `source-serif-4-var.woff2`, `source-serif-4-italic-var.woff2` | Source Serif 4, variable weight | `ofl/sourceserif4/SourceSerif4[opsz,wght].ttf` and `-Italic`, opsz pinned to default |
 | `dm-mono-400.woff2`, `dm-mono-500.woff2` | DM Mono | `ofl/dmmono/DMMono-Regular.ttf`, `-Medium.ttf` |
+| `og-inter-tight-600.ttf`, `og-dm-mono-500.ttf` | Static cuts of the two above | For the share cards (`lib/og-card.tsx`), which cannot read woff2 |
 
 All are under the SIL Open Font License 1.1. Each is cut to Latin, Latin
 Extended, the rupee sign (₹), arrows and general punctuation (the same coverage

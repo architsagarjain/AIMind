@@ -10,7 +10,7 @@ export const pushAndAbsorb: Article = {
   title: 'Push and Absorb: A Framework for Making Change and Meeting It',
   seoTitle: 'Push and Absorb: A Change Management Framework',
   description:
-    'Push and Absorb, a decision framework by Archit Sagar Jain: one method for changes you start, a mirrored one for changes that arrive, and the bridges between them.',
+    'Push and Absorb, a decision framework by Archit Sagar Jain: one method for changes you start, a mirrored one for changes that arrive, and how they connect.',
   excerpt:
     'Whatever you are forced to deal with was, at some point, something somebody else chose to do. A framework in two mirrored halves: one for change you start, one for change that arrives.',
   category: 'Framework',
@@ -25,6 +25,7 @@ export const pushAndAbsorb: Article = {
     'Archit Sagar Jain',
   ],
   published: '2026-09-20',
+  updated: '2026-12-24',
   featured: true,
   blocks: [
     { type: 'h2', text: 'The idea in one sentence' },
@@ -560,6 +561,10 @@ export const pushAndAbsorb: Article = {
     },
   ],
   faq: [
+    {
+      q: 'What is a real example of Push and Absorb?',
+      a: 'The move to zero commission in Indian ride-hailing. Rapido made the change, so for Rapido it was a push. For Uber and Ola it was a slow, permanent force to absorb. I run it from every chair in [the zero-commission shift](/articles/zero-commission-shift-push-and-absorb).',
+    },
     {
       q: 'What is the Push and Absorb framework?',
       a: 'A decision framework by Archit Sagar Jain for handling change. It starts with one routing question, “do I hold the lever?”, then sends you down one of two mirrored methods: Push for change you start (define, trace, commit, measure) and Absorb for change that arrives (classify, trace back, choose, watch).',
